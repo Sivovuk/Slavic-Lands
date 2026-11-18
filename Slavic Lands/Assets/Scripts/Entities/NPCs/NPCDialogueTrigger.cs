@@ -33,21 +33,16 @@ namespace Entities
                 DialogueManager.Instance.DialogueSource == gameObject)
                 DialogueManager.Instance.CloseDialogue();
 
-            if (UI.Interaction.NPCInteractionChoiceUI.Instance != null &&
-                UI.Interaction.NPCInteractionChoiceUI.Instance.IsOpen)
-                UI.Interaction.NPCInteractionChoiceUI.Instance.CloseChoices();
-
             _playerColliders.Clear();
         }
 
         /// <summary>
         /// Triggered when the player presses the interaction button while near the NPC.
+        /// Starts this NPC's dialogue; player responses (talk / trade / leave) are defined
+        /// in the DialogueDataSO and handled by DialogueManager.
         /// </summary>
         private void OnInteraction()
         {
-            if (UI.Interaction.NPCInteractionChoiceUI.Instance != null && UI.Interaction.NPCInteractionChoiceUI.Instance.IsOpen)
-                return;
-
             if (Gameplay.Shop.ShopManager.Instance != null && Gameplay.Shop.ShopManager.Instance.IsShopOpen)
                 return;
 
@@ -66,31 +61,10 @@ namespace Entities
             if (FindClosestInRange() != this)
                 return;
 
-            // If NPC offers a shop, show the choice panel (Talk / Shop / Leave)
-            if (_shopData != null && UI.Interaction.NPCInteractionChoiceUI.Instance != null)
-            {
-                UI.Interaction.NPCInteractionChoiceUI.Instance.OpenChoices(
-                    _npcName,
-                    onTalk: () =>
-                    {
-                        if (_dialogueData != null)
-                            dialogueManager.StartDialogue(_dialogueData, gameObject);
-                    },
-                    onShop: () =>
-                    {
-                        if (Gameplay.Shop.ShopManager.Instance != null)
-                            Gameplay.Shop.ShopManager.Instance.OpenShop(_shopData);
-                    },
-                    onLeave: null,
-                    hasShop: true
-                );
-                return;
-            }
-
             if (_dialogueData == null)
                 return;
 
-            dialogueManager.StartDialogue(_dialogueData, gameObject);
+            dialogueManager.StartDialogue(_dialogueData, gameObject, _shopData);
         }
 
         /// <summary>
@@ -133,9 +107,6 @@ namespace Entities
                 DialogueManager.Instance.DialogueSource == gameObject)
                 DialogueManager.Instance.CloseDialogue();
 
-            if (UI.Interaction.NPCInteractionChoiceUI.Instance != null &&
-                UI.Interaction.NPCInteractionChoiceUI.Instance.IsOpen)
-                UI.Interaction.NPCInteractionChoiceUI.Instance.CloseChoices();
         }
 
         private static NPCDialogueTrigger FindClosestInRange()

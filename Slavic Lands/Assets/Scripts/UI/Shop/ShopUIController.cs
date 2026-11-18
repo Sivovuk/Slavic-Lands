@@ -16,11 +16,13 @@ namespace UI.Shop
     {
         Buy,
         Sell,
-        Craft
+        Craft,
+        Upgrade
     }
 
     /// <summary>
     /// Master UI controller managing the unified Shop and Crafting interface for Market and Blacksmith.
+    /// Updated to support Trade (Buy/Sell/Craft) and Upgrade views.
     /// </summary>
     public class ShopUIController : MonoBehaviour
     {
@@ -28,6 +30,10 @@ namespace UI.Shop
 
         [Header("Main Panel")]
         [SerializeField] private GameObject _panelRoot;
+
+        [Header("Views")]
+        [SerializeField] private GameObject _tradeViewRoot;
+        [SerializeField] private GameObject _upgradeViewRoot;
 
         [Header("Header")]
         [SerializeField] private TMP_Text _shopTitleText;
@@ -38,6 +44,8 @@ namespace UI.Shop
         [SerializeField] private Button _tabBuyButton;
         [SerializeField] private Button _tabSellButton;
         [SerializeField] private Button _tabCraftButton;
+        [SerializeField] private Button _tabUpgradeButton;
+        [SerializeField] private Button _tabTradeViewButton; // Toggle for main trade view
 
         [Header("Grid List")]
         [SerializeField] private Transform _itemsContainer;
@@ -92,6 +100,12 @@ namespace UI.Shop
 
             if (_tabCraftButton != null)
                 _tabCraftButton.onClick.AddListener(() => SetTab(ShopTabMode.Craft));
+
+            if (_tabUpgradeButton != null)
+                _tabUpgradeButton.onClick.AddListener(() => SetTab(ShopTabMode.Upgrade));
+
+            if (_tabTradeViewButton != null)
+                _tabTradeViewButton.onClick.AddListener(() => SetTab(ShopTabMode.Buy));
 
             if (_decreaseQtyButton != null)
                 _decreaseQtyButton.onClick.AddListener(DecreaseQuantity);
@@ -155,8 +169,12 @@ namespace UI.Shop
             if (_shopTitleText != null)
                 _shopTitleText.text = _activeShop.ShopTitle;
 
+            // Update tab visibility based on shop type
             if (_tabCraftButton != null)
                 _tabCraftButton.gameObject.SetActive(_activeShop.SupportsCrafting);
+            
+            if (_tabUpgradeButton != null)
+                _tabUpgradeButton.gameObject.SetActive(_activeShop.ShopType == ShopType.Blacksmith);
 
             if (PlayerController.Instance != null && PlayerController.Instance.PlayerMovement != null)
             {
@@ -194,9 +212,17 @@ namespace UI.Shop
             _selectedRecipe = null;
             _currentQuantity = 1;
 
+            // Toggle view roots
+            bool isUpgrade = mode == ShopTabMode.Upgrade;
+            if (_tradeViewRoot != null) _tradeViewRoot.SetActive(!isUpgrade);
+            if (_upgradeViewRoot != null) _upgradeViewRoot.SetActive(isUpgrade);
+
             UpdateGoldDisplay();
-            RefreshGrid();
-            RefreshDetails();
+            if (!isUpgrade)
+            {
+                RefreshGrid();
+                RefreshDetails();
+            }
         }
 
         private void UpdateGoldDisplay()

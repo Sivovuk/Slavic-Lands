@@ -4,7 +4,6 @@ using Entities;
 using Gameplay.Crafting;
 using Gameplay.Shop;
 using TMPro;
-using UI.Interaction;
 using UI.Shop;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -81,10 +80,20 @@ namespace Editor
 
         private static void EnsureCanvasUI(ShopItemSlotUI itemSlotPrefab, ShopRecipeSlotUI recipeSlotPrefab)
         {
-            Canvas canvas = Object.FindAnyObjectByType<Canvas>();
+            // Use the main screen-space UI canvas (world-space canvases, e.g. on enemies, must be ignored).
+            Canvas canvas = null;
+            foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude))
+            {
+                if (c.isRootCanvas && c.renderMode != RenderMode.WorldSpace)
+                {
+                    canvas = c;
+                    break;
+                }
+            }
+
             if (canvas == null)
             {
-                Debug.LogError("[ShopUISceneSetup] Canvas not found in scene!");
+                Debug.LogError("[ShopUISceneSetup] Screen-space UI Canvas not found in scene!");
                 return;
             }
 
@@ -94,46 +103,7 @@ namespace Editor
                 uiRoot = canvas.transform;
             }
 
-            // --- A. Create NPC Interaction Choice UI ---
-            NPCInteractionChoiceUI choiceUI = Object.FindAnyObjectByType<NPCInteractionChoiceUI>();
-            if (choiceUI == null)
-            {
-                GameObject choiceObj = new GameObject("NPCInteractionChoicePanel", typeof(RectTransform));
-                choiceObj.transform.SetParent(uiRoot, false);
-                choiceUI = choiceObj.AddComponent<NPCInteractionChoiceUI>();
-
-                RectTransform choiceRect = choiceObj.GetComponent<RectTransform>();
-                choiceRect.anchorMin = new Vector2(0.5f, 0.5f);
-                choiceRect.anchorMax = new Vector2(0.5f, 0.5f);
-                choiceRect.pivot = new Vector2(0.5f, 0.5f);
-                choiceRect.sizeDelta = new Vector2(480, 280);
-
-                Image bg = choiceObj.AddComponent<Image>();
-                bg.color = new Color(0.12f, 0.12f, 0.15f, 0.95f);
-                if (_squareSprite != null) bg.sprite = _squareSprite;
-
-                // Name Text
-                TMP_Text nameText = CreateText(choiceObj.transform, "NPCNameText", "Mještanin", 28, TextAlignmentOptions.Center, new Vector2(0, 85), new Vector2(440, 50));
-                nameText.color = new Color(1f, 0.85f, 0.3f, 1f);
-
-                // Prompt Text
-                CreateText(choiceObj.transform, "PromptText", "Kako vam mogu pomoći?", 20, TextAlignmentOptions.Center, new Vector2(0, 45), new Vector2(440, 35));
-
-                // Buttons
-                Button talkBtn = CreateButton(choiceObj.transform, "BtnTalk", "1. Razgovor (Talk)", new Vector2(0, 0), new Vector2(380, 45), new Color(0.2f, 0.45f, 0.25f, 1f));
-                Button shopBtn = CreateButton(choiceObj.transform, "BtnShop", "2. Trgovina (Shop)", new Vector2(0, -55), new Vector2(380, 45), new Color(0.25f, 0.35f, 0.6f, 1f));
-                Button leaveBtn = CreateButton(choiceObj.transform, "BtnLeave", "3. Odlazak (Leave)", new Vector2(0, -110), new Vector2(380, 40), new Color(0.4f, 0.2f, 0.2f, 1f));
-
-                var so = new SerializedObject(choiceUI);
-                so.FindProperty("_panelRoot").objectReferenceValue = choiceObj;
-                so.FindProperty("_npcNameText").objectReferenceValue = nameText;
-                so.FindProperty("_talkButton").objectReferenceValue = talkBtn;
-                so.FindProperty("_shopButton").objectReferenceValue = shopBtn;
-                so.FindProperty("_leaveButton").objectReferenceValue = leaveBtn;
-                so.ApplyModifiedPropertiesWithoutUndo();
-
-                choiceObj.SetActive(false);
-            }
+            // NPC conversation choices are now response buttons inside the dialogue box (see DialogueManager).
 
             // --- B. Create Shop & Crafting Master UI ---
             ShopUIController shopUI = Object.FindAnyObjectByType<ShopUIController>();
