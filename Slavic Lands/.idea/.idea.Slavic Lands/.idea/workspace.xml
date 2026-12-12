@@ -15,16 +15,87 @@
   <component name="ChangeListManager">
     <list default="true" id="d14917f0-711c-4181-9b4f-2b943daaed29" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Slavic Lands/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Slavic Lands/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animations/Player/Attack.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Player/Attack.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animations/Player/Cut.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Player/Cut.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animations/Player/Death.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Player/Death.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animations/Player/Idle.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Player/Idle.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animations/Player/Mine.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Player/Mine.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animations/Player/Run.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Player/Run.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animations/Player/Shield.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Player/Shield.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animations/Player/Shoot.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Player/Shoot.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Animations/Player/Walk.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Player/Walk.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Entity/Animals/Wolf.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Entity/Animals/Wolf.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Items/ItemDatabase.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Items/ItemDatabase.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Items/Item_Coal.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Items/Item_Coal.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Items/Item_Crystal.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Items/Item_Crystal.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Items/Item_GoldOre.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Items/Item_GoldOre.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Items/Item_Hide.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Items/Item_Hide.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Items/Item_IronOre.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Items/Item_IronOre.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Items/Item_Stone.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Items/Item_Stone.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Items/Item_Wood.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Items/Item_Wood.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Animals/Bear.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Animals/Bear.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Animals/Eagle.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Animals/Eagle.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Animals/Rabbit.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Animals/Rabbit.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Animals/Stag.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Animals/Stag.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Animals/Wolf.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Animals/Wolf.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Rocks/Coal.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Rocks/Coal.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Rocks/Crystal.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Rocks/Crystal.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Rocks/Gold.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Rocks/Gold.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Rocks/Iron.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Rocks/Iron.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Rocks/Rock.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Rocks/Rock.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Trees/Beech.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Trees/Beech.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Trees/Birch.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Trees/Birch.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Trees/Oak.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Trees/Oak.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Trees/Pine.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Enviroment/Trees/Pine.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Player/Player.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Player/Player.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Resource/Player/PlayerProfile.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Resource/Player/PlayerProfile.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Shop/Shop_Blacksmith.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Shop/Shop_Blacksmith.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Data/Shop/Shop_Market.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Data/Shop/Shop_Market.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Animals/Bear.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Animals/Bear.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Animals/Eagle.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Animals/Eagle.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Animals/Rabbit.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Animals/Rabbit.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Animals/Stag.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Animals/Stag.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Animals/Wolf.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Animals/Wolf.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Mob/Drekavac.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Mob/Drekavac.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player/Player.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player/Player.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Village.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Village.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Combat/Projectiles/ArrowProjectile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Combat/Projectiles/ArrowProjectile.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/Interfaces/IDamageable.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Interfaces/IDamageable.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/Interaction/DialogueDataSO.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/Interaction/DialogueDataSO.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/PlayerSO.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/PlayerSO.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Data/ResourceSO.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Data/ResourceSO.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Editor/ShopUISceneSetup.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Editor/ShopUISceneSetup.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Entities/Animals/AnimalMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Entities/Animals/AnimalMovement.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Entities/Base/EntityAttack.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Entities/Base/EntityAttack.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Entities/Base/EntityBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Entities/Base/EntityBase.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Entities/NPCs/NPCDialogueTrigger.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Entities/NPCs/NPCDialogueTrigger.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Environment/Resources/Resource.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Environment/Resources/Resource.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Gameplay/Crafting/CraftingManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Gameplay/Crafting/CraftingManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Gameplay/Shop/ShopManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Gameplay/Shop/ShopManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Managers/DialogueManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Managers/DialogueManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Animation/PlayerAnimationController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Animation/PlayerAnimationController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/PlayerCombat.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/PlayerCombat.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/PlayerController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/PlayerController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/PlayerEnergy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/PlayerEnergy.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/PlayerHealth.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/PlayerHealth.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/PlayerMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Controller/PlayerMovement.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Input/PlayerInputSystem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Input/PlayerInputSystem.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Profile/PlayerResource.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Profile/PlayerResource.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/SaveSystem/PlayerSaveData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/SaveSystem/PlayerSaveData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/SaveSystem/SaveManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/SaveSystem/SaveManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Game/Dungeon/DungeonLevelsUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Game/Dungeon/DungeonLevelsUI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Game/Player Profile/PlayerProfileAbilityUIElement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Game/Player Profile/PlayerProfileAbilityUIElement.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Game/Player Profile/PlayerProfileUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Game/Player Profile/PlayerProfileUI.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/HUD/ResourceDisplay.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/HUD/ResourceDisplay.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/UI/Shop/ShopUIController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UI/Shop/ShopUIController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/World/Dungeon/DungeonEntranceController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/World/Dungeon/DungeonEntranceController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/World/Dungeon/DungeonManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/World/Dungeon/DungeonManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/World/Dungeon/DungeonMobController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/World/Dungeon/DungeonMobController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/World/Dungeon/DungeonResourcesController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/World/Dungeon/DungeonResourcesController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Settings/Controls.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/Controls.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Settings/InputSystem_Actions.inputactions" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Settings/InputSystem_Actions.inputactions" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/_ThirdParty/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/_ThirdParty/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/CurrentMaximizeLayout.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/CurrentMaximizeLayout.dwlt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/UserSettings/Layouts/default-6000.dwlt" beforeDir="false" afterPath="$PROJECT_DIR$/UserSettings/Layouts/default-6000.dwlt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -41,7 +112,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="6" />
+    <option name="cachedIndexableFilesCount" value="12" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -89,61 +160,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
+      <entry key="MS100" value="4.602501167447214E-22" />
+      <entry key="MS500" value="5.40254983263882E-5" />
+      <entry key="S2" value="0.08573333053703627" />
+      <entry key="S5" value="0.37435939675121865" />
+      <entry key="S10" value="0.626815286968408" />
+      <entry key="S30" value="2.0269995831117327" />
+      <entry key="S60" value="4.933984802925716" />
+      <entry key="M2" value="9.119980797589745" />
+      <entry key="M5" value="14.241721200307014" />
+      <entry key="M10" value="16.796228071285615" />
+      <entry key="M15" value="17.782816460628982" />
+      <entry key="M30" value="18.848110402093464" />
+      <entry key="H1" value="19.41270207116865" />
+      <entry key="H2" value="19.703443336067558" />
+      <entry key="H4" value="19.850985847562367" />
+      <entry key="D1" value="19.975061345200267" />
+      <entry key="W1" value="19.99643480344021" />
+    </decayedCancelled>
+    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.0" />
-      <entry key="M10" value="1.0" />
-      <entry key="M15" value="1.0" />
-      <entry key="M30" value="1.0" />
-      <entry key="H1" value="1.0" />
-      <entry key="H2" value="1.0" />
-      <entry key="H4" value="1.0" />
-      <entry key="D1" value="1.0" />
-      <entry key="W1" value="1.0" />
-    </decayedCancelled>
-    <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="S5" value="1.000000000000008" />
+      <entry key="S10" value="1.0000001244139358" />
+      <entry key="S30" value="1.0078975894418183" />
+      <entry key="S60" value="1.125624937843451" />
+      <entry key="M2" value="1.501194491489629" />
+      <entry key="M5" value="2.149765618010928" />
+      <entry key="M10" value="2.516414018570818" />
+      <entry key="M15" value="2.662984153909599" />
+      <entry key="M30" value="2.8237228770152383" />
+      <entry key="H1" value="2.9098284958012037" />
+      <entry key="H2" value="2.9543942191025474" />
+      <entry key="H4" value="2.977065598276928" />
+      <entry key="D1" value="2.9961592051807275" />
+      <entry key="W1" value="2.9994508628547" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.9545037546846427E-7" />
-      <entry key="MS500" value="0.05241051152755819" />
-      <entry key="S2" value="0.4784698753365059" />
-      <entry key="S5" value="0.7446322470408051" />
-      <entry key="S10" value="0.8629207652159062" />
-      <entry key="S30" value="0.9520438968648106" />
-      <entry key="S60" value="0.9757273681027967" />
-      <entry key="M2" value="0.9877891313953585" />
-      <entry key="M5" value="0.9950976424624741" />
-      <entry key="M10" value="0.9975458097062381" />
-      <entry key="M15" value="0.9983632031787067" />
-      <entry key="M30" value="0.9991812664270217" />
-      <entry key="H1" value="0.9995905493886093" />
-      <entry key="H2" value="0.9997952537337879" />
-      <entry key="H4" value="0.9998976216262282" />
-      <entry key="D1" value="0.999982936209789" />
-      <entry key="W1" value="0.9999975622978571" />
+      <entry key="MS100" value="2.7033717420126124E-18" />
+      <entry key="MS500" value="3.463975220250289E-4" />
+      <entry key="S2" value="0.2118051122809883" />
+      <entry key="S5" value="0.8085004590324745" />
+      <entry key="S10" value="1.2849214602881032" />
+      <entry key="S30" value="2.9033381988718157" />
+      <entry key="S60" value="5.987020982865301" />
+      <entry key="M2" value="10.57742000787469" />
+      <entry key="M5" value="16.368576341715638" />
+      <entry key="M10" value="19.29952277585992" />
+      <entry key="M15" value="20.436592368834823" />
+      <entry key="M30" value="21.666969788245208" />
+      <entry key="H1" value="22.32002806829307" />
+      <entry key="H2" value="22.65656782136434" />
+      <entry key="H4" value="22.827411854484374" />
+      <entry key="D1" value="22.971113286693758" />
+      <entry key="W1" value="22.995870326504146" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -197,7 +268,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.sourceCode.C#&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -212,8 +283,8 @@
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.5.4f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-projectPath &quot;D:\_Unity\The Chopor\Slavic-Lands\Slavic Lands&quot; -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="D:\_Unity\The Chopor\Slavic-Lands\Slavic Lands" />
+      <option name="PROGRAM_PARAMETERS" value="-projectPath &quot;D:\_Projekti\The Chopor\Slavic-Lands\Slavic Lands&quot; -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="D:\_Projekti\The Chopor\Slavic-Lands\Slavic Lands" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
@@ -222,8 +293,8 @@
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="C:\Program Files\Unity\Hub\Editor\6000.5.4f1\Editor\Unity.exe" />
-      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath &quot;D:\_Unity\The Chopor\Slavic-Lands\Slavic Lands&quot; -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
-      <option name="WORKING_DIRECTORY" value="D:\_Unity\The Chopor\Slavic-Lands\Slavic Lands" />
+      <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath &quot;D:\_Projekti\The Chopor\Slavic-Lands\Slavic Lands&quot; -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
+      <option name="WORKING_DIRECTORY" value="D:\_Projekti\The Chopor\Slavic-Lands\Slavic Lands" />
       <option name="PASS_PARENT_ENVS" value="1" />
       <option name="ENV_FILE_PATHS" value="" />
       <option name="REDIRECT_INPUT_PATH" value="" />
@@ -366,7 +437,6 @@
   <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="true" />
   <component name="UnityProjectDiscoverer">
-    <option name="hasUnityReference" value="true" />
     <option name="unityProject" value="true" />
     <option name="unityProjectFolder" value="true" />
   </component>
