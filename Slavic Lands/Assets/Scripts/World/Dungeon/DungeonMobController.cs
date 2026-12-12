@@ -1,74 +1,64 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Entities;
 using UnityEngine;
 
 namespace Gameplay.Dungeon
 {
     /// <summary>
-    /// Handles spawning and resetting mobs inside dungeon levels.
-    /// - Clears existing mobs from spawn locations.
-    /// - Instantiates new mobs based on dungeon level data.
+    /// Fills dungeon levels with mobs. Each (re)generation clears the level, shuffles the spawn points and
+    /// spawns a random amount (up to EntityBase.DungeonData.MaxNodeAmount) of every mob configured for that level.
     /// </summary>
     public class DungeonMobController : MonoBehaviour
     {
-        [SerializeField] private List<NPC> _mobs = new List<NPC>(); 
-        // List of all available mob prefabs (NPCs) that can spawn in dungeon levels.
+        [SerializeField] private List<NPC> _mobs = new List<NPC>();
+        // List of all available mob prefabs that can spawn in dungeon levels.
 
-        [SerializeField] private List<MobSpawningLocation> _dungeonLevel = new List<MobSpawningLocation>(); 
+        [SerializeField] private List<MobSpawningLocation> _dungeonLevel = new List<MobSpawningLocation>();
         // Contains dungeon levels and their associated spawn points.
 
+        [Tooltip("Mobs spawn this far above the spawn point (spawn points are shared with resource nodes).")]
+        [SerializeField] private float _spawnHeightOffset = 0.5f;
+
+        public IReadOnlyList<MobSpawningLocation> Levels => _dungeonLevel;
+
         /// <summary>
-        /// Resets mobs across all dungeon levels and respawns them
-        /// according to each mob’s dungeon data configuration.
+        /// Regenerates every dungeon level.
         /// </summary>
         public void UpdateDungeonMobs()
         {
-            // Loop through each dungeon level
-            for (int i = 0; i < _dungeonLevel.Count; i++)
+            foreach (var level in _dungeonLevel)
+                Generate(level);
+        }
+
+        /// <summary>
+        /// Regenerates one dungeon level (called when the player travels into it).
+        /// </summary>
+        public void UpdateDungeonMobs(DungeonLevels dungeonLevel)
+        {
+            foreach (var level in _dungeonLevel)
+                if (level.DungeonLevel == dungeonLevel)
+                    Generate(level);
+        }
+
+        private void Generate(MobSpawningLocation level)
+        {
+            DungeonSpawnUtility.Clear(level.Parent);
+            var points = DungeonSpawnUtility.Shuffled(level.SpawnLocations);
+            int next = 0;
+
+            foreach (var mobToSpawn in _mobs)
             {
-                // Clear existing mobs from the level’s parent container
-                for (int j = 0; j < _dungeonLevel[i].Parent.childCount; j++)
-                {
-                    Destroy(_dungeonLevel[i].Parent.GetChild(j).gameObject);
-                }
+                if (mobToSpawn == null) continue;
 
-                List<Transform> spawnLocationsUsed = new List<Transform>();
-
-                // For each mob prefab in the game
-                foreach (var mobToSpawn in _mobs)
+                foreach (var config in mobToSpawn.DungeonData)
                 {
-                    // Check the mob's allowed dungeon data
-                    foreach (var mobLevel in mobToSpawn.DungeonData)
+                    if (config.DungeonLevels != level.DungeonLevel) continue;
+
+                    int amount = DungeonSpawnUtility.RollAmount(config.MaxNodeAmount);
+                    for (int k = 0; k < amount && next < points.Count; k++, next++)
                     {
-                        // Only spawn mobs that belong to this dungeon level
-                        if (mobLevel.DungeonLevels != _dungeonLevel[i].DungeonLevel)
-                            continue;
-
-                        int counter = 0;
-
-                        // Try spawning mobs at the available locations
-                        for (int k = 0; k < _dungeonLevel[i].SpawnLocations.Count; k++)
-                        {
-                            // Prevent double-use of spawn points
-                            if (spawnLocationsUsed.Contains(_dungeonLevel[i].SpawnLocations[k]))
-                                continue;
-
-                            // Limit the number of spawns per mob type in this level
-                            if (counter >= mobLevel.MaxNodeAmount)
-                                break;
-
-                            // Instantiate mob at the spawn location under the level parent
-                            Instantiate(
-                                mobToSpawn,
-                                _dungeonLevel[i].SpawnLocations[k].position,
-                                Quaternion.identity,
-                                _dungeonLevel[i].Parent
-                            );
-
-                            // Mark this location as used
-                            spawnLocationsUsed.Add(_dungeonLevel[i].SpawnLocations[k]);
-                            counter++;
-                        }
+                        Instantiate(mobToSpawn, points[next].position + Vector3.up * _spawnHeightOffset,
+                            Quaternion.identity, level.Parent);
                     }
                 }
             }

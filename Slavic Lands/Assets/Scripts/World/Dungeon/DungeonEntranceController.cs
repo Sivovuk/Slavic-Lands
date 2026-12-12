@@ -1,4 +1,3 @@
-using System;
 using Gameplay.Player;
 using UI.Game.Dungeon;
 using UnityEngine;
@@ -6,80 +5,86 @@ using UnityEngine;
 namespace Gameplay.Dungeon
 {
     /// <summary>
-    /// Controls the dungeon entrance logic.
-    /// - Detects when the player enters or exits the dungeon entrance trigger.
-    /// - Opens the dungeon level selection UI when the player interacts.
-    /// - Moves the player into the chosen dungeon level.
+    /// An entry point of the dungeon: the surface entrance or the start of a level.
+    /// Pressing E inside the trigger opens the travel menu (surface + every unlocked level).
     /// </summary>
     public class DungeonEntranceController : MonoBehaviour
     {
-        [SerializeField] private Transform _positionToSend;   // Destination point inside dungeon
+        [SerializeField] private Transform _positionToSend;   // Legacy: destination point (surface entrance only)
         private GameObject _target;                          // Reference to the player
 
         private PlayerInputSystem _playerInputSystem;
         private DungeonManager _dungeonManager;
 
         private bool _isPlayerIn;                            // Whether the player is in the entrance trigger
-        [field: SerializeField] public bool IsLevelActivated { get; private set; } // Whether this dungeon level is already active
+
+        /// <summary>Whether this entry can be travelled to (surface always, levels once unlocked).</summary>
+        public bool IsLevelActivated
+        {
+            get
+            {
+                if (_dungeonManager == null) return false;
+                int index = _dungeonManager.Levels.IndexOf(this);
+                return index >= 0 && _dungeonManager.IsUnlocked(index);
+            }
+        }
 
         private void Awake()
         {
             _dungeonManager = GetComponentInParent<DungeonManager>();
+            if (_dungeonManager == null) _dungeonManager = FindAnyObjectByType<DungeonManager>();
             _playerInputSystem = GetComponent<PlayerInputSystem>();
         }
 
         private void OnEnable()
         {
             // Subscribe to interaction input
-            _playerInputSystem.OnInteractionClick += OpenDungeonLevels;
+            if (_playerInputSystem != null)
+                _playerInputSystem.OnInteractionClick += OpenDungeonLevels;
         }
 
         private void OnDisable()
         {
             // Unsubscribe to prevent memory leaks
-            _playerInputSystem.OnInteractionClick -= OpenDungeonLevels;
+            if (_playerInputSystem != null)
+                _playerInputSystem.OnInteractionClick -= OpenDungeonLevels;
+        }
+
+        private void Start()
+        {
+            // Entrances without their own input component listen to the player's input.
+            if (_playerInputSystem == null && PlayerController.Instance != null &&
+                PlayerController.Instance.TryGetComponent(out _playerInputSystem))
+            {
+                _playerInputSystem.OnInteractionClick += OpenDungeonLevels;
+            }
         }
 
         /// <summary>
-        /// Opens dungeon level selection UI when the player interacts with entrance.
+        /// Opens the travel menu when the player presses E at the entrance.
         /// </summary>
         private void OpenDungeonLevels()
         {
-            if (!_isPlayerIn || _positionToSend == null) return;
+            if (!_isPlayerIn || _target == null || DungeonLevelsUI.Instance == null) return;
 
-            // Activate dungeon entrance
-            _positionToSend.GetComponent<DungeonEntranceController>().SetLevelActive();
-
-            // Update and open dungeon UI
             DungeonLevelsUI.Instance.UpdateLevelsUI();
-            DungeonLevelsUI.Instance.Open(this);
+            DungeonLevelsUI.Instance.Open(_target);
         }
 
         /// <summary>
-        /// Moves the player into the dungeon at the chosen level index.
-        /// Updates dungeon state in DungeonManager.
+        /// Moves the player to the chosen entry (0 = surface, 1..N = dungeon level).
         /// </summary>
         public void EnterDungeon(int levelIndex)
         {
-            if (_target == null || _positionToSend == null) return;
-
-            // Get spawn point for the chosen dungeon level
-            Vector2 newPoint = _dungeonManager.GetLevelPoint(levelIndex);
-
-            // Move player to that point
-            _target.transform.position = new Vector2(newPoint.x, newPoint.y);
-
-            // Mark level as active and register dungeon entry
-            _dungeonManager.GetLevel(levelIndex).SetLevelActive();
-            _dungeonManager.EnterDungeon(this);
+            if (_dungeonManager == null) return;
+            _dungeonManager.TravelTo(levelIndex, _target != null ? _target : PlayerController.Instance?.gameObject);
         }
 
         /// <summary>
-        /// Marks this entrance as active (used when dungeon becomes available).
+        /// Kept for compatibility (progress now lives in DungeonManager).
         /// </summary>
         public void SetLevelActive()
         {
-            IsLevelActivated = true;
         }
 
         // --- PLAYER DETECTION ---

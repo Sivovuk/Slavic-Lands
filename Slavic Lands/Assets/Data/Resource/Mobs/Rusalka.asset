@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d689003099dd4c9d9cdf5c8e15782321, type: 3}
+  m_Name: Rusalka
+  m_EditorClassIdentifier: Assembly-CSharp::Data.ResourceSO
+  _resourceData: []
+  _dungeonData: []
+  ToolType: 0300000004000000
+  Health: 25
+  XPReward: 12
+  XPRewardMax: 14
+  SaplingDropChance: 0
+  Regrows: 0
+  RegrowIntervalSeconds: 60
+  LootTable:
+  - ResourceType: 5
+    Chance: 0.25
+    Min: 1
+    Max: 2
+  - ResourceType: 4
+    Chance: 0.2
+    Min: 1
+    Max: 1
+  - ResourceType: 15
+    Chance: 0.25
+    Min: 1
+    Max: 2
+  - ResourceType: 16
+    Chance: 0.04
+    Min: 1
+    Max: 1

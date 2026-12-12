@@ -82,7 +82,7 @@ namespace UI.Game.PlayerProfile
         private void UpdateLevelPoints()
         {
             int available = PlayerController.Instance.PlayerProfile.PlayerLevelData.LevelPointsAvailable - _pointsUsed;
-            _levelPoints.text = $"Points: {available}";
+            _levelPoints.text = $"Ability Points: {available}";
         }
 
         private void SavePoints()
@@ -105,6 +105,9 @@ namespace UI.Game.PlayerProfile
 
             // Refresh UI so XP/bars update immediately
             UpdateAbilitiesUI();
+
+            // Persist spent points / new ability levels immediately
+            PlayerController.Instance.SavePlayer();
         }
 
         public PlayerAbilityLevelData AddPoint(PlayerAbilityLevelData ability)
@@ -137,9 +140,11 @@ namespace UI.Game.PlayerProfile
             if (_pointsUsed <= 0) return ability;
 
             var existing = _currentAbilities.Find(a => a.ToolType == ability.ToolType);
-            if (existing != null)
+            var saved = PlayerController.Instance.PlayerProfile.GetAbilityData(ability.ToolType);
+            int savedLevel = saved != null ? saved.CurrentLevel : 0;
+            if (existing != null && existing.CurrentLevel > savedLevel)
             {
-                existing.CurrentLevel = Math.Max(0, existing.CurrentLevel - 1);
+                existing.CurrentLevel--;
                 _pointsUsed--;
                 UpdateLevelPoints();
                 return existing;

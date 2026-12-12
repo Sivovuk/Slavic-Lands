@@ -1,73 +1,61 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Gameplay.Resources;
 using UnityEngine;
 
 namespace Gameplay.Dungeon
 {
     /// <summary>
-    /// Handles spawning and resetting resource nodes inside dungeon levels.
-    /// - Clears previously spawned resources.
-    /// - Instantiates new resources based on their ResourceSO dungeon configuration.
+    /// Fills dungeon levels with resource nodes. Each (re)generation clears the level, shuffles the spawn
+    /// points and places a random amount (up to ResourceSO.DungeonData.MaxNodeAmount) of every resource
+    /// configured for that level.
     /// </summary>
     public class DungeonResourcesController : MonoBehaviour
     {
         [SerializeField] private List<Resource> _resources = new List<Resource>();
-        // List of all resource prefabs (wood, stone, ores, etc.) available in the dungeon.
+        // List of all resource prefabs (stone, coal, iron, gold...) available in the dungeon.
 
         [SerializeField] private List<ResourcesSpawningLocation> _dungeonLevel = new List<ResourcesSpawningLocation>();
         // Contains dungeon levels and their associated resource spawn points.
 
         /// <summary>
-        /// Resets and spawns dungeon resources for each dungeon level.
+        /// Regenerates every dungeon level.
         /// </summary>
         public void UpdateDungeonResources()
         {
-            // Iterate over each dungeon level
-            for (int i = 0; i < _dungeonLevel.Count; i++)
+            foreach (var level in _dungeonLevel)
+                Generate(level);
+        }
+
+        /// <summary>
+        /// Regenerates one dungeon level (called when the player travels into it).
+        /// </summary>
+        public void UpdateDungeonResources(DungeonLevels dungeonLevel)
+        {
+            foreach (var level in _dungeonLevel)
+                if (level.DungeonLevel == dungeonLevel)
+                    Generate(level);
+        }
+
+        private void Generate(ResourcesSpawningLocation level)
+        {
+            DungeonSpawnUtility.Clear(level.Parent);
+            var points = DungeonSpawnUtility.Shuffled(level.SpawnLocations);
+            int next = 0;
+
+            foreach (var resourceToSpawn in _resources)
             {
-                // Clear existing resources from this level
-                for (int j = 0; j < _dungeonLevel[i].Parent.childCount; j++)
-                {
-                    Destroy(_dungeonLevel[i].Parent.GetChild(j).gameObject);
-                }
+                if (resourceToSpawn == null || resourceToSpawn.ResourceSO == null) continue;
 
-                List<Transform> spawnLocationsUsed = new List<Transform>();
-
-                // For each type of resource prefab
-                foreach (var resourceToSpawn in _resources)
+                foreach (var config in resourceToSpawn.ResourceSO.DungeonData)
                 {
-                    // Check this resource's allowed dungeon configurations
-                    foreach (var resourceLevel in resourceToSpawn.ResourceSO.DungeonData)
+                    if (config.DungeonLevels != level.DungeonLevel) continue;
+
+                    int amount = DungeonSpawnUtility.RollAmount(config.MaxNodeAmount);
+                    for (int k = 0; k < amount && next < points.Count; k++, next++)
                     {
-                        // Skip if resource is not configured for this dungeon level
-                        if (resourceLevel.DungeonLevels != _dungeonLevel[i].DungeonLevel)
-                            continue;
-
-                        int counter = 0;
-
-                        // Try spawning resources at available locations
-                        for (int k = 0; k < _dungeonLevel[i].SpawnLocations.Count; k++)
-                        {
-                            // Prevent using the same spawn point twice
-                            if (spawnLocationsUsed.Contains(_dungeonLevel[i].SpawnLocations[k]))
-                                continue;
-
-                            // Limit how many of this resource type can spawn in this level
-                            if (counter >= resourceLevel.MaxNodeAmount)
-                                break;
-
-                            // Spawn resource prefab at spawn point
-                            Instantiate(
-                                resourceToSpawn,
-                                _dungeonLevel[i].SpawnLocations[k].position,
-                                Quaternion.identity,
-                                _dungeonLevel[i].Parent
-                            );
-
-                            // Mark this spawn location as used
-                            spawnLocationsUsed.Add(_dungeonLevel[i].SpawnLocations[k]);
-                            counter++;
-                        }
+                        var spawned = Instantiate(resourceToSpawn, points[next].position, Quaternion.identity, level.Parent);
+                        // Dungeon nodes are regenerated on every entry - never persist them.
+                        spawned.MarkTransient();
                     }
                 }
             }

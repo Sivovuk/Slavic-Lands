@@ -19,7 +19,7 @@ MonoBehaviour:
     _maxLevel: 30
     _firstLevelXp: 10
     _levelMultiplier: 1.5
-    _levelPointsAvailable: 0
+    _levelPointsAvailable: 1
   SkillXpEntries:
   - ToolType: 1
     LevelData:
@@ -55,11 +55,11 @@ MonoBehaviour:
       _levelMultiplier: 1.2
   AbilityLevelDataList:
   - ToolType: 5
-    CurrentLevel: 1
+    CurrentLevel: 0
     LevelMultiplier: 1.2
   - ToolType: 6
-    CurrentLevel: 1
+    CurrentLevel: 0
     LevelMultiplier: 1.2
   - ToolType: 7
-    CurrentLevel: 1
+    CurrentLevel: 0
     LevelMultiplier: 1.2
