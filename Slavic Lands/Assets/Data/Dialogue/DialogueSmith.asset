@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a906cdb546d4912aa922546f6d931f1, type: 3}
+  m_Name: DialogueSmith
+  m_EditorClassIdentifier: Assembly-CSharp::Data.Interaction.DialogueDataSO
+  Sentences:
+  - "Vatra je vru\u0107a, gvo\u017E\u0111e meko. \u0160ta ti treba?"
+  - "Otkupljujem rude. Donesi mi materijal i oja\u010Da\u0107u ti oru\u017Eje, alat
+    i oklop."
+  Responses:
+  - Text: Da trgujemo.
+    Action: 1
+    NextDialogue: {fileID: 0}
+  - Text: Unapredi mi opremu.
+    Action: 3
+    NextDialogue: {fileID: 0}
+  - Text: "Ni\u0161ta, hvala."
+    Action: 2
+    NextDialogue: {fileID: 0}

@@ -144,6 +144,22 @@ namespace Gameplay.Interaction
         }
 
         /// <summary>
+        /// Replaces the open dialogue with another one (same speaker). Used by runtime dialogues
+        /// such as quests ("Accept" -> next lines). Starts a new dialogue if none is open.
+        /// </summary>
+        public void ContinueWith(DialogueDataSO dialogueData)
+        {
+            if (!IsValid(dialogueData)) return;
+            if (!IsDialogueActive)
+            {
+                StartDialogue(dialogueData, DialogueSource, _currentShop);
+                return;
+            }
+
+            BeginDialogue(dialogueData);
+        }
+
+        /// <summary>
         /// Loads a dialogue into the open dialogue box without firing start/close events.
         /// Used for the first dialogue and for chained ContinueDialogue responses.
         /// </summary>
@@ -314,6 +330,25 @@ namespace Gameplay.Interaction
 
                 case DialogueResponseAction.EndDialogue:
                     CloseDialogue();
+                    break;
+
+                case DialogueResponseAction.OpenUpgrades:
+                    CloseDialogue();
+                    UI.Runtime.UpgradeUI.Open();
+                    break;
+
+                case DialogueResponseAction.CookMeat:
+                    CloseDialogue();
+                    Gameplay.Cooking.CookingService.CookAtCook();
+                    break;
+
+                case DialogueResponseAction.Custom:
+                    var callback = response.Callback;
+                    var before = _currentDialogue;
+                    callback?.Invoke();
+                    // The callback may have chained another dialogue (BeginDialogue / StartDialogue); otherwise close.
+                    if (IsDialogueActive && _currentDialogue == before)
+                        CloseDialogue();
                     break;
             }
         }

@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 376277e17ce922e4c914e1715ddf7c50, type: 3}
+  m_Name: ElderQuests
+  m_EditorClassIdentifier: Assembly-CSharp::Data.Economy.QuestChainSO
+  ElderName: "Stare\u0161ina Radomir"
+  AllDoneLines:
+  - "U\u010Dinio si za selo vi\u0161e nego iko pre tebe."
+  - "Ka\u017Eu da tamnica ide jo\u0161 dublje... Kad bude\u0161 spreman, selo \u0107e
+    te \u010Dekati."
+  Quests:
+  - Title: Drva za zimu
+    Intro:
+    - "Dobro do\u0161ao, putni\u010De. Ja sam Radomir, stare\u0161ina ovog sela."
+    - "Zima je blizu, a ognji\u0161ta su prazna. Donesi mi 10 drva iz \u0161ume."
+    Objective: 0
+    Resource: 0
+    Target: 
+    Amount: 10
+    ObjectiveText: Donesi drvo
+    CompletionText: "Ognji\u0161ta \u0107e goreti. Hvala ti."
+    RewardGros: 15
+    RewardXp: 10
+  - Title: Vukovi oko sela
+    Intro:
+    - "Vukovi su no\u0107as odneli dve ovce."
+    - "Ubij tri vuka. Dr\u017Ei \u0161tit gore - napadaju brzo."
+    Objective: 1
+    Resource: 0
+    Target: Wolf
+    Amount: 3
+    ObjectiveText: Ubij vukove
+    CompletionText: Stado je opet bezbedno.
+    RewardGros: 25
+    RewardXp: 15
+  - Title: "Ko\u017Ea za kova\u010Da"
+    Intro:
+    - "Kova\u010Du treba ko\u017Ea za kai\u0161eve i oklope."
+    - "Donesi mi 5 ko\u017Ea. Kova\u010D \u0107e ti zauzvrat lak\u0161e oja\u010Dati
+      opremu."
+    Objective: 0
+    Resource: 2
+    Target: 
+    Amount: 5
+    ObjectiveText: "Donesi ko\u017Eu"
+    CompletionText: "Kova\u010D \u0107e biti zadovoljan."
+    RewardGros: 20
+    RewardXp: 15
+  - Title: Silazak u tamu
+    Intro:
+    - "Ispod brda je stara tamnica. Iz nje no\u0107u dopire vrisak Drekavca."
+    - "Si\u0111i i prona\u0111i izlaz prvog nivoa. Pazi - Drekavac zasvetli pre nego
+      \u0161to sko\u010Di."
+    Objective: 2
+    Resource: 0
+    Target: 
+    Amount: 2
+    ObjectiveText: "Pre\u0111i prvi nivo tamnice"
+    CompletionText: "Vratio si se \u017Eiv. Malo ko je to uspeo."
+    RewardGros: 40
+    RewardXp: 25
+  - Title: "Ti\u0161ina u tamnici"
+    Intro:
+    - Vrisak Drekavca ne da deci da spavaju.
+    - Ubij petoricu. Blokiraj ili izmakni kad zasvetle.
+    Objective: 1
+    Resource: 0
+    Target: Drekavac
+    Amount: 5
+    ObjectiveText: Ubij Drekavce
+    CompletionText: "No\u0107as \u0107e selo spavati mirno."
+    RewardGros: 50
+    RewardXp: 30
+  - Title: Gvozdena volja
+    Intro:
+    - "Na drugom nivou tamnice ima gvo\u017E\u0111a, ali i Rusalki."
+    - "Njihove strele usporavaju - dr\u017Ei distancu i uzvrati lukom. Donesi mi
+      8 gvo\u017E\u0111a."
+    Objective: 0
+    Resource: 5
+    Target: 
+    Amount: 8
+    ObjectiveText: "Donesi gvo\u017E\u0111e"
+    CompletionText: "Od ovoga \u0107emo iskovati nove motike i ma\u010Deve."
+    RewardGros: 60
+    RewardXp: 35
+  - Title: Vodene utvare
+    Intro:
+    - "Rusalke mame na\u0161e ljude u dubinu."
+    - "Ubij \u010Detiri Rusalke."
+    Objective: 1
+    Resource: 0
+    Target: Rusalka
+    Amount: 4
+    ObjectiveText: Ubij Rusalke
+    CompletionText: Pesma iz dubine je utihnula.
+    RewardGros: 70
+    RewardXp: 40
+  - Title: Zlato iz dubine
+    Intro:
+    - "Tre\u0107i nivo krije zlato. \u010Cuva ga Milosnica - lebdi i nikad ne sle\u0107e."
+    - "Samo luk je mo\u017Ee dohvatiti. Donesi mi 5 zlata."
+    Objective: 0
+    Resource: 6
+    Target: 
+    Amount: 5
+    ObjectiveText: Donesi zlato
+    CompletionText: Zlato za nove zvona i nove zidove. Selo ti duguje.
+    RewardGros: 100
+    RewardXp: 50
+  - Title: Gospodarica neba
+    Intro:
+    - "Milosnice se mno\u017Ee i sve \u010De\u0161\u0107e izlaze iz tamnice."
+    - "Ubij tri. Neka ti strele budu o\u0161tre."
+    Objective: 1
+    Resource: 0
+    Target: Milosnica
+    Amount: 3
+    ObjectiveText: Ubij Milosnice
+    CompletionText: Ti si pravi junak ovog kraja.
+    RewardGros: 120
+    RewardXp: 60

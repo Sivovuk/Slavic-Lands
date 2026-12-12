@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Item_Coal
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.ItemSO
   _itemId: Item_Coal
-  _itemName: Ugalj (Coal)
-  _description: "Goru\u0107i ugljen za kova\u010Dnicu."
+  _itemName: Ugalj
+  _description: "Gorivo za kova\u010Dnicu."
   _icon: {fileID: 0}
   _category: 0
-  _buyPrice: 8
-  _sellPrice: 4
+  _buyPrice: 5
+  _sellPrice: 2
   _isStackable: 1
   _maxStackSize: 99
   _isRawResource: 1

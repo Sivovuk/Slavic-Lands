@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item_Crystal
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.ItemSO
   _itemId: Item_Crystal
-  _itemName: Kristal (Crystal)
-  _description: Rijedak kristal.
+  _itemName: Kristal
+  _description: Redak kristal iz dubina.
   _icon: {fileID: 0}
   _category: 0
-  _buyPrice: 50
+  _buyPrice: 60
   _sellPrice: 25
   _isStackable: 1
   _maxStackSize: 99

@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d0ab09f6ed87a34d96fc372e9139043, type: 3}
+  m_Name: EquipmentUpgrades
+  m_EditorClassIdentifier: Assembly-CSharp::Data.Economy.EquipmentUpgradeSO
+  WeaponDamagePerTier: 0.25
+  ToolDamagePerTier: 0.35
+  ArmorReductionPerTier: 0.1
+  WeaponTiers:
+  - Name: "Oja\u010Dano"
+    Costs:
+    - ResourceType: 0
+      Amount: 10
+    - ResourceType: 2
+      Amount: 3
+    GrosCost: 15
+  - Name: Gvozdeno
+    Costs:
+    - ResourceType: 2
+      Amount: 4
+    - ResourceType: 5
+      Amount: 8
+    - ResourceType: 4
+      Amount: 6
+    GrosCost: 50
+  - Name: Zlatom kovano
+    Costs:
+    - ResourceType: 2
+      Amount: 6
+    - ResourceType: 5
+      Amount: 12
+    - ResourceType: 6
+      Amount: 6
+    - ResourceType: 7
+      Amount: 3
+    GrosCost: 150
+  ToolTiers:
+  - Name: "Oja\u010Dano"
+    Costs:
+    - ResourceType: 0
+      Amount: 8
+    - ResourceType: 2
+      Amount: 2
+    GrosCost: 10
+  - Name: Gvozdeno
+    Costs:
+    - ResourceType: 2
+      Amount: 3
+    - ResourceType: 5
+      Amount: 6
+    - ResourceType: 4
+      Amount: 5
+    GrosCost: 40
+  - Name: Zlatom kovano
+    Costs:
+    - ResourceType: 2
+      Amount: 4
+    - ResourceType: 5
+      Amount: 10
+    - ResourceType: 6
+      Amount: 5
+    - ResourceType: 7
+      Amount: 2
+    GrosCost: 120
+  ArmorTiers:
+  - Name: "Ko\u017Eni oklop"
+    Costs:
+    - ResourceType: 0
+      Amount: 6
+    - ResourceType: 2
+      Amount: 8
+    GrosCost: 20
+  - Name: "Veri\u017Enja\u010Da"
+    Costs:
+    - ResourceType: 2
+      Amount: 6
+    - ResourceType: 5
+      Amount: 12
+    - ResourceType: 4
+      Amount: 8
+    GrosCost: 60
+  - Name: Ljuskasti oklop
+    Costs:
+    - ResourceType: 2
+      Amount: 8
+    - ResourceType: 5
+      Amount: 15
+    - ResourceType: 6
+      Amount: 8
+    - ResourceType: 7
+      Amount: 4
+    GrosCost: 180

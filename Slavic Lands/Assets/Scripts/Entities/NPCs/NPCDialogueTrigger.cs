@@ -61,10 +61,17 @@ namespace Entities
             if (FindClosestInRange() != this)
                 return;
 
-            if (_dialogueData == null)
+            // Runtime dialogue (quests, small talk, cook) wins over the fixed asset.
+            DialogueDataSO data = null;
+            if (TryGetComponent(out IDialogueProvider provider))
+                data = provider.BuildDialogue();
+            if (data == null)
+                data = _dialogueData;
+
+            if (data == null)
                 return;
 
-            dialogueManager.StartDialogue(_dialogueData, gameObject, _shopData);
+            dialogueManager.StartDialogue(data, gameObject, _shopData);
         }
 
         /// <summary>
@@ -109,6 +116,24 @@ namespace Entities
 
         }
 
+        public string NpcName
+        {
+            get => _npcName;
+            set => _npcName = value;
+        }
+
+        public DialogueDataSO DialogueData
+        {
+            get => _dialogueData;
+            set => _dialogueData = value;
+        }
+
+        public Data.Shop.ShopSO ShopData
+        {
+            get => _shopData;
+            set => _shopData = value;
+        }
+
         private static NPCDialogueTrigger FindClosestInRange()
         {
             NPCDialogueTrigger closest = null;
@@ -118,7 +143,8 @@ namespace Entities
             {
                 if (trigger == null || trigger._playerColliders.Count == 0 ||
                     trigger._playerInputSystem == null ||
-                    (trigger._dialogueData == null && trigger._shopData == null))
+                    (trigger._dialogueData == null && trigger._shopData == null &&
+                     !trigger.TryGetComponent<IDialogueProvider>(out _)))
                     continue;
 
                 float distance = (trigger.transform.position - trigger._playerInputSystem.transform.position).sqrMagnitude;

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a906cdb546d4912aa922546f6d931f1, type: 3}
+  m_Name: DialogueTrader
+  m_EditorClassIdentifier: Assembly-CSharp::Data.Interaction.DialogueDataSO
+  Sentences:
+  - "Svrati, putni\u010De! Mladice, napici, strele..."
+  - "A otkupljujem meso, ko\u017Eu, drvo i perje - po po\u0161tenoj ceni."
+  Responses:
+  - Text: Da vidim robu.
+    Action: 1
+    NextDialogue: {fileID: 0}
+  - Text: "Mo\u017Eda kasnije."
+    Action: 2
+    NextDialogue: {fileID: 0}

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Text;
 using Data.Crafting;
 using Data.Items;
@@ -207,6 +207,14 @@ namespace UI.Shop
 
         public void SetTab(ShopTabMode mode)
         {
+            // Phase 3: smith upgrades live in their own window.
+            if (mode == ShopTabMode.Upgrade)
+            {
+                CloseShopUI();
+                UI.Runtime.UpgradeUI.Open();
+                return;
+            }
+
             _currentTab = mode;
             _selectedItemEntry = null;
             _selectedRecipe = null;
@@ -230,9 +238,9 @@ namespace UI.Shop
             if (_playerGoldText != null)
             {
                 int gold = PlayerController.Instance != null && PlayerController.Instance.PlayerResources != null
-                    ? PlayerController.Instance.PlayerResources.GetGold()
+                    ? PlayerController.Instance.PlayerResources.GetGros()
                     : 0;
-                _playerGoldText.text = $"Zlato: {gold}g";
+                _playerGoldText.text = $"Groš: {gold}";
             }
         }
 
@@ -361,7 +369,7 @@ namespace UI.Shop
                 {
                     int total = _selectedItemEntry.GetEffectiveBuyPrice() * _currentQuantity;
                     if (_detailTotalCostText != null)
-                        _detailTotalCostText.text = $"Ukupna cijena: {total} zlata";
+                        _detailTotalCostText.text = $"Ukupna cijena: {total} groša";
 
                     if (_actionButtonText != null)
                         _actionButtonText.text = $"Kupi ({total}g)";
@@ -370,7 +378,7 @@ namespace UI.Shop
                 {
                     int total = _selectedItemEntry.GetEffectiveSellPrice() * _currentQuantity;
                     if (_detailTotalCostText != null)
-                        _detailTotalCostText.text = $"Ukupna zarada: {total} zlata";
+                        _detailTotalCostText.text = $"Ukupna zarada: {total} groša";
 
                     if (_actionButtonText != null)
                         _actionButtonText.text = $"Prodaj (+{total}g)";
@@ -422,7 +430,7 @@ namespace UI.Shop
                 int totalGoldCost = _selectedRecipe.GoldCost * _currentQuantity;
                 if (_detailTotalCostText != null)
                 {
-                    _detailTotalCostText.text = totalGoldCost > 0 ? $"Cijena kovanja: {totalGoldCost} zlata" : "Besplatno kovanje";
+                    _detailTotalCostText.text = totalGoldCost > 0 ? $"Cijena kovanja: {totalGoldCost} groša" : "Besplatno kovanje";
                 }
 
                 if (_actionButtonText != null)

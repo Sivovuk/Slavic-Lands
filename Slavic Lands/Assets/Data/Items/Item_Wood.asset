@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Item_Wood
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.ItemSO
   _itemId: Item_Wood
-  _itemName: Drvo (Wood)
-  _description: Sirovo drvo.
+  _itemName: Drvo
+  _description: "Generi\u010Dko drvo iz \u0161ume."
   _icon: {fileID: 0}
   _category: 0
-  _buyPrice: 4
-  _sellPrice: 2
+  _buyPrice: 3
+  _sellPrice: 1
   _isStackable: 1
   _maxStackSize: 99
   _isRawResource: 1

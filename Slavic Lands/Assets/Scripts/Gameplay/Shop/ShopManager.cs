@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Data.Items;
 using Data.Shop;
 using Gameplay.Player;
@@ -86,17 +86,17 @@ namespace Gameplay.Shop
             int unitPrice = entry.GetEffectiveBuyPrice();
             int totalPrice = unitPrice * quantity;
 
-            int currentGold = player.PlayerResources.GetGold();
+            int currentGold = player.PlayerResources.GetGros();
             if (currentGold < totalPrice)
             {
-                message = $"Nedovoljno zlata! Potrebno: {totalPrice}, imaš: {currentGold}.";
+                message = $"Nedovoljno groša! Potrebno: {totalPrice}, imaš: {currentGold}.";
                 return false;
             }
 
             // Deduct Gold
-            if (!player.TrySpendGold(totalPrice))
+            if (!player.TrySpendGros(totalPrice))
             {
-                message = "Greška pri plaćanju zlata.";
+                message = "Greška pri plaćanju groša.";
                 return false;
             }
 
@@ -115,7 +115,7 @@ namespace Gameplay.Shop
                 entry.Stock -= quantity;
             }
 
-            message = $"Uspješno kupljeno {quantity}x {entry.Item.ItemName} za {totalPrice} zlata.";
+            message = $"Uspješno kupljeno {quantity}x {entry.Item.ItemName} za {totalPrice} groša.";
             OnTransactionCompleted?.Invoke(entry.Item, quantity, true);
             return true;
         }
@@ -187,7 +187,7 @@ namespace Gameplay.Shop
             int totalGain = unitPrice * quantity;
 
             // Add Gold
-            player.PlayerResources.AddGold(totalGain);
+            player.PlayerResources.AddGros(totalGain);
             player.SavePlayer();
 
             if (!entry.IsUnlimited)
@@ -195,7 +195,7 @@ namespace Gameplay.Shop
                 entry.Stock += quantity;
             }
 
-            message = $"Uspješno prodano {quantity}x {entry.Item.ItemName} za {totalGain} zlata.";
+            message = $"Uspješno prodano {quantity}x {entry.Item.ItemName} za {totalGain} groša.";
             OnTransactionCompleted?.Invoke(entry.Item, quantity, false);
             return true;
         }

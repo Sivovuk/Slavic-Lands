@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Data.Crafting;
 using Gameplay.Player;
 using UnityEngine;
@@ -47,9 +47,9 @@ namespace Gameplay.Crafting
 
             // Check Gold cost if any
             int totalGoldCost = recipe.GoldCost * quantity;
-            if (totalGoldCost > 0 && player.PlayerResources.GetGold() < totalGoldCost)
+            if (totalGoldCost > 0 && player.PlayerResources.GetGros() < totalGoldCost)
             {
-                message = $"Nedovoljno zlata za izradu! Potrebno: {totalGoldCost} zlata.";
+                message = $"Nedovoljno groša za izradu! Potrebno: {totalGoldCost} groša.";
                 return false;
             }
 
@@ -99,7 +99,7 @@ namespace Gameplay.Crafting
             // Spend gold fee if any
             if (totalGoldCost > 0)
             {
-                player.TrySpendGold(totalGoldCost);
+                player.TrySpendGros(totalGoldCost);
             }
 
             // Consume all ingredients

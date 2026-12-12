@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using Data.Shop;
 using Entities;
 using Gameplay.Crafting;
@@ -136,7 +136,7 @@ namespace Editor
                 TMP_Text titleText = CreateText(header.transform, "TitleText", "Trgovina", 30, TextAlignmentOptions.Left, new Vector2(30, -35), new Vector2(400, 50));
                 titleText.color = new Color(1f, 0.88f, 0.4f, 1f);
 
-                TMP_Text goldText = CreateText(header.transform, "GoldText", "Zlato: 0g", 24, TextAlignmentOptions.Right, new Vector2(-120, -35), new Vector2(300, 50));
+                TMP_Text goldText = CreateText(header.transform, "GoldText", "Groš: 0", 24, TextAlignmentOptions.Right, new Vector2(-120, -35), new Vector2(300, 50));
                 goldText.color = new Color(1f, 0.85f, 0.2f, 1f);
 
                 Button closeBtn = CreateButton(header.transform, "BtnClose", "X", new Vector2(-35, -35), new Vector2(50, 45), new Color(0.6f, 0.2f, 0.2f, 1f));

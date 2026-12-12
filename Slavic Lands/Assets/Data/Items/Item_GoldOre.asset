@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Item_GoldOre
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.ItemSO
   _itemId: Item_GoldOre
-  _itemName: Ruda Zlata (Gold Ore)
-  _description: Sirova zlatna ruda.
+  _itemName: Zlato
+  _description: "Zlatna ruda sa tre\u0107eg nivoa."
   _icon: {fileID: 0}
   _category: 0
   _buyPrice: 30
-  _sellPrice: 15
+  _sellPrice: 12
   _isStackable: 1
   _maxStackSize: 99
   _isRawResource: 1

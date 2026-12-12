@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Item_Hide
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.ItemSO
   _itemId: Item_Hide
-  _itemName: "Ko\u017Ea (Hide)"
+  _itemName: "Ko\u017Ea"
   _description: "\u017Divotinjska ko\u017Ea."
   _icon: {fileID: 0}
   _category: 0
-  _buyPrice: 10
-  _sellPrice: 5
+  _buyPrice: 8
+  _sellPrice: 3
   _isStackable: 1
   _maxStackSize: 99
   _isRawResource: 1

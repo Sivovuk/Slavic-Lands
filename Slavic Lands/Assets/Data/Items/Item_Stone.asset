@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Item_Stone
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.ItemSO
   _itemId: Item_Stone
-  _itemName: Kamen (Stone)
-  _description: "\u010Cvrsti kamen."
+  _itemName: Kamen
+  _description: Kamen iz stena.
   _icon: {fileID: 0}
   _category: 0
-  _buyPrice: 5
-  _sellPrice: 2
+  _buyPrice: 3
+  _sellPrice: 1
   _isStackable: 1
   _maxStackSize: 99
   _isRawResource: 1

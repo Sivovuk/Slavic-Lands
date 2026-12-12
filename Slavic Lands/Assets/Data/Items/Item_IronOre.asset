@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Item_IronOre
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.ItemSO
   _itemId: Item_IronOre
-  _itemName: "Ruda \u017Deljeza (Iron Ore)"
-  _description: "Sirova \u017Eeljezna ruda."
+  _itemName: "Gvo\u017E\u0111e"
+  _description: Gvozdena ruda iz tamnice.
   _icon: {fileID: 0}
   _category: 0
-  _buyPrice: 15
-  _sellPrice: 7
+  _buyPrice: 12
+  _sellPrice: 5
   _isStackable: 1
   _maxStackSize: 99
   _isRawResource: 1
