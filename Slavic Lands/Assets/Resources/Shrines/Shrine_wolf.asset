@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c22ef2c2d0cc951458dac7ea01fd83ea, type: 3}
+  m_Name: Shrine_wolf
+  m_EditorClassIdentifier: Assembly-CSharp::Data.Shrines.ShrineSO
+  Id: wolf
+  ShrineName: "Svetili\u0161te Vuka"
+  DeityName: "Da\u017Ebog"
+  BlessingDescription: "+25% \u0161tete ratnom sekirom, Zamahom i \u0161titom, Zamah
+    se puni 30% br\u017Ee."
+  Color: {r: 1, g: 0.72, b: 0.25, a: 1}
+  Sacrifices:
+  - Costs:
+    - ResourceType: 16
+      Amount: 2
+  - Costs:
+    - ResourceType: 8
+      Amount: 6
+  DurationSeconds: 360
+  MeleeDamageMultiplier: 1.25
+  SlashCooldownMultiplier: 0.7
+  MaxHealthMultiplier: 1
+  BlockStaminaMultiplier: 1
+  BowDamageMultiplier: 1
+  BowCooldownMultiplier: 1
+  PiercingArrowMultiplier: 1
+  StaminaRegenMultiplier: 1
+  HealthRegenMultiplier: 1
+  DashCostMultiplier: 1

@@ -48,6 +48,20 @@ namespace SaveSystem
 
         public List<int> EquipmentTiers = new();  // Smith upgrade tier per UpgradeSlot (0 = basic)
         public QuestSaveData Quests = new();
+
+        // --- SHRINES AND BESTIARY (Phase 7) ---
+
+        public string BlessingId = string.Empty;  // Active shrine blessing (ShrineSO.Id), empty = none
+        public float BlessingRemaining;           // Seconds left on the blessing
+        public List<BestiarySaveData> Bestiary = new();
+    }
+
+    /// <summary>Bestiary entry: how many of this kind the player has killed (unlocks lore and tips).</summary>
+    [Serializable]
+    public class BestiarySaveData
+    {
+        public string Kind;               // EntityBase.KindName (EntitySO asset name)
+        public int Kills;
     }
 
     /// <summary>

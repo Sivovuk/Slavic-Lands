@@ -59,8 +59,9 @@ Za čist start uključi `SaveAdminTool` → *Reseting Save Data On Load* na obje
 | Desni klik | Blok štitom |
 | Q (drži) | Točak opreme: ratna sekira + štit, luk, sekira, kramp |
 | 1 / 2 / 3 | Veštine: Zamah, Udarac štitom, Probojna strela |
-| E | Razgovor, ulaz u tamnicu, branje biljaka, izlaz nivoa |
+| E | Razgovor, ulaz u tamnicu, branje biljaka, žrtva na svetilištu, izlaz nivoa |
 | Tab | Profil igrača (nivo, veštine) |
+| B | Bestijarijum |
 | C | Izrada strela |
 | F | Jedenje (meso, kuvano meso, napitak) |
 | V | Sadnja mladice |
@@ -75,10 +76,10 @@ Za čist start uključi `SaveAdminTool` → *Reseting Save Data On Load* na obje
 | 1 | Osnovna petlja i borba: blok, dash, izdržljivost, hrana, smrt i Corpse Run, mladice, jazbine životinja, izrada strela, HUD | urađeno |
 | 2 | Nivoi igrača i veština (max 30), tamnica nivoi 1–3, mobovi Drekavac, Milosnica, Rusalka | urađeno |
 | 3 | Ekonomija sela u grošima: questovi starešine, nadogradnja opreme kod kovača, kuvanje, dijalozi, prodavnica, seljani | urađeno |
-| 4 | Tamnica nivoi 4–12, kristali od 8. nivoa, 7 mobova (Nežit, Talason, Psoglav, Vampir, Todorac, Leši, Ala), bosovi Patuljak (6) i Zmaj (12). Mobovi daju samo XP. | urađeno, čeka proveru u Play Mode |
+| 4 | Tamnica nivoi 4–12, kristali od 8. nivoa, 7 mobova (Nežit, Talason, Psoglav, Vampir, Todorac, Leši, Ala), bosovi Patuljak (6) i Zmaj (12). Mobovi daju samo XP. | urađeno |
 | 5 | Combat feel: hit-stop, drmanje kamere, brojevi štete, partikli, telegrafi napada, oznaka za Corpse Run | urađeno |
-| 6 | Audio (SFX, krici bića, muzika, ambijent), dan i noć (noću su životinje agresivnije), vreme, lekovite biljke i napici | urađeno, čeka proveru u Play Mode |
-| 7 | 4 slovenska svetilišta (Dažbog/vuk, Veles/medved, Perun/orao, Živa/jelen): žrtva daje privremeni buff, aktivan je samo jedan. Bestijarijum. | sledeće |
+| 6 | Audio (SFX, krici bića, muzika, ambijent), dan i noć (noću su životinje agresivnije), vreme, lekovite biljke i napici | urađeno |
+| 7 | 4 slovenska svetilišta (Dažbog/vuk, Veles/medved, Perun/orao, Živa/jelen): žrtva daje privremeni blagoslov, aktivan je samo jedan. Trofeji životinja. Bestijarijum (B). | urađeno, čeka proveru u Play Mode |
 | 8 | Kompletan save/load, glavni meni, pauza, podešavanja, tutorijal, finalni balans (oko 30. nivoa kod Zmaja) | |
 | 9 | Vizuelni inventar (do tada je tekstualni) i loot tabele mobova | |
 
@@ -90,11 +91,20 @@ Kod koji je napisan unapred za kasnije faze stoji u `_Parked/` (van Unity projek
 
 ## Igra ukratko
 
-- **Resursi:** drvo (bukva, breza, hrast, bor), kamen, ugalj, gvožđe, zlato, kristal, koža, meso, perje, mladice, strele, lekovite biljke, groš (valuta). Kamen i ruda se vraćaju u stenu s vremenom. Drveće se vraća samo ako posadiš mladicu.
+- **Resursi:** drvo (bukva, breza, hrast, bor), kamen, ugalj, gvožđe, zlato, kristal, koža, meso, perje, mladice, strele, lekovite biljke, groš (valuta). Trofeji za svetilišta: vučja, medveđa i jelenja koža (po jedna od svake ulovljene životinje). Kamen i ruda se vraćaju u stenu s vremenom. Drveće se vraća samo ako posadiš mladicu.
 - **Životinje:** vuk, medved, jelen, zec, orao. Agresivne životinje najavljuju napad (0,35 s) i noću vide dalje i udaraju jače.
 - **Tamnica:** 12 nivoa. Do izlaza nivoa N otključava se nivo N+1. Sadržaj nivoa se generiše pri svakom ulasku. Izlaz nivoa sa bosom je zapečaćen dok bos ne padne.
 - **Smrt:** resursi ostaju na mestu smrti (leš sa svetlosnim stubom i strelicom na ivici ekrana). Kad ih pokupiš, vraćaju se.
 - **Selo:** starešina Radomir (lanac questova), kovač (nadogradnja 5 slotova × 3 nivoa), trgovac, kuvarica (kuvano meso, napici), seljani sa savetima.
+- **Svetilišta:** četiri, u šumi (pored jazbine svoje životinje kad ona postoji). E prinosi prvu žrtvu koju imaš i daje blagoslov na 6 minuta. Novi blagoslov zamenjuje stari. Vrednosti su u `Assets/Resources/Shrines`.
+
+  | Svetilište | Žrtva | Blagoslov |
+  |---|---|---|
+  | Vuka (Dažbog) | 2 vučje kože ili 6 sirovog mesa | +25% štete ratnom sekirom, Zamahom i štitom, Zamah 30% brže |
+  | Medveda (Veles) | 1 medveđa koža ili 10 sirovog mesa | +30% max zdravlja, blok troši 40% manje izdržljivosti |
+  | Orla (Perun) | 6 perja | +25% štete lukom, 25% brži luk, +50% munje na Probojnoj streli |
+  | Jelena (Živa) | 2 jelenje kože ili 5 lekovitih biljaka | izdržljivost 50% brže, zdravlje 2x brže, dash 40% jeftiniji |
+- **Bestijarijum (B):** 17 bića (životinje, bića tamnice, bosovi). Prvo ubistvo otključava zapis i priču, treće (kod bosova prvo) taktički savet. Tekstovi su u `Assets/Resources/Bestiary`.
 - **Napredak:** XP od borbe, seče, kopanja i luka. Svaki nivo igrača daje 1 poen za veštine (Tab).
 
 ---
@@ -109,7 +119,7 @@ Slavic-Lands/
    └─ Assets/
       ├─ Data/             ScriptableObject asseti (entiteti, resursi, itemi, prodavnice, ekonomija, dijalozi)
       ├─ Prefabs/          igrač, životinje, mobovi, selo, tamnica, UI
-      ├─ Resources/Audio/  SoundLibrary (zvukovi; prazan slot = privremeni sintetizovani zvuk)
+      ├─ Resources/        Audio/SoundLibrary (prazan slot = sintetizovani zvuk), Shrines/, Bestiary/
       ├─ Scenes/           Village.unity (jedina scena: selo, šuma, tamnica)
       ├─ Settings/         Input System, URP
       └─ Scripts/
@@ -174,14 +184,11 @@ Slavic-Lands/
 
 | Meni | Šta radi |
 |---|---|
-| Slavic Lands → Setup Phase 1 | Igrač, HUD, podaci za mladice i strele |
+| Slavic Lands → Setup Phase 7 | Jednokratno: asseti svetilišta i Bestijarijuma, svetilišta u šumi ili pored jazbina. Briše se kad se pokrene. |
 | Slavic Lands → World → Create Den / Burrow / Nest | Jazbine za vukove, medvede, zečeve, jelene, orlove |
-| Slavic Lands → Debug → … | Test resursi, ubij igrača, reset sveta (Play Mode) |
-| Slavic Lands → Setup Phase 2 | Tamnica 1–3, mobovi, izlazi nivoa |
-| Slavic Lands → Setup Phase 3 | Predmeti i cene, prodavnice, quest lanac, nadogradnje, NPC-ovi sela |
-| Slavic Lands → Setup Phase 4 | Nivoi 4–12, novi mobovi i bosovi, kristali |
-| Slavic Lands → Setup Phase 6 | Biblioteka zvukova, zona sela, lekovite biljke |
-| Slavic Lands → Create Herb | Ručno postavljanje lekovite biljke |
+| Slavic Lands → World → Create Herb | Lekovita biljka na sredini Scene prozora |
+| Slavic Lands → World → Create Shrine – … | Svetilište (Dažbog, Veles, Perun, Živa) na sredini Scene prozora |
+| Slavic Lands → Debug → … | Test resursi (i trofeji), ubij igrača, reset sveta (Play Mode) |
 | Tools → Setup Shop Assets / Setup Shop Scene & UI | Stari alati za prodavnicu. **Ne pokretati**: pregaze podešavanja iz Faze 3. |
 
 Setup alati su idempotentni (sigurno ih je pokrenuti ponovo) i rade sa otvorenom `Village` scenom. Posle pokretanja scenu treba sačuvati (Ctrl+S).

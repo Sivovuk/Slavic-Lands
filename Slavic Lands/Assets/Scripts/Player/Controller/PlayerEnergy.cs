@@ -85,7 +85,7 @@ namespace Gameplay.Player
             if (_regenBlocked || _currentEnergy >= _maxEnergy) return;
             if (Time.time - _lastSpendTime < _regenDelay) return;
 
-            ModifyEnergy(_regenPerSecond * Time.deltaTime);
+            ModifyEnergy(_regenPerSecond * Gameplay.Shrines.ShrineBlessing.StaminaRegen * Time.deltaTime);
 
             if (_isExhausted && _currentEnergy >= _maxEnergy * _exhaustedRecoverFraction)
                 _isExhausted = false;

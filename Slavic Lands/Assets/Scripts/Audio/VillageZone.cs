@@ -4,7 +4,7 @@ namespace GameAudio
 {
     /// <summary>
     /// Trigger area of the village (Phase 6). Inside it the village music plays instead of the forest music.
-    /// Created by "Slavic Lands/Setup Phase 6" around the village NPCs - resize the BoxCollider2D as needed.
+    /// Trigger box around the village NPCs (object "Zona sela (muzika)") - resize the BoxCollider2D as needed.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
     public class VillageZone : MonoBehaviour

@@ -21,6 +21,9 @@
             ResourceType.CookedMeat => "Kuvano meso",
             ResourceType.HealthPotion => "Napitak zdravlja",
             ResourceType.Herb => "Lekovita biljka",
+            ResourceType.WolfPelt => "Vučja koža",
+            ResourceType.BearPelt => "Medveđa koža",
+            ResourceType.DeerHide => "Jelenja koža",
             _ => type.ToString()
         };
 

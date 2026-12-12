@@ -85,8 +85,7 @@ namespace Gameplay.Player
 
         /// <summary>
         /// Phase 1 systems are added automatically so the existing Player prefab works without manual setup.
-        /// If a component is already on the prefab (e.g. added by "Slavic Lands/Setup Phase 1" with
-        /// configured data), that one is used. Order matters: input/state first, then their listeners.
+        /// If a component is already on the prefab (with configured data), that one is used. Order matters: input/state first, then their listeners.
         /// </summary>
         private void EnsurePhase1Components()
         {
@@ -105,6 +104,10 @@ namespace Gameplay.Player
 
             // Phase 5
             EnsureComponent<Combat.Feedback.PlayerCombatFeedback>();
+
+            // Phase 7
+            EnsureComponent<Gameplay.Shrines.ShrineBlessing>();
+            EnsureComponent<Gameplay.Bestiary.BestiaryJournal>();
         }
 
         private T EnsureComponent<T>() where T : Component
@@ -128,6 +131,11 @@ namespace Gameplay.Player
             if (_loadedSaveData != null)
             {
                 var saveData = _loadedSaveData;
+
+                // Phase 7: blessing first (Veles changes max HP before the saved HP is applied), then the bestiary.
+                GetComponent<Gameplay.Shrines.ShrineBlessing>()?.LoadFromSaveData(saveData.BlessingId, saveData.BlessingRemaining);
+                GetComponent<Gameplay.Bestiary.BestiaryJournal>()?.LoadFromSaveData(saveData.Bestiary);
+
                 if (saveData.SchemaVersion >= 2)
                 {
                     PlayerHealth.LoadCurrentHealth(saveData.CurrentHealth);
@@ -328,6 +336,17 @@ namespace Gameplay.Player
                 saveData.Quests = quests.ToSaveData();
             else if (_loadedSaveData != null && _loadedSaveData.Quests != null)
                 saveData.Quests = _loadedSaveData.Quests;
+
+            var blessing = GetComponent<Gameplay.Shrines.ShrineBlessing>();
+            if (blessing != null)
+            {
+                saveData.BlessingId = blessing.SavedId;
+                saveData.BlessingRemaining = blessing.SavedRemaining;
+            }
+
+            var bestiary = GetComponent<Gameplay.Bestiary.BestiaryJournal>();
+            if (bestiary != null)
+                saveData.Bestiary = bestiary.ToSaveData();
 
             SaveManager.SavePlayer(saveData);
         }

@@ -178,6 +178,22 @@ namespace Gameplay.Player
             // Phase 3: smith upgrades (tiers 1-3) multiply weapon / tool damage.
             if (_upgrades == null) _upgrades = GetComponent<Gameplay.Upgrades.EquipmentUpgrades>();
             if (_upgrades != null) damage *= _upgrades.GetDamageMultiplier(tool);
+
+            // Phase 7: shrine blessing (Dažbog melee, Perun bow and lightning on Piercing Arrow).
+            switch (tool)
+            {
+                case ToolType.BattleAxe:
+                case ToolType.Slashed:
+                case ToolType.ShieldBash:
+                    damage *= Gameplay.Shrines.ShrineBlessing.MeleeDamage;
+                    break;
+                case ToolType.Bow:
+                    damage *= Gameplay.Shrines.ShrineBlessing.BowDamage;
+                    break;
+                case ToolType.PiercingArrow:
+                    damage *= Gameplay.Shrines.ShrineBlessing.BowDamage * Gameplay.Shrines.ShrineBlessing.PiercingArrow;
+                    break;
+            }
             return damage;
         }
 
@@ -216,7 +232,9 @@ namespace Gameplay.Player
                 return;
             }
 
-            _nextBasicAttackTime = Time.time + (_playerSO != null ? _playerSO.BasicAttackCooldown : 0.35f);
+            float basicCooldown = _playerSO != null ? _playerSO.BasicAttackCooldown : 0.35f;
+            if (_equippedTool == ToolType.Bow) basicCooldown *= Gameplay.Shrines.ShrineBlessing.BowCooldown; // Perun: faster shots
+            _nextBasicAttackTime = Time.time + basicCooldown;
             LockAction();
 
             switch (_equippedTool)
@@ -266,6 +284,8 @@ namespace Gameplay.Player
                 ToolType.PiercingArrow => _playerSO.PiercingArrowCooldown,
                 _ => 0f
             };
+
+            if (ability == ToolType.Slashed) baseCooldown *= Gameplay.Shrines.ShrineBlessing.SlashCooldown; // Dažbog
 
             int level = Mathf.Max(1, GetAbilityLevel(ability));
             return baseCooldown * Mathf.Max(0.1f, 1f - _playerSO.AbilityCooldownReductionPerLevel * (level - 1));

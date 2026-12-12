@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35ec14ded076d1247a802bab9b8628cc, type: 3}
+  m_Name: Bestiary
+  m_EditorClassIdentifier: Assembly-CSharp::Data.Bestiary.BestiarySO
+  _entries:
+  - Kind: Rabbit
+    DisplayName: Zec
+    Category: 0
+    Lore: "Pla\u0161ljiva \u0161umska \u017Eivotinja. Stari ka\u017Eu da zec koji
+      pretr\u010Di put najavljuje nevolju."
+    Tip: "Be\u017Ei \u010Dim te vidi. Luk je najbr\u017Ei na\u010Din da ga ulovi\u0161.
+      Daje meso."
+    KillsForTip: 3
+  - Kind: Stag
+    DisplayName: Jelen
+    Category: 0
+    Lore: "Gospodar proplanaka, \u017Divina \u017Eivotinja. Njegovi rogovi se ka\u010De
+      iznad vrata za zdravlje doma."
+    Tip: "Ne napada, ali be\u017Ei brzo. Prikradi se ili ga ga\u0111aj lukom. Jelenja
+      ko\u017Ea ide \u017Divi."
+    KillsForTip: 3
+  - Kind: Wolf
+    DisplayName: Vuk
+    Category: 0
+    Lore: "Da\u017Ebogov pas. Vuk se ne pominje imenom posle mraka, da ne bi \u010Duo
+      i do\u0161ao."
+    Tip: "Napada \u010Dim te vidi, a no\u0107u vidi dalje. Blokiraj crveni nalet,
+      pa uzvrati. Vu\u010Dja ko\u017Ea ide Da\u017Ebogu."
+    KillsForTip: 3
+  - Kind: Bear
+    DisplayName: Medved
+    Category: 0
+    Lore: "Velesov stra\u017Ear. Lovci ga zovu \u201Eonaj koji zna med\u201C, jer
+      mu se pravo ime ne izgovara."
+    Tip: "Udara te\u0161ko i dugo izdr\u017Ei. Ne stoj u mestu: dash u stranu, pa
+      napad sa le\u0111a. Medve\u0111a ko\u017Ea ide Velesu."
+    KillsForTip: 3
+  - Kind: Eagle
+    DisplayName: Orao
+    Category: 0
+    Lore: Perunova ptica, sedi na vrhu svetskog drveta i gleda na sve tri strane
+      sveta.
+    Tip: Ne napada, ali leti, pa ga dohvata samo luk. Perje ide Perunu i za strele.
+    KillsForTip: 3
+  - Kind: Drekavac
+    DisplayName: Drekavac
+    Category: 1
+    Lore: "Du\u0161a nekr\u0161tenog deteta koja vri\u0161ti u no\u0107i. Ka\u017Eu
+      da onaj ko \u010Duje njegov krik ne spava do zore."
+    Tip: "Juri pravo na tebe. Kad zatreperi crveno, podigni \u0161tit ili se izmakni,
+      pa udari."
+    KillsForTip: 3
+  - Kind: Rusalka
+    DisplayName: Rusalka
+    Category: 1
+    Lore: Udavljena devojka koja peva sa vode i mami putnike. Njena pesma je lepa
+      koliko i opasna.
+    Tip: "Dr\u017Ei se na razdaljini i baca vodu. Pribli\u017Ei se brzo, izme\u0111u
+      dva hica."
+    KillsForTip: 3
+  - Kind: Milosnica
+    DisplayName: Milosnica
+    Category: 1
+    Lore: "Vila koja ne dodiruje zemlju. Ljubazna je samo prema onome ko je ne gleda
+      u o\u010Di."
+    Tip: "Nikad ne sle\u0107e. Samo luk je dohvata. Pomeri se kad zasija plavo."
+    KillsForTip: 3
+  - Kind: Nezit
+    DisplayName: "Ne\u017Eit"
+    Category: 1
+    Lore: "Ne\u010Dastivi duh bolesti koji se uvla\u010Di u kosti. Bele luk na pragu
+      ga dr\u017Ei dalje od ku\u0107e."
+    Tip: "Napada izbliza i ne odustaje. Udarac \u0161titom ga o\u0161amuti i prekine
+      napad."
+    KillsForTip: 3
+  - Kind: Talason
+    DisplayName: Talason
+    Category: 1
+    Lore: "Senka ubijenog \u010Doveka zazidana u temelj. \u010Cuva podzemne hodnike
+      umesto zidova koje dr\u017Ei."
+    Tip: "Ga\u0111a iz daljine i hica su mu spori. Prilazi u cik-cak, ne pravo."
+    KillsForTip: 3
+  - Kind: Psoglav
+    DisplayName: Psoglav
+    Category: 1
+    Lore: "\u010Covek sa pse\u0107om glavom i jednim okom na \u010Delu. \u017Divi
+      u pe\u0107inama i hrani se onima koji zalutaju."
+    Tip: Brz i jak u blizini. Blokiraj crveni nalet, pa uzvrati Zamahom.
+    KillsForTip: 3
+  - Kind: Vampir
+    DisplayName: Vampir
+    Category: 1
+    Lore: "Mrtvac koji ustaje iz groba i pije krv \u017Eivih. Glog i beli luk su
+      mu najgori neprijatelji."
+    Tip: "Krade \u017Eivot udarcima i ume da se stvori iza tebe. Ne okre\u0107i mu
+      le\u0111a, dr\u017Ei \u0161tit ka njemu."
+    KillsForTip: 3
+  - Kind: Todorac
+    DisplayName: Todorac
+    Category: 1
+    Lore: "Konjanik u gvozdenom oklopu koji ja\u0161e u Todorovoj nedelji i gazi
+      sve na putu."
+    Tip: "Zalet se vidi izdaleka. Izmakni se u stranu dash-om i udari dok se okre\u0107e."
+    KillsForTip: 3
+  - Kind: Lesi
+    DisplayName: "Le\u0161i"
+    Category: 1
+    Lore: "\u0160umski duh koji zavodi putnike u krug. Vidi se samo kad on to ho\u0107e."
+    Tip: "Baca rasute hice iz daljine. Kre\u0107i se bo\u010Dno, ne stoj na jednom
+      mestu."
+    KillsForTip: 3
+  - Kind: Ala
+    DisplayName: Ala
+    Category: 1
+    Lore: "Demon oluje koji donosi grad i pro\u017Edire useve. Lebdi u crnom oblaku
+      nad poljima."
+    Tip: "Leti visoko i ga\u0111a odozgo. Samo luk je dohvata, a Perunov blagoslov
+      poma\u017Ee."
+    KillsForTip: 3
+  - Kind: Patuljak
+    DisplayName: Patuljak
+    Category: 2
+    Lore: "Kralj podzemnih rudnika, \u010Duvar blaga dubokih le\u017Ei\u0161ta. Kuje
+      oru\u017Eje koje niko ne sme da nosi."
+    Tip: "Pazi na narand\u017Easti krug: udar o zemlju se ne blokira, iza\u0111i
+      iz njega. Kad pobesni, napada br\u017Ee."
+    KillsForTip: 1
+  - Kind: Zmaj
+    DisplayName: Zmaj
+    Category: 2
+    Lore: "Ognjeni zmaj iz najdublje tame. Narod veruje da zmajevi brane polja od
+      Ale, ali ovaj \u010Duva samo sebe."
+    Tip: Izbliza udara, izdaleka baca vatru. Ponesi napitke i strele, i ne ostaj
+      dugo u mestu.
+    KillsForTip: 1

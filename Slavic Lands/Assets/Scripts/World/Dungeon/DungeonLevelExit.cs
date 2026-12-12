@@ -10,7 +10,7 @@ namespace Gameplay.Dungeon
     /// <summary>
     /// Exit at the far end of a dungeon level. Reaching it permanently unlocks the next level;
     /// pressing E here opens the travel menu (go deeper or back to the surface).
-    /// Created by "Slavic Lands/Setup Phase 2" at the spawn point farthest from the level start - move it as needed.
+    /// Placed at the spawn point farthest from the level start - move it as needed.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
     public class DungeonLevelExit : MonoBehaviour

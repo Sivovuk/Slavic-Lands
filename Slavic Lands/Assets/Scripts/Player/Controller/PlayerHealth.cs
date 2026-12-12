@@ -76,17 +76,24 @@ namespace Gameplay.Player
             _playerController = playerController;
             _playerSO = playerSO;
 
-            _maxHealth = playerSO.BaseHealth + (_playerController.PlayerProfile.PlayerLevelData.CurrentLevel * playerSO.LevelMultiplayer);
+            _maxHealth = ComputeMax(_playerController.PlayerProfile.PlayerLevelData.CurrentLevel);
             _currentHealth = _maxHealth;
             OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
         }
 
-        /// <summary>Level up: raise max HP and keep the same missing amount (level up never hurts).</summary>
+        /// <summary>Level-scaled max HP, times the shrine blessing (Veles, Phase 7).</summary>
+        private float ComputeMax(int playerLevel) =>
+            (_playerSO.BaseHealth + playerLevel * _playerSO.LevelMultiplayer) * Gameplay.Shrines.ShrineBlessing.MaxHealth;
+
+        /// <summary>Level up or blessing change: new max HP, keeping the same missing amount (never hurts).</summary>
         public void RecalculateMax(int playerLevel)
         {
             if (_playerSO == null) return;
-            float newMax = _playerSO.BaseHealth + playerLevel * _playerSO.LevelMultiplayer;
-            _currentHealth = Mathf.Clamp(_currentHealth + (newMax - _maxHealth), 0f, newMax);
+            float newMax = ComputeMax(playerLevel);
+            // A higher max adds the difference; a lower one (blessing ended) only caps current HP, it never kills.
+            _currentHealth = newMax >= _maxHealth
+                ? Mathf.Min(_currentHealth + (newMax - _maxHealth), newMax)
+                : Mathf.Clamp(_currentHealth, Mathf.Min(1f, newMax), newMax);
             _maxHealth = newMax;
             OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
         }
@@ -117,7 +124,7 @@ namespace Gameplay.Player
             // Passive regeneration (5x slower than food), only after a quiet period
             else if (_currentHealth < _maxHealth && Time.time - _lastDamageTime >= _playerSO.PassiveRegenDelay)
             {
-                ModifyHealth(_maxHealth * _playerSO.PassiveRegenPercentPerSecond * Time.deltaTime);
+                ModifyHealth(_maxHealth * _playerSO.PassiveRegenPercentPerSecond * Gameplay.Shrines.ShrineBlessing.HealthRegen * Time.deltaTime);
             }
         }
 

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c22ef2c2d0cc951458dac7ea01fd83ea, type: 3}
+  m_Name: Shrine_deer
+  m_EditorClassIdentifier: Assembly-CSharp::Data.Shrines.ShrineSO
+  Id: deer
+  ShrineName: "Svetili\u0161te Jelena"
+  DeityName: "\u017Diva"
+  BlessingDescription: "Izdr\u017Eljivost se puni 50% br\u017Ee, zdravlje 2x br\u017Ee,
+    dash tro\u0161i 40% manje."
+  Color: {r: 0.95, g: 0.6, b: 0.85, a: 1}
+  Sacrifices:
+  - Costs:
+    - ResourceType: 18
+      Amount: 2
+  - Costs:
+    - ResourceType: 15
+      Amount: 5
+  DurationSeconds: 360
+  MeleeDamageMultiplier: 1
+  SlashCooldownMultiplier: 1
+  MaxHealthMultiplier: 1
+  BlockStaminaMultiplier: 1
+  BowDamageMultiplier: 1
+  BowCooldownMultiplier: 1
+  PiercingArrowMultiplier: 1
+  StaminaRegenMultiplier: 1.5
+  HealthRegenMultiplier: 2
+  DashCostMultiplier: 0.6

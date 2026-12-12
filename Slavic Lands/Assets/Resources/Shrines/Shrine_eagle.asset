@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c22ef2c2d0cc951458dac7ea01fd83ea, type: 3}
+  m_Name: Shrine_eagle
+  m_EditorClassIdentifier: Assembly-CSharp::Data.Shrines.ShrineSO
+  Id: eagle
+  ShrineName: "Svetili\u0161te Orla"
+  DeityName: Perun
+  BlessingDescription: "+25% \u0161tete lukom, 25% br\u017Ee strele, munja na Probojnoj
+    streli (+50%)."
+  Color: {r: 0.55, g: 0.75, b: 1, a: 1}
+  Sacrifices:
+  - Costs:
+    - ResourceType: 9
+      Amount: 6
+  DurationSeconds: 360
+  MeleeDamageMultiplier: 1
+  SlashCooldownMultiplier: 1
+  MaxHealthMultiplier: 1
+  BlockStaminaMultiplier: 1
+  BowDamageMultiplier: 1.25
+  BowCooldownMultiplier: 0.75
+  PiercingArrowMultiplier: 1.5
+  StaminaRegenMultiplier: 1
+  HealthRegenMultiplier: 1
+  DashCostMultiplier: 1

@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c22ef2c2d0cc951458dac7ea01fd83ea, type: 3}
+  m_Name: Shrine_bear
+  m_EditorClassIdentifier: Assembly-CSharp::Data.Shrines.ShrineSO
+  Id: bear
+  ShrineName: "Svetili\u0161te Medveda"
+  DeityName: Veles
+  BlessingDescription: "+30% maksimalnog zdravlja, blok tro\u0161i 40% manje izdr\u017Eljivosti."
+  Color: {r: 0.45, g: 0.75, b: 0.35, a: 1}
+  Sacrifices:
+  - Costs:
+    - ResourceType: 17
+      Amount: 1
+  - Costs:
+    - ResourceType: 8
+      Amount: 10
+  DurationSeconds: 360
+  MeleeDamageMultiplier: 1
+  SlashCooldownMultiplier: 1
+  MaxHealthMultiplier: 1.3
+  BlockStaminaMultiplier: 0.6
+  BowDamageMultiplier: 1
+  BowCooldownMultiplier: 1
+  PiercingArrowMultiplier: 1
+  StaminaRegenMultiplier: 1
+  HealthRegenMultiplier: 1
+  DashCostMultiplier: 1

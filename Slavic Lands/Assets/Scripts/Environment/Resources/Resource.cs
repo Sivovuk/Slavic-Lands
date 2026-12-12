@@ -26,7 +26,10 @@ public enum ResourceType
     Gros = 12,     // currency (Groš) - earned by selling and quests
     CookedMeat = 13,   // Phase 3: cooked at the hearth / by the cook (~30% HP)
     HealthPotion = 14, // Phase 3: sold by the general store
-    Herb = 15          // Phase 6: medicinal herb (forest) -> health potions at the cook
+    Herb = 15,         // Phase 6: medicinal herb (forest) -> health potions at the cook
+    WolfPelt = 16,     // Phase 7: wolf trophy -> sacrifice at the Wolf shrine (Dažbog)
+    BearPelt = 17,     // Phase 7: bear trophy -> sacrifice at the Bear shrine (Veles)
+    DeerHide = 18      // Phase 7: stag trophy -> sacrifice at the Deer shrine (Živa)
 }
 
 namespace Gameplay.Resources

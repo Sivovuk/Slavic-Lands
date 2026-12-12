@@ -225,7 +225,7 @@ namespace Gameplay.Player
             if (_isDashing || !_canDash) return;
             if (State != null && !State.CanAct) return;
 
-            if (!_playerEnergy.TryConsume(_dashingCost))
+            if (!_playerEnergy.TryConsume(_dashingCost * Gameplay.Shrines.ShrineBlessing.DashCost))
             {
                 UI.Runtime.ScreenMessageUI.Show("Nemaš dovoljno izdržljivosti", 1f);
                 return;

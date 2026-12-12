@@ -10,7 +10,7 @@ namespace Gameplay.Saplings
 {
     /// <summary>
     /// Which trees a planted sapling can grow into and how long it takes.
-    /// Created/filled by "Slavic Lands/Setup Phase 1" (picks up the tree prefabs automatically).
+    /// Asset: Assets/Data/World/SaplingConfig (assigned on the Player prefab).
     /// </summary>
     [CreateAssetMenu(fileName = "SaplingConfig", menuName = "World/Sapling Config")]
     public class SaplingConfigSO : ScriptableObject

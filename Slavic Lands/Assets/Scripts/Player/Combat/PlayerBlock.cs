@@ -90,7 +90,7 @@ namespace Gameplay.Player
         {
             float reduction = _playerSO != null ? _playerSO.BlockDamageReduction : 1f;
             float staminaPerDamage = _playerSO != null ? _playerSO.BlockStaminaPerDamage : 1.5f;
-            float cost = hit.Damage * reduction * staminaPerDamage;
+            float cost = hit.Damage * reduction * staminaPerDamage * Gameplay.Shrines.ShrineBlessing.BlockStamina;
 
             if (_energy == null || _energy.TryConsume(cost))
             {

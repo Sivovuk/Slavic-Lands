@@ -67,7 +67,7 @@ namespace Gameplay.Saplings
 
             if (_config == null || _config.TreePrefabs.Count == 0)
             {
-                ScreenMessageUI.Show("Sadnja nije podešena (Slavic Lands > Setup Phase 1)", 2f);
+                ScreenMessageUI.Show("Sadnja nije podešena (nedostaje SaplingConfig)", 2f);
                 return;
             }
 

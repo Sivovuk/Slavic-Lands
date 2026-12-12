@@ -43,6 +43,8 @@ namespace Managers
             ScreenMessageUI.Create(canvas.transform);
             QuestTrackerUI.Create(canvas.transform);
             CorpseMarkerUI.Create(canvas.transform);   // Phase 5
+            BlessingHUD.Create(canvas.transform);      // Phase 7
+            BestiaryUI.EnsureExists();                 // Phase 7 (B)
         }
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)

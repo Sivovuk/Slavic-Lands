@@ -17,6 +17,8 @@ MonoBehaviour:
     DropAmount: 1
   - ResourceType: 8
     DropAmount: 1
+  - ResourceType: 16
+    DropAmount: 1
   _dungeonData: []
   ToolType: 0300000004000000
   Health: 20
