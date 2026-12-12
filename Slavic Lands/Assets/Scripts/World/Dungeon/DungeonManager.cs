@@ -79,6 +79,12 @@ namespace Gameplay.Dungeon
             UnlockedLevel = Mathf.Clamp(unlockedLevel, 1, Mathf.Max(1, LevelCount));
         }
 
+        /// <summary>Save load (Phase 8): the player was saved inside this level (0 = surface).</summary>
+        public void RestoreCurrentLevel(int levelNumber)
+        {
+            CurrentLevel = Mathf.Clamp(levelNumber, 0, LevelCount);
+        }
+
         public bool IsUnlocked(int levelNumber) => levelNumber == SurfaceIndex || levelNumber <= UnlockedLevel;
 
         /// <summary>Called by a level exit. Unlocks the next level permanently.</summary>

@@ -115,8 +115,16 @@ namespace Gameplay.Player
         /// <param name="defaults">Profile asset the first-level XP values are taken from (they are not saved).</param>
         public void LoadFromSaveData(PlayerProfileSaveData saveData, float levelMultiplier, Data.PlayerProfileSO defaults = null)
         {
-            int playerFirstLevelXp = defaults != null && defaults.PlayerLevelData != null ? defaults.PlayerLevelData.FirstLevelXp : 0;
-            PlayerLevelData = new PlayerLevelData(saveData.PlayerLevel, saveData.PlayerXp, saveData.PlayerXpToNext, saveData.MaxLevel, saveData.LevelPointsAvailable, levelMultiplier, playerFirstLevelXp);
+            // The curve (first-level XP, multiplier, max level) always comes from the profile asset, so a rebalance
+            // also applies to existing saves; only level, XP and points come from the save.
+            var playerDefaults = defaults != null ? defaults.PlayerLevelData : null;
+            int playerFirstLevelXp = playerDefaults != null ? playerDefaults.FirstLevelXp : 0;
+            float playerMultiplier = playerDefaults != null ? playerDefaults.LevelMultiplier : levelMultiplier;
+            int playerMaxLevel = playerDefaults != null ? playerDefaults.MaxLevel : saveData.MaxLevel;
+            int playerXpToNext = playerDefaults != null
+                ? LevelDataBase.XpToNextFor(saveData.PlayerLevel, playerFirstLevelXp, playerMultiplier)
+                : saveData.PlayerXpToNext;
+            PlayerLevelData = new PlayerLevelData(saveData.PlayerLevel, saveData.PlayerXp, playerXpToNext, playerMaxLevel, saveData.LevelPointsAvailable, playerMultiplier, playerFirstLevelXp);
 
             SkillXpEntries.Clear();
             foreach (var skill in saveData.Skills)
@@ -124,8 +132,14 @@ namespace Gameplay.Player
                 var defaultSkill = defaults != null && defaults.SkillXpEntries != null
                     ? defaults.SkillXpEntries.Find(entry => entry.ToolType == skill.ToolType)
                     : null;
-                int skillFirstLevelXp = defaultSkill != null && defaultSkill.LevelData != null ? defaultSkill.LevelData.FirstLevelXp : 0;
-                var levelData = new LevelData(skill.CurrentLevel, skill.CurrentXp, skill.XpToNextLevel, skill.MaxLevel, levelMultiplier, skillFirstLevelXp);
+                var skillDefaults = defaultSkill != null ? defaultSkill.LevelData : null;
+                int skillFirstLevelXp = skillDefaults != null ? skillDefaults.FirstLevelXp : 0;
+                float skillMultiplier = skillDefaults != null ? skillDefaults.LevelMultiplier : levelMultiplier;
+                int skillXpToNext = skillDefaults != null
+                    ? LevelDataBase.XpToNextFor(skill.CurrentLevel, skillFirstLevelXp, skillMultiplier)
+                    : skill.XpToNextLevel;
+                var levelData = new LevelData(skill.CurrentLevel, skill.CurrentXp, skillXpToNext,
+                    skillDefaults != null ? skillDefaults.MaxLevel : skill.MaxLevel, skillMultiplier, skillFirstLevelXp);
                 SkillXpEntries.Add(new SkillLevelEntry { ToolType = skill.ToolType, LevelData = levelData });
             }
 
@@ -206,6 +220,15 @@ namespace Gameplay.Player
             _levelMultiplier = multiplier;
             _maxLevel = maxLvl;
             _firstLevelXp = firstLevelXp;
+        }
+
+        /// <summary>XP needed from <paramref name="level"/> to the next one on the curve first * multiplier^(level-1).</summary>
+        public static int XpToNextFor(int level, int firstLevelXp, float multiplier)
+        {
+            int xp = Mathf.Max(1, firstLevelXp);
+            for (int i = 1; i < level; i++)
+                xp = Mathf.CeilToInt(xp * multiplier);
+            return xp;
         }
 
         /// <summary>

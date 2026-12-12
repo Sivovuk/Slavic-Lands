@@ -45,6 +45,8 @@ namespace Managers
             CorpseMarkerUI.Create(canvas.transform);   // Phase 5
             BlessingHUD.Create(canvas.transform);      // Phase 7
             BestiaryUI.EnsureExists();                 // Phase 7 (B)
+            TutorialUI.Create(canvas.transform);       // Phase 8
+            MenuUI.EnsureExists();                     // Phase 8 (main menu, Esc pause, settings)
         }
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)

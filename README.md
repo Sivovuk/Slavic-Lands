@@ -62,6 +62,7 @@ Za čist start uključi `SaveAdminTool` → *Reseting Save Data On Load* na obje
 | E | Razgovor, ulaz u tamnicu, branje biljaka, žrtva na svetilištu, izlaz nivoa |
 | Tab | Profil igrača (nivo, veštine) |
 | B | Bestijarijum |
+| Esc | Pauza (podešavanja, kontrole, čuvanje, izlaz) |
 | C | Izrada strela |
 | F | Jedenje (meso, kuvano meso, napitak) |
 | V | Sadnja mladice |
@@ -79,8 +80,8 @@ Za čist start uključi `SaveAdminTool` → *Reseting Save Data On Load* na obje
 | 4 | Tamnica nivoi 4–12, kristali od 8. nivoa, 7 mobova (Nežit, Talason, Psoglav, Vampir, Todorac, Leši, Ala), bosovi Patuljak (6) i Zmaj (12). Mobovi daju samo XP. | urađeno |
 | 5 | Combat feel: hit-stop, drmanje kamere, brojevi štete, partikli, telegrafi napada, oznaka za Corpse Run | urađeno |
 | 6 | Audio (SFX, krici bića, muzika, ambijent), dan i noć (noću su životinje agresivnije), vreme, lekovite biljke i napici | urađeno |
-| 7 | 4 slovenska svetilišta (Dažbog/vuk, Veles/medved, Perun/orao, Živa/jelen): žrtva daje privremeni blagoslov, aktivan je samo jedan. Trofeji životinja. Bestijarijum (B). | urađeno, čeka proveru u Play Mode |
-| 8 | Kompletan save/load, glavni meni, pauza, podešavanja, tutorijal, finalni balans (oko 30. nivoa kod Zmaja) | |
+| 7 | 4 slovenska svetilišta (Dažbog/vuk, Veles/medved, Perun/orao, Živa/jelen): žrtva daje privremeni blagoslov, aktivan je samo jedan. Trofeji životinja. Bestijarijum (B). | urađeno |
+| 8 | Kompletan save/load, glavni meni, pauza, podešavanja, tutorijal, finalni balans (oko 30. nivoa kod Zmaja) | urađeno, čeka proveru u Play Mode |
 | 9 | Vizuelni inventar (do tada je tekstualni) i loot tabele mobova | |
 
 **Backlog (ne radi se u fazama 1–9):** kovčeg u selu, nadogradnja zgrada, New Game+, lokalizacija.
@@ -105,7 +106,8 @@ Kod koji je napisan unapred za kasnije faze stoji u `_Parked/` (van Unity projek
   | Orla (Perun) | 6 perja | +25% štete lukom, 25% brži luk, +50% munje na Probojnoj streli |
   | Jelena (Živa) | 2 jelenje kože ili 5 lekovitih biljaka | izdržljivost 50% brže, zdravlje 2x brže, dash 40% jeftiniji |
 - **Bestijarijum (B):** 17 bića (životinje, bića tamnice, bosovi). Prvo ubistvo otključava zapis i priču, treće (kod bosova prvo) taktički savet. Tekstovi su u `Assets/Resources/Bestiary`.
-- **Napredak:** XP od borbe, seče, kopanja i luka. Svaki nivo igrača daje 1 poen za veštine (Tab).
+- **Napredak:** XP od borbe, seče, kopanja i luka. Svaki nivo igrača daje 1 poen za veštine (Tab). Kriva: prvi nivo 12 XP, svaki sledeći ×1,14 (`PlayerProfile.asset`). Procena: oko 15. nivoa kod Patuljka (6), oko 28. kod Zmaja (12), 30. posle njega. Kriva iz asseta važi i za postojeće save-ove.
+- **Meni i save:** glavni meni na startu (Nastavi, Nova igra, Podešavanja, Kontrole, Izlaz), Esc je pauza. Nova igra briše save igrača, stanje sveta i sat, pa ponovo učitava scenu. Podešavanja (zvuk, grafika, efekti borbe) su u `settings.json` i nova igra ih ne briše. Nova igra prikazuje kratko uputstvo (6 koraka, Enter preskače).
 
 ---
 
@@ -184,11 +186,10 @@ Slavic-Lands/
 
 | Meni | Šta radi |
 |---|---|
-| Slavic Lands → Setup Phase 7 | Jednokratno: asseti svetilišta i Bestijarijuma, svetilišta u šumi ili pored jazbina. Briše se kad se pokrene. |
 | Slavic Lands → World → Create Den / Burrow / Nest | Jazbine za vukove, medvede, zečeve, jelene, orlove |
 | Slavic Lands → World → Create Herb | Lekovita biljka na sredini Scene prozora |
 | Slavic Lands → World → Create Shrine – … | Svetilište (Dažbog, Veles, Perun, Živa) na sredini Scene prozora |
 | Slavic Lands → Debug → … | Test resursi (i trofeji), ubij igrača, reset sveta (Play Mode) |
 | Tools → Setup Shop Assets / Setup Shop Scene & UI | Stari alati za prodavnicu. **Ne pokretati**: pregaze podešavanja iz Faze 3. |
 
-Setup alati su idempotentni (sigurno ih je pokrenuti ponovo) i rade sa otvorenom `Village` scenom. Posle pokretanja scenu treba sačuvati (Ctrl+S).
+Alati „World“ rade sa otvorenom `Village` scenom. Posle postavljanja scenu treba sačuvati (Ctrl+S).

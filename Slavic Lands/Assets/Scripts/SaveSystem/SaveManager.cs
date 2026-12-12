@@ -56,6 +56,9 @@ namespace SaveSystem
             }
         }
 
+        /// <summary>True when a player save (or its backup) exists - the main menu offers "Nastavi".</summary>
+        public static bool HasPlayerSave => File.Exists(SaveFilePath) || File.Exists(BackupSaveFilePath);
+
         /// <summary>
         /// Attempts to load a save file and deserialize it into PlayerProfileSaveData.
         /// </summary>

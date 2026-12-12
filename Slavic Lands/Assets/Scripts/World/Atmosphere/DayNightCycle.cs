@@ -198,6 +198,21 @@ namespace World.Atmosphere
             PlayerPrefs.SetInt(PrefsDay, _day);
         }
 
+        /// <summary>New game (Phase 8): back to the first morning.</summary>
+        public void ResetToStart()
+        {
+            _time = 0.3f;
+            _day = 1;
+            bool night = ComputeNight(_time);
+            if (night != _isNight)
+            {
+                _isNight = night;
+                OnNightChanged?.Invoke(night);
+            }
+
+            Save();
+        }
+
         private void OnApplicationQuit() => Save();
 
         private void OnDestroy()

@@ -13,8 +13,8 @@ namespace SaveSystem
     [Serializable]
     public class PlayerProfileSaveData
     {
-        // v3: corpse run data, v4: dungeon progress, v5: smith upgrades + quests
-        public int SchemaVersion = 5;
+        // v3: corpse run data, v4: dungeon progress, v5: smith upgrades + quests, v6: blessing, bestiary, current dungeon level
+        public int SchemaVersion = 6;
 
         // --- PLAYER LEVEL STATE ---
 
@@ -43,6 +43,7 @@ namespace SaveSystem
         // --- DUNGEON ---
 
         public int DungeonUnlockedLevel = 1;      // Deepest dungeon level the player may fast-travel to (1-based)
+        public int DungeonCurrentLevel;           // Level the player was saved in (0 = surface), Phase 8
 
         // --- VILLAGE (Phase 3) ---
 

@@ -155,7 +155,11 @@ namespace Gameplay.Player
 
             // Dungeon progress (unlocked levels for fast travel)
             if (Gameplay.Dungeon.DungeonManager.Instance != null)
+            {
                 Gameplay.Dungeon.DungeonManager.Instance.LoadProgress(_loadedSaveData != null ? _loadedSaveData.DungeonUnlockedLevel : 1);
+                if (_loadedSaveData != null && _loadedSaveData.SceneName == SceneManager.GetActiveScene().name)
+                    Gameplay.Dungeon.DungeonManager.Instance.RestoreCurrentLevel(_loadedSaveData.DungeonCurrentLevel);
+            }
 
             PlayerProfile.PlayerLevelData.OnLevelChanged += HandlePlayerLevelUp;
 
@@ -319,7 +323,10 @@ namespace Gameplay.Player
             }
 
             if (Gameplay.Dungeon.DungeonManager.Instance != null)
+            {
                 saveData.DungeonUnlockedLevel = Gameplay.Dungeon.DungeonManager.Instance.UnlockedLevel;
+                saveData.DungeonCurrentLevel = Gameplay.Dungeon.DungeonManager.Instance.CurrentLevel;
+            }
             else if (_loadedSaveData != null)
                 saveData.DungeonUnlockedLevel = _loadedSaveData.DungeonUnlockedLevel;
 

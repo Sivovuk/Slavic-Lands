@@ -31,6 +31,9 @@ namespace UI.Shop
         [Header("Main Panel")]
         [SerializeField] private GameObject _panelRoot;
 
+        /// <summary>True while the shop window is shown (the pause menu does not open over it).</summary>
+        public bool IsOpen => _panelRoot != null && _panelRoot.activeSelf;
+
         [Header("Views")]
         [SerializeField] private GameObject _tradeViewRoot;
         [SerializeField] private GameObject _upgradeViewRoot;

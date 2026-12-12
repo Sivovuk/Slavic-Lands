@@ -17,8 +17,8 @@ MonoBehaviour:
     _currentLevel: 1
     _xpToNextLevel: 0
     _maxLevel: 30
-    _firstLevelXp: 10
-    _levelMultiplier: 1.5
+    _firstLevelXp: 12
+    _levelMultiplier: 1.14
     _levelPointsAvailable: 1
   SkillXpEntries:
   - ToolType: 1
