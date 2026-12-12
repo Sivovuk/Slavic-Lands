@@ -1,16 +1,21 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Core;
 using Core.Interfaces;
 using Data;
-using Managers;
+using Entities;
+using Gameplay.Resources;
+using UI.Runtime;
 using UnityEngine;
 
 namespace Gameplay.Player
 {
     /// <summary>
-    /// Handles all player combat-related logic including melee attacks, ranged attacks, shield activation, 
-    /// ability switching, and XP reward handling. Integrates with tool system and player profile.
+    /// Handles all player combat-related logic: loadout (Q wheel), basic attacks with a short cooldown,
+    /// the three cooldown abilities (Slash, Shield Bash, Piercing Arrow), arrow consumption and XP rewards.
+    ///
+    /// Loadouts (Q wheel):  BattleAxe = war axe + shield,  Bow,  Axe (wood),  Pickaxe.
+    /// Abilities (1/2/3) auto-switch to the weapon they need.
     /// </summary>
     public class PlayerCombat : MonoBehaviour, ILoadingStatsPlayer
     {
@@ -18,11 +23,6 @@ namespace Gameplay.Player
 
         [Header("Shooting")]
         [SerializeField] private float _shootForce = 50f;
-
-        // --- SHIELD CONFIG ---
-
-        [Header("Shield")]
-        private bool _isShieldActive;
 
         // --- REFERENCES ---
 
@@ -44,15 +44,32 @@ namespace Gameplay.Player
         private PlayerInputSystem _playerInputSystem;
         private PlayerAnimationController _animationController;
         private PlayerAnimationEventHandler _animationEventHandler;
+        private PlayerStateController _state;
 
         private ToolType _equippedTool = ToolType.None;
-        
-        // Pending state for melee attacks waiting for animation events
+
+        // Pending state for attacks waiting for animation events
         private float _pendingMeleeDamage;
         private float _pendingMeleePushForce;
         private ToolType _pendingMeleeToolType;
+        private ToolType _pendingShotType = ToolType.Bow;
 
         private bool _isActionLocked;
+        private float _actionLockStartTime;
+        private const float ActionLockSafetyTimeout = 1.5f;
+
+        private float _nextBasicAttackTime;
+        private readonly Dictionary<ToolType, float> _abilityReadyTime = new Dictionary<ToolType, float>();
+
+        // --- PUBLIC API ---
+
+        public ToolType EquippedTool => _equippedTool;
+        public GameObject ShieldObject => _shield;
+        public GameObject ActionHUD => _actionHUD;
+        public event Action<ToolType> OnLoadoutChanged;
+        public event Action<ToolType> OnAbilityUsed;
+
+        private PlayerStateController State => _state != null ? _state : (_state = GetComponent<PlayerStateController>());
 
         private void Awake()
         {
@@ -60,16 +77,15 @@ namespace Gameplay.Player
             _playerMovement = GetComponent<PlayerMovement>();
             _animationController = GetComponent<PlayerAnimationController>();
             _animationEventHandler = GetComponent<PlayerAnimationEventHandler>();
-            
-            SelectAction(3);
+
+            Equip(ToolType.BattleAxe);
+            ShowHUD(false);
         }
 
         private void OnEnable()
         {
             _playerInputSystem.OnLmbClick += UseEquippedTool;
-            _playerInputSystem.OnRmbClick += ActiveShield;
-            _playerInputSystem.OnActionChanged += ShowHUD;
-            _playerInputSystem.OnAbilitySelect += SelectAction;
+            _playerInputSystem.OnAbilitySelect += HandleAbilityKey;
             if (_animationEventHandler != null)
             {
                 _animationEventHandler.OnMeleeHit += HandleMeleeHit;
@@ -83,9 +99,7 @@ namespace Gameplay.Player
         private void OnDisable()
         {
             _playerInputSystem.OnLmbClick -= UseEquippedTool;
-            _playerInputSystem.OnRmbClick -= ActiveShield;
-            _playerInputSystem.OnActionChanged -= ShowHUD;
-            _playerInputSystem.OnAbilitySelect -= SelectAction;
+            _playerInputSystem.OnAbilitySelect -= HandleAbilityKey;
             if (_animationEventHandler != null)
             {
                 _animationEventHandler.OnMeleeHit -= HandleMeleeHit;
@@ -94,6 +108,16 @@ namespace Gameplay.Player
 
             if (_playerMovement != null)
                 _playerMovement.OnActionLockChanged -= HandleActionLock;
+        }
+
+        private void Update()
+        {
+            // Safety: if an animation never reported its end (missing state/event), release the lock.
+            if (_isActionLocked && Time.time - _actionLockStartTime > ActionLockSafetyTimeout &&
+                (_playerMovement == null || !_playerMovement.IsActionLocked))
+            {
+                _isActionLocked = false;
+            }
         }
 
         /// <summary>
@@ -105,13 +129,76 @@ namespace Gameplay.Player
             _playerSO = playerSO;
         }
 
+        // =====================================================================
+        // DAMAGE
+        // =====================================================================
+
+        private float GetBaseDamage(ToolType tool)
+        {
+            if (_playerSO == null) return 1f;
+            return tool switch
+            {
+                ToolType.Axe => _playerSO.CuttingDamage,
+                ToolType.Pickaxe => _playerSO.MiningDamage,
+                ToolType.BattleAxe => _playerSO.AttackDamage,
+                ToolType.Bow => _playerSO.ShootDamage,
+                ToolType.Slashed => _playerSO.Slash,
+                ToolType.ShieldBash => _playerSO.ShieldBash,
+                ToolType.PiercingArrow => _playerSO.PiercingArrow,
+                _ => _playerSO.AttackDamage
+            };
+        }
+
         /// <summary>
-        /// Calculates the damage based on current level of the equipped tool.
+        /// Base damage from PlayerSO plus a bonus that grows with the skill / ability level.
         /// </summary>
+        private Gameplay.Upgrades.EquipmentUpgrades _upgrades;
+
         private float GetScaledDamage(ToolType tool)
         {
-            var levelData = _playerController.PlayerProfile.GetLevelData(tool);
-            return levelData != null ? levelData.CurrentLevel * _playerSO.LevelMultiplayer : 0f;
+            int level = 1;
+            if (_playerController != null)
+            {
+                if (tool.IsAbility())
+                {
+                    var ability = _playerController.PlayerProfile.GetAbilityData(tool);
+                    if (ability != null) level = Mathf.Max(1, ability.CurrentLevel);
+                }
+                else
+                {
+                    var levelData = _playerController.PlayerProfile.GetLevelData(tool);
+                    if (levelData != null) level = Mathf.Max(1, levelData.CurrentLevel);
+                }
+            }
+
+            float multiplier = _playerSO != null ? _playerSO.LevelMultiplayer : 1f;
+            float damage = GetBaseDamage(tool) + level * multiplier;
+
+            // Phase 3: smith upgrades (tiers 1-3) multiply weapon / tool damage.
+            if (_upgrades == null) _upgrades = GetComponent<Gameplay.Upgrades.EquipmentUpgrades>();
+            if (_upgrades != null) damage *= _upgrades.GetDamageMultiplier(tool);
+            return damage;
+        }
+
+        // =====================================================================
+        // BASIC ACTION (LMB)
+        // =====================================================================
+
+        private bool CanStartAction()
+        {
+            if (_playerController == null) return false;
+            if (UIInputBlocker.IsBlocked) return false;
+            if (State != null && !State.CanAct) return false;
+            if (_isActionLocked) return false;
+            if (_playerMovement != null && _playerMovement.IsDashing) return false;
+            return true;
+        }
+
+        private void LockAction()
+        {
+            // Lock immediately to prevent spam-clicking before the animation state fully transitions
+            _isActionLocked = true;
+            _actionLockStartTime = Time.time;
         }
 
         /// <summary>
@@ -119,10 +206,17 @@ namespace Gameplay.Player
         /// </summary>
         private void UseEquippedTool()
         {
-            if (_isActionLocked) return;
+            if (!CanStartAction()) return;
+            if (Time.time < _nextBasicAttackTime) return;
 
-            // Lock immediately to prevent spam-clicking before the animation state fully transitions
-            _isActionLocked = true;
+            if (_equippedTool == ToolType.Bow && !HasArrows())
+            {
+                ScreenMessageUI.Show("Nemaš strela! (C za izradu)", 1.5f);
+                return;
+            }
+
+            _nextBasicAttackTime = Time.time + (_playerSO != null ? _playerSO.BasicAttackCooldown : 0.35f);
+            LockAction();
 
             switch (_equippedTool)
             {
@@ -135,28 +229,130 @@ namespace Gameplay.Player
                     SetPendingMeleeAttack(GetScaledDamage(_equippedTool), 0, _equippedTool);
                     break;
                 case ToolType.BattleAxe:
-                case ToolType.Slashed:
                     _animationController.TriggerAttack();
-                    SetPendingMeleeAttack(GetScaledDamage(_equippedTool), _playerSO.SlashPushForce, _equippedTool);
-                    break;
-                case ToolType.ShieldBash:
-                    _animationController.TriggerShield();
-                    SetPendingMeleeAttack(GetScaledDamage(_equippedTool), _playerSO.ShieldBashPushForce, _equippedTool);
+                    SetPendingMeleeAttack(GetScaledDamage(_equippedTool), 0, _equippedTool);
                     break;
                 case ToolType.Bow:
-                case ToolType.PiercingArrow:
+                    _pendingShotType = ToolType.Bow;
                     _animationController.TriggerShoot();
+                    GameAudio.AudioManager.Play(GameAudio.SoundId.BowDraw);
                     break;
                 default:
                     SetPendingMeleeAttack(GetScaledDamage(_equippedTool), 0, _equippedTool);
                     HandleMeleeHit(); // Execute instantly if no animation is set
+                    _isActionLocked = false;
                     break;
             }
         }
 
+        // =====================================================================
+        // ABILITIES (1 / 2 / 3)
+        // =====================================================================
+
+        private void HandleAbilityKey(int toolIndex)
+        {
+            if (Enum.IsDefined(typeof(ToolType), toolIndex))
+                TryUseAbility((ToolType)toolIndex);
+        }
+
+        public float GetAbilityCooldownDuration(ToolType ability)
+        {
+            if (_playerSO == null) return 0f;
+            float baseCooldown = ability switch
+            {
+                ToolType.Slashed => _playerSO.SlashCooldown,
+                ToolType.ShieldBash => _playerSO.ShieldBashCooldown,
+                ToolType.PiercingArrow => _playerSO.PiercingArrowCooldown,
+                _ => 0f
+            };
+
+            int level = Mathf.Max(1, GetAbilityLevel(ability));
+            return baseCooldown * Mathf.Max(0.1f, 1f - _playerSO.AbilityCooldownReductionPerLevel * (level - 1));
+        }
+
+        /// <summary>Ability level from the profile. 0 = not unlocked yet (spend an Ability Point in the TAB menu).</summary>
+        public int GetAbilityLevel(ToolType ability)
+        {
+            var data = _playerController != null ? _playerController.PlayerProfile.GetAbilityData(ability) : null;
+            return data != null ? data.CurrentLevel : 0;
+        }
+
+        public float GetAbilityCooldownRemaining(ToolType ability)
+        {
+            return _abilityReadyTime.TryGetValue(ability, out var ready) ? Mathf.Max(0f, ready - Time.time) : 0f;
+        }
+
+        /// <summary>
+        /// Fires an ability if it is off cooldown. Switches to the required weapon automatically.
+        /// </summary>
+        public bool TryUseAbility(ToolType ability)
+        {
+            if (!ability.IsAbility()) return false;
+            if (!CanStartAction()) return false;
+
+            if (GetAbilityLevel(ability) <= 0)
+            {
+                ScreenMessageUI.Show($"{GetAbilityName(ability)} nije otključan - potroši Ability Point (TAB)", 1.8f);
+                return false;
+            }
+
+            float remaining = GetAbilityCooldownRemaining(ability);
+            if (remaining > 0f)
+            {
+                ScreenMessageUI.Show($"{GetAbilityName(ability)} je spreman za {remaining:0.0}s", 1f);
+                return false;
+            }
+
+            if (ability == ToolType.PiercingArrow && !HasArrows())
+            {
+                ScreenMessageUI.Show("Nemaš strela! (C za izradu)", 1.5f);
+                return false;
+            }
+
+            var requiredLoadout = ability.GetBaseTool();
+            if (_equippedTool != requiredLoadout)
+                Equip(requiredLoadout);
+
+            LockAction();
+            _abilityReadyTime[ability] = Time.time + GetAbilityCooldownDuration(ability);
+
+            switch (ability)
+            {
+                case ToolType.Slashed:
+                    _animationController.TriggerAttack();
+                    SetPendingMeleeAttack(GetScaledDamage(ability), _playerSO.SlashPushForce, ability);
+                    break;
+                case ToolType.ShieldBash:
+                    _animationController.TriggerShield();
+                    SetPendingMeleeAttack(GetScaledDamage(ability), _playerSO.ShieldBashPushForce, ability);
+                    break;
+                case ToolType.PiercingArrow:
+                    _pendingShotType = ToolType.PiercingArrow;
+                    _animationController.TriggerShoot();
+                    GameAudio.AudioManager.Play(GameAudio.SoundId.BowDraw);
+                    break;
+            }
+
+            OnAbilityUsed?.Invoke(ability);
+            return true;
+        }
+
+        public static string GetAbilityName(ToolType ability) => ability switch
+        {
+            ToolType.Slashed => "Slash",
+            ToolType.ShieldBash => "Shield Bash",
+            ToolType.PiercingArrow => "Piercing Arrow",
+            _ => ability.ToString()
+        };
+
+        // =====================================================================
+        // HIT RESOLUTION
+        // =====================================================================
+
         private void HandleActionLock(bool isLocked)
         {
             _isActionLocked = isLocked;
+            if (isLocked) _actionLockStartTime = Time.time;
         }
 
         private void SetPendingMeleeAttack(float damage, float pushForce, ToolType toolType)
@@ -177,103 +373,145 @@ namespace Gameplay.Player
         private void PerformMeleeAttack(float damage, float pushForce, ToolType toolType)
         {
             var hits = Physics2D.OverlapCircleAll(_attackPoint.position, _attackRange, _enemyLayer);
+            bool hitSomething = false;
+
+            // Phase 6: weapon whoosh (tools make their own chop / mine sound on impact).
+            if (toolType is ToolType.BattleAxe or ToolType.Slashed or ToolType.ShieldBash)
+                GameAudio.AudioManager.Play(GameAudio.SoundId.Swing, null, 1f, toolType == ToolType.ShieldBash ? 0.8f : 1f);
 
             foreach (var hit in hits)
             {
+                if (hit.transform == transform || hit.transform.IsChildOf(transform)) continue;
+
                 if (hit.TryGetComponent(out IDamageable damageable))
                 {
                     damageable.TakeDamage(damage, toolType);
 
-                    if (hit.TryGetComponent(out Rigidbody2D rb))
+                    if (pushForce > 0f && hit.TryGetComponent(out Rigidbody2D _))
                     {
                         Vector2 direction = (hit.transform.position - transform.position).normalized;
                         damageable.ApplyKnockback(direction, pushForce);
                     }
 
-                    HandleActionXp();
+                    if (toolType == ToolType.ShieldBash && hit.TryGetComponent(out EntityBase entity) && _playerSO != null)
+                        entity.Stun(_playerSO.ShieldBashStunDuration);
+
+                    hitSomething = true;
                 }
             }
-        }
 
-        private void ShieldBash()
-        {
-            
+            if (hitSomething)
+                HandleActionXp(toolType);
         }
 
         /// <summary>
-        /// Fires an arrow projectile (normal or piercing) based on the equipped tool.
+        /// Fires an arrow projectile (normal or piercing). Called by the bow animation event.
+        /// Consumes one arrow.
         /// </summary>
         private void Shoot()
         {
+            if (!TrySpendArrow())
+            {
+                ScreenMessageUI.Show("Nemaš strela! (C za izradu)", 1.5f);
+                return;
+            }
+
             Vector2 shootDir = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
             _playerMovement.SetDirection(shootDir.x > 0 ? 1f : -1f);
             _shootPoint.right = shootDir;
 
-            var prefab = _equippedTool == ToolType.PiercingArrow ? _piercingArrowProjectilePrefab : _arrowProjectilePrefab;
+            bool piercing = _pendingShotType == ToolType.PiercingArrow;
+            GameAudio.AudioManager.Play(GameAudio.SoundId.BowRelease, null, 1f, piercing ? 0.85f : 1f);
+            var prefab = piercing && _piercingArrowProjectilePrefab != null ? _piercingArrowProjectilePrefab : _arrowProjectilePrefab;
             var arrow = Instantiate(prefab, _shootPoint.position, _shootPoint.rotation);
             arrow.Init(this,
-                _equippedTool == ToolType.PiercingArrow ? _playerSO.PiercingArrow : _playerSO.ShootDamage,
-                _equippedTool == ToolType.PiercingArrow ? _playerSO.PiercingArrowPushForce : 0);
+                GetScaledDamage(_pendingShotType),
+                piercing ? _playerSO.PiercingArrowPushForce : 0,
+                _pendingShotType,
+                piercing ? Mathf.Max(1, _playerSO.PiercingArrowMaxTargets) : 1);
 
             Physics2D.IgnoreCollision(arrow.GetComponent<Collider2D>(), GetComponent<Collider2D>(), true);
             arrow.Rigidbody2D.linearVelocity = _shootPoint.right * _shootForce;
+
+            _pendingShotType = ToolType.Bow;
         }
 
-        /// <summary>
-        /// Activates or deactivates the shield.
-        /// </summary>
-        private void ActiveShield(bool value)
-        {
-            _shield.SetActive(value);
-            _isShieldActive = value;
-        }
+        /// <summary>Called by ArrowProjectile when it damages something.</summary>
+        public void ReportArrowHit(ToolType shotType) => HandleActionXp(shotType);
+
+        private bool HasArrows() =>
+            _playerController != null && _playerController.PlayerResources.HasResource(ResourceType.Arrows, 1);
+
+        private bool TrySpendArrow() =>
+            _playerController != null && _playerController.PlayerResources.TrySpendResource(ResourceType.Arrows, 1);
+
+        // =====================================================================
+        // LOADOUT (Q wheel)
+        // =====================================================================
 
         /// <summary>
-        /// Called when player switches action (tool/ability).
+        /// Kept for the existing ActionHUD buttons (UnityEvent int argument = ToolType).
+        /// Weapon/tool indices equip a loadout, ability indices fire the ability.
         /// </summary>
         public void SelectAction(int toolIndex)
         {
-            _equippedTool = Enum.IsDefined(typeof(ToolType), toolIndex)
-                ? (ToolType)toolIndex
-                : ToolType.None;
+            var tool = Enum.IsDefined(typeof(ToolType), toolIndex) ? (ToolType)toolIndex : ToolType.None;
+
+            if (tool.IsAbility())
+                TryUseAbility(tool);
+            else
+                Equip(tool);
 
             ShowHUD(false);
-
-            _shield.SetActive(false);
-            _battleAxe.SetActive(false);
-            _bow.SetActive(false);
-            
-            if (_equippedTool == ToolType.BattleAxe)
-            {
-                _shield.SetActive(true);
-                _battleAxe.SetActive(true);
-            }
-            else if (_equippedTool == ToolType.Bow)
-            {
-                _bow.SetActive(true);
-            }
         }
 
-        /// <summary>
-        /// Grants XP based on the current action/tool and updates the profile.
-        /// </summary>
-        private bool HandleActionXp()
+        /// <summary>Switches the active loadout and shows the matching weapon models.</summary>
+        public void Equip(ToolType loadout)
         {
-            int xp = _playerController.XpDataSO.GetXpForTool(_equippedTool);
-            bool success = _playerController.PlayerProfile.TryAddXp(_equippedTool, xp);
+            if (loadout.IsAbility()) loadout = loadout.GetBaseTool();
+            bool changed = loadout != _equippedTool;
+            _equippedTool = loadout;
+
+            if (_shield != null) _shield.SetActive(loadout == ToolType.BattleAxe);
+            if (_battleAxe != null) _battleAxe.SetActive(loadout == ToolType.BattleAxe);
+            if (_bow != null) _bow.SetActive(loadout == ToolType.Bow);
+
+            if (changed) OnLoadoutChanged?.Invoke(loadout);
+        }
+
+        public static string GetLoadoutName(ToolType loadout) => loadout switch
+        {
+            ToolType.BattleAxe => "Ratna sekira + Štit",
+            ToolType.Bow => "Luk",
+            ToolType.Axe => "Sekira za drva",
+            ToolType.Pickaxe => "Kramp",
+            _ => loadout.ToString()
+        };
+
+        /// <summary>
+        /// Grants XP based on the action/tool used and updates the profile.
+        /// </summary>
+        private bool HandleActionXp(ToolType toolType)
+        {
+            if (_playerController == null) return false;
+
+            // Use-based skills: abilities train the weapon they are performed with.
+            int xp = _playerController.XpDataSO.GetXpForTool(toolType);
+            bool success = _playerController.PlayerProfile.TryAddXp(toolType.GetBaseTool(), xp);
 
             if (!success)
-                Debug.LogWarning($"Unknown XP target for ToolType: {_equippedTool}");
+                Debug.LogWarning($"Unknown XP target for ToolType: {toolType}");
 
             return success;
         }
 
         /// <summary>
-        /// Shows or hides the action HUD (used when changing abilities).
+        /// Shows or hides the action HUD (the Q wheel).
         /// </summary>
-        private void ShowHUD(bool value)
+        public void ShowHUD(bool value)
         {
-            _actionHUD.SetActive(value);
+            if (_actionHUD != null)
+                _actionHUD.SetActive(value);
         }
 
         /// <summary>

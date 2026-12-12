@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   IdleDuration: 1
   IdleAttackDuration: 0.5
-  WalkSpeed: 0
-  RunSpeed: 0
+  WalkSpeed: 1.5
+  RunSpeed: 4
   MinWalkRange: -3
   MaxWalkRange: 3
   AttackDamage: 1

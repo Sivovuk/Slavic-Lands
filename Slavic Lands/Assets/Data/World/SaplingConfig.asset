@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df22fc9535cf1cc4b99c9f4b102dde3d, type: 3}
+  m_Name: SaplingConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Saplings.SaplingConfigSO
+  TreePrefabs:
+  - {fileID: 527563867326901118, guid: b8b8733383afff24d8ae13eefd24ee27, type: 3}
+  - {fileID: 527563867326901118, guid: 4349b798be597dd40b34819996c689cd, type: 3}
+  - {fileID: 527563867326901118, guid: d85475b7bd6ca214c964d15692cb1251, type: 3}
+  - {fileID: 527563867326901118, guid: 3cca529fcfa5be14fbcb4f690d2c6f63, type: 3}
+  GrowSeconds: 900
+  SaplingSprite: {fileID: 0}

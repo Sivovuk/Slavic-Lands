@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using Core.Interfaces;
 using Data;
@@ -34,9 +34,26 @@ namespace Gameplay.Player
         // --- State ---
         private bool _isMoving;
         private bool _isGrounded;
+        private bool _sprintHeld;
+        private float _blockSpeedMultiplier = 0.4f;
 
         public event Action<bool> OnActionLockChanged;
+        public event Action OnDashStarted;
         public bool IsActionLocked { get; private set; }
+
+        // --- Public state (read by PlayerStateController / combat) ---
+        public bool IsDashing => _isDashing;
+        public bool IsGrounded => _isGrounded;
+        public bool IsRunning { get; private set; }
+        public bool IsWalking { get; private set; }
+        /// <summary>+1 facing right, -1 facing left.</summary>
+        public float FacingDirection => _goingRight ? 1f : -1f;
+
+        private PlayerStateController _state;
+        private PlayerBlock _block;
+        private PlayerStateController State => _state != null ? _state : (_state = GetComponent<PlayerStateController>());
+        private PlayerBlock Block => _block != null ? _block : (_block = GetComponent<PlayerBlock>());
+        private bool CanMoveNow => State == null || State.CanMove;
 
         // --- References ---
         [SerializeField] private TrailRenderer _trailRenderer;
@@ -93,8 +110,16 @@ namespace Gameplay.Player
 
         private void FixedUpdate()
         {
-            if (_isMoving && !_isDashing)
+            if (_isMoving && !_isDashing && CanMoveNow)
+            {
                 Move();
+            }
+            else
+            {
+                IsRunning = false;
+                IsWalking = false;
+                _playerEnergy?.SetRunning(false);
+            }
 
             UpdateMovementAnimation();
         }
@@ -105,7 +130,18 @@ namespace Gameplay.Player
         private void Move()
         {
             var direction = _playerInputSystem.MovementValue.x;
-            
+            bool hasInput = Mathf.Abs(direction) > 0.01f;
+            bool isBlocking = Block != null && Block.IsBlocking;
+
+            // Run only while Shift is held, the player is moving, stamina allows it and the shield is down.
+            IsRunning = hasInput && _sprintHeld && !isBlocking && _playerEnergy != null && _playerEnergy.CanSprint();
+            IsWalking = hasInput && !IsRunning;
+            _playerEnergy?.SetRunning(IsRunning);
+
+            _activeSpeed = IsRunning ? _runSpeed : _walkSpeed;
+            if (isBlocking) _activeSpeed *= _blockSpeedMultiplier;
+            if (Time.time < _slowUntil) _activeSpeed *= _slowMultiplier;
+
             // Move using Rigidbody physics instead of manual Transform translation
             _rigidbody2D.linearVelocity = new Vector2(direction * _activeSpeed, _rigidbody2D.linearVelocity.y);
             
@@ -120,11 +156,8 @@ namespace Gameplay.Player
         /// </summary>
         private void Sprint(bool isSprinting)
         {
-            if (!_playerController.PlayerEnergy.Sprint(isSprinting && _playerInputSystem.MovementValue.x != 0f) ||
-                _isDashing)
-                return;
-
-            _activeSpeed = isSprinting ? _runSpeed : _walkSpeed;
+            // Actual run/walk speed is resolved every physics frame in Move().
+            _sprintHeld = isSprinting;
         }
 
         /// <summary>
@@ -132,7 +165,7 @@ namespace Gameplay.Player
         /// </summary>
         private void Jump()
         {
-            if (_isGrounded)
+            if (_isGrounded && CanMoveNow && !IsActionLocked)
                 _rigidbody2D.AddForce(Vector2.up * _jumpForce, ForceMode2D.Impulse);
         }
 
@@ -178,6 +211,7 @@ namespace Gameplay.Player
             _dashingPower = playerSO.DashingPower;
             _dashingTime = playerSO.DashingTime;
             _dashCooldown = playerSO.DashCooldown;
+            _blockSpeedMultiplier = playerSO.BlockMoveSpeedMultiplier;
 
             _activeSpeed = _walkSpeed;
             _isMoving = true;
@@ -188,11 +222,18 @@ namespace Gameplay.Player
         /// </summary>
         public void Dash()
         {
-            if (_dashingCost <= _playerEnergy.GetCurrentEnergy() && !_isDashing)
+            if (_isDashing || !_canDash) return;
+            if (State != null && !State.CanAct) return;
+
+            if (!_playerEnergy.TryConsume(_dashingCost))
             {
-                StartCoroutine(DashRoutine());
-                _playerEnergy.UseEnergy(_dashingCost);
+                UI.Runtime.ScreenMessageUI.Show("Nemaš dovoljno izdržljivosti", 1f);
+                return;
             }
+
+            // Dash lowers the shield and interrupts arrow crafting (listeners of OnDashStarted).
+            OnDashStarted?.Invoke();
+            StartCoroutine(DashRoutine());
         }
 
         /// <summary>
@@ -206,6 +247,9 @@ namespace Gameplay.Player
             float originalGravity = _rigidbody2D.gravityScale;
             _rigidbody2D.gravityScale = 0f;
 
+            // Dash in the held direction if there is input, otherwise the facing direction.
+            float input = _playerInputSystem.MovementValue.x;
+            if (Mathf.Abs(input) > 0.01f) SetDirection(input);
             float direction = _goingRight ? 1f : -1f;
             _rigidbody2D.linearVelocity = new Vector2(direction * _dashingPower, _rigidbody2D.linearVelocity.y);
 
@@ -238,13 +282,13 @@ namespace Gameplay.Player
         {
             float inputMagnitude = Mathf.Abs(_playerInputSystem.MovementValue.x);
 
-            if (inputMagnitude < 0.01f || _isDashing)
+            if (inputMagnitude < 0.01f || _isDashing || !_isMoving || !CanMoveNow)
             {
                 _animationController.UpdateMovement(0f);
             }
             else
             {
-                float blend = Mathf.Approximately(_activeSpeed, _runSpeed) ? 1f : 0.5f;
+                float blend = IsRunning ? 1f : 0.5f;
                 _animationController.UpdateMovement(blend);
             }
         }
@@ -252,6 +296,24 @@ namespace Gameplay.Player
         /// <summary>
         /// Locks or unlocks player movement. Used by StateMachineBehaviours during actions.
         /// </summary>
+        private float _slowMultiplier = 1f;
+        private float _slowUntil;
+
+        /// <summary>True while a movement slow (e.g. Rusalka's water bolt) is active.</summary>
+        public bool IsSlowed => Time.time < _slowUntil;
+
+        /// <summary>
+        /// Slows walking/running to multiplier (0-1) for duration seconds.
+        /// A new slow refreshes the duration and keeps the stronger multiplier.
+        /// </summary>
+        public void ApplySlow(float multiplier, float duration)
+        {
+            if (duration <= 0f) return;
+            multiplier = Mathf.Clamp01(multiplier);
+            _slowMultiplier = IsSlowed ? Mathf.Min(_slowMultiplier, multiplier) : multiplier;
+            _slowUntil = Mathf.Max(_slowUntil, Time.time + duration);
+        }
+
         public void SetMovementLock(bool isLocked)
         {
             _isMoving = !isLocked;

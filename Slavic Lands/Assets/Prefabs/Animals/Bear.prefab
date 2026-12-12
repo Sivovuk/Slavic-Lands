@@ -66,6 +66,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1730852071377474218
 SpriteRenderer:
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -84,6 +85,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -105,9 +108,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 300383343
   m_SortingLayer: 3
   m_SortingOrder: 100
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -117,8 +122,8 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &8353007644685208510
 GameObject:
   m_ObjectHideFlags: 0
@@ -241,7 +246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ab643ae74534927b5f16759047d3993, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <EntityData>k__BackingField: {fileID: 0}
+  <EntityData>k__BackingField: {fileID: 11400000, guid: 18b5005ea41e73c40842d63175547599, type: 2}
   <ResourceData>k__BackingField: {fileID: 11400000, guid: 26cb1875e42bc1942bee8dd32a39e683, type: 2}
   DungeonData: []
 --- !u!114 &7372261290817162431
@@ -260,6 +265,7 @@ MonoBehaviour:
   _detectionLayers:
     serializedVersion: 2
     m_Bits: 192
+  _knockbackForce: 4
 --- !u!114 &7564214460285005049
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -280,3 +286,6 @@ MonoBehaviour:
   _idleAttackDuration: 0.5
   _minWalkRange: -10
   _maxWalkRange: 10
+  _isFlying: 0
+  _bobAmplitude: 0.35
+  _bobSpeed: 2

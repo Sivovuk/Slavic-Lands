@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Gameplay.Resources;
 using SaveSystem;
@@ -74,19 +74,19 @@ namespace Gameplay.Player
             return true;
         }
 
-        public int GetGold()
+        public int GetGros()
         {
-            return GetResource(ResourceType.Gold);
+            return GetResource(ResourceType.Gros);
         }
 
-        public void AddGold(int amount)
+        public void AddGros(int amount)
         {
-            AddResource(amount, ResourceType.Gold);
+            AddResource(amount, ResourceType.Gros);
         }
 
-        public bool TrySpendGold(int amount)
+        public bool TrySpendGros(int amount)
         {
-            return TrySpendResource(ResourceType.Gold, amount);
+            return TrySpendResource(ResourceType.Gros, amount);
         }
     }
 }

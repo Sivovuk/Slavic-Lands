@@ -14,8 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _resourceData:
   - ResourceType: 0
-    DropAmount: 10
+    DropAmount: 3
   _dungeonData: []
   ToolType: 01000000
   Health: 52
   XPReward: 5
+  XPRewardMax: 0
+  SaplingDropChance: 0.2
+  Regrows: 0
+  RegrowIntervalSeconds: 60

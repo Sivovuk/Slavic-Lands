@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using Core.Interfaces;
 using Data;
+using Gameplay.Player;
 using Gameplay.Resources;
 using UnityEngine;
 
@@ -28,16 +30,46 @@ namespace Entities
         protected bool _isDead;
 
         public bool IsDead => _isDead;
+        public float CurrentHealth => _currentHealth;
+        public float MaxHealth => _maxHealth;
+
+        /// <summary>Restores HP (life steal, regeneration). Never above max.</summary>
+        public void Heal(float amount)
+        {
+            if (_isDead || amount <= 0f) return;
+            _currentHealth = Mathf.Min(_maxHealth, _currentHealth + amount);
+            OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
+        }
 
         // --- EVENTS ---
 
         public event Action OnDeath;
+
+        /// <summary>Raised for every entity that dies (quests count kills with it).</summary>
+        public static event Action<EntityBase> AnyDied;
+
+        /// <summary>Kind of the entity for quests: the EntitySO name (Wolf, Drekavac...) or the object name.</summary>
+        public string KindName => EntityData != null ? EntityData.name : gameObject.name.Replace("(Clone)", "").Trim();
         public event Action<float, float> OnHealthChanged; // current, max
+
+        private Coroutine _stunRoutine;
+
+        /// <summary>True while stunned (e.g. by Shield Bash): no movement, no attacks.</summary>
+        public bool IsStunned { get; private set; }
 
         protected virtual void Awake()
         {
             if (EntityData != null)
+            {
                 LoadEntityData(EntityData);
+            }
+            else
+            {
+                // Fallback so an entity without EntitySO is not one-shot (health would be 0).
+                _maxHealth = ResourceData != null && ResourceData.Health > 0 ? ResourceData.Health : 10f;
+                _currentHealth = _maxHealth;
+                _isDead = false;
+            }
         }
 
         /// <summary>
@@ -80,13 +112,21 @@ namespace Entities
         /// </summary>
         public virtual void TakeDamage(float damage, ToolType toolType)
         {
-            if (!ResourceData.ToolType.Contains(toolType)) return;
-            
             if (_isDead) return;
+
+            if (ResourceData != null && !toolType.IsAcceptedBy(ResourceData.ToolType))
+            {
+                // Phase 5: tell the player this weapon does nothing here (e.g. axe vs a flying mob).
+                if (toolType != ToolType.None) Combat.Feedback.HitFeedback.Immune(this);
+                return;
+            }
 
             _currentHealth -= damage;
             _currentHealth = Mathf.Max(_currentHealth, 0);
             OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
+
+            // Phase 5: damage number, blood, hit-stop and shake.
+            Combat.Feedback.HitFeedback.EntityHit(this, damage, toolType, _currentHealth <= 0, TryGetComponent(out DungeonBoss _));
 
             if (_currentHealth <= 0)
                 Die();
@@ -107,8 +147,53 @@ namespace Entities
         protected virtual void Die()
         {
             _isDead = true;
+            GiveRewardsToPlayer();
             OnDeath?.Invoke();
+            AnyDied?.Invoke(this);
             Destroy(gameObject);
+        }
+
+        /// <summary>
+        /// Drops (Hide, Raw Meat, Feathers...) and XP from ResourceSO go straight to the player.
+        /// Only the player can damage entities in Phase 1, so every death is a player kill.
+        /// </summary>
+        protected virtual void GiveRewardsToPlayer()
+        {
+            var player = PlayerController.Instance;
+            if (player == null || ResourceData == null) return;
+
+            foreach (var drop in ResourceData.ResourceData)
+            {
+                if (drop.DropAmount > 0)
+                    player.AddResource(drop.DropAmount, drop.ResourceType);
+            }
+
+            int xp = ResourceData.RollXpReward();
+            if (xp > 0)
+                player.PlayerProfile.PlayerLevelData.AddXp(xp);
+        }
+
+        /// <summary>
+        /// Stops movement and attacks for the given duration.
+        /// </summary>
+        public virtual void Stun(float duration)
+        {
+            if (_isDead || duration <= 0f) return;
+            if (_stunRoutine != null) StopCoroutine(_stunRoutine);
+            _stunRoutine = StartCoroutine(StunRoutine(duration));
+        }
+
+        private IEnumerator StunRoutine(float duration)
+        {
+            IsStunned = true;
+            TryGetComponent(out EntityMovement movement);
+            if (movement != null) movement.IsStunned = true;
+
+            yield return new WaitForSeconds(duration);
+
+            IsStunned = false;
+            if (movement != null) movement.IsStunned = false;
+            _stunRoutine = null;
         }
 
         // --- INTERFACE COMPATIBILITY ---

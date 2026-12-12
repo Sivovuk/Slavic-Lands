@@ -38,6 +38,32 @@ namespace Data
 
         // XP granted to the player upon harvesting or destroying
         public int XPReward = 1;
+
+        [Tooltip("Optional upper bound for a random XP reward (e.g. Eagle 2-3). 0 or lower than XPReward = fixed XPReward.")]
+        public int XPRewardMax;
+
+        // --- TREES ---
+
+        [Header("Trees")]
+        [Tooltip("Chance (0-1) that cutting this node also yields a Sapling.")]
+        [Range(0f, 1f)] public float SaplingDropChance;
+
+        // --- REGROWING NODES (rocks) ---
+
+        [Header("Regrowth (rocks)")]
+        [Tooltip("If true the node is not destroyed. It holds a stock (max = DropAmount) that refills by 1 every interval.")]
+        public bool Regrows;
+
+        [Tooltip("Seconds needed to regrow one unit of stock.")]
+        public float RegrowIntervalSeconds = 60f;
+
+        /// <summary>Rolls the XP reward, honouring the optional random range.</summary>
+        public int RollXpReward()
+        {
+            if (XPRewardMax > XPReward)
+                return Random.Range(XPReward, XPRewardMax + 1);
+            return XPReward;
+        }
     }
 
     /// <summary>

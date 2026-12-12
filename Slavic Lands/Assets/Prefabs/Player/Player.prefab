@@ -1818,6 +1818,16 @@ GameObject:
   - component: {fileID: 7448097306558477171}
   - component: {fileID: 952517258961583137}
   - component: {fileID: 451086585167627657}
+  - component: {fileID: 8251207312937225315}
+  - component: {fileID: 4185006014634415284}
+  - component: {fileID: 8548742218687019234}
+  - component: {fileID: 3364238167630299231}
+  - component: {fileID: 1619063309245912517}
+  - component: {fileID: 5152446074522366576}
+  - component: {fileID: 4242402295450072653}
+  - component: {fileID: 6342956049345813737}
+  - component: {fileID: 8988089912314411571}
+  - component: {fileID: 1424679771273160968}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -2035,6 +2045,8 @@ MonoBehaviour:
   <PlayerEnergy>k__BackingField: {fileID: 7448097306558477171}
   <PlayerAnimationController>k__BackingField: {fileID: 0}
   <PlayerAnimationEventHandler>k__BackingField: {fileID: 0}
+  <Inventory>k__BackingField: {fileID: 0}
+  <ItemDatabase>k__BackingField: {fileID: 0}
 --- !u!114 &294103443833829595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2128,6 +2140,136 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 509e579f9bb07f34b97a5886550f48bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Player.PlayerAnimationEventHandler
+--- !u!114 &8251207312937225315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8717956977632661785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebf6b33e18f5e6d4c89d24661bddf61a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Player.PlayerStateController
+--- !u!114 &4185006014634415284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8717956977632661785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f590e20c5f144a740ae67c16973a0e72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Player.PlayerExtraInput
+--- !u!114 &8548742218687019234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8717956977632661785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b326cf64ac3724443ad161ef2418b9f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Player.PlayerBlock
+--- !u!114 &3364238167630299231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8717956977632661785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b836c75c610463c4694eaf2b934e2732, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Crafting.ArrowCrafter
+  _recipe: {fileID: 11400000, guid: b12dab7d1ee575d4caaee77471eccb0b, type: 2}
+--- !u!114 &1619063309245912517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8717956977632661785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 961e49e38e7664b48a13bab039f5a646, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Consumables.PlayerFood
+--- !u!114 &5152446074522366576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8717956977632661785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1a20465cfd06614f9fef3b9122d1825, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Saplings.SaplingPlanter
+  _config: {fileID: 11400000, guid: 614bc4e38e5ccfd43926491341d3ed8f, type: 2}
+  _minDistanceBetweenTrees: 1.5
+  _groundRayLength: 5
+--- !u!114 &4242402295450072653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8717956977632661785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94306fd2af28c704fbca56bdb43ea133, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Death.PlayerDeathController
+  _groundRayLength: 20
+--- !u!114 &6342956049345813737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8717956977632661785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3ae414c91a80c343bf7c5fb63f3bce8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.Runtime.RadialWheelController
+  _slowMotionScale: 0.3
+  _deadZonePixels: 25
+  _highlightScale: 1.25
+--- !u!114 &8988089912314411571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8717956977632661785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eddf062b032f8d8488327e70b4c96f7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Upgrades.EquipmentUpgrades
+  _config: {fileID: 11400000, guid: 3d7f01ed9ebb0b146b0bee800dc0aa99, type: 2}
+--- !u!114 &1424679771273160968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8717956977632661785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66e24431f8196be40b4ad1d826278b9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Quests.QuestManager
+  _chain: {fileID: 11400000, guid: 258f43292b2e4e442bb8502ce437e0bd, type: 2}
 --- !u!1 &8916632041545160358
 GameObject:
   m_ObjectHideFlags: 0

@@ -40,6 +40,15 @@ namespace Gameplay.Player
             _controls.Enable();
         }
 
+        // IsPointerOverGameObject() must not be called from Input System callbacks (it reads last frame's
+        // UI state and logs a warning), so it is sampled once per frame here and the callback uses the cache.
+        private bool _pointerOverUI;
+
+        private void Update()
+        {
+            _pointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+        }
+
         private void OnDestroy()
         {
             _controls.Player.Disable();
@@ -59,10 +68,9 @@ namespace Gameplay.Player
 
         public void OnLMB(InputAction.CallbackContext context)
         {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-            {
+            // Press over UI is ignored. The release always goes through, so a held bow/charge never gets stuck.
+            if (context.performed && _pointerOverUI)
                 return;
-            }
             
             // for later for mobile dev
             

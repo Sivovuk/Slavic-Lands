@@ -25,11 +25,41 @@ MonoBehaviour:
   ShootDamage: 5
   CuttingDamage: 5
   MiningDamage: 5
-  Slash: 5
+  Slash: 8
   SlashPushForce: 10
-  ShieldBash: 2
+  ShieldBash: 4
   ShieldBashPushForce: 3
   PiercingArrow: 7
   PiercingArrowPushForce: 10
   StartingLevel: 1
   LevelMultiplayer: 1.2
+  RunStaminaPerSecond: 3
+  StaminaRegenPerSecond: 3
+  StaminaRegenDelay: 0.6
+  ExhaustedRecoverFraction: 0.2
+  BlockDamageReduction: 1
+  BlockStaminaPerDamage: 1.5
+  BlockMoveSpeedMultiplier: 0.4
+  GuardBreakStunDuration: 1.2
+  HurtDuration: 0.25
+  InvulnerabilityAfterHit: 0.5
+  DashIsInvulnerable: 1
+  PassiveRegenPercentPerSecond: 0.004
+  PassiveRegenDelay: 5
+  FoodHealDuration: 5
+  Foods:
+  - ResourceType: 8
+    HealPercent: 0.1
+  - ResourceType: 13
+    HealPercent: 0.3
+  - ResourceType: 14
+    HealPercent: 0.5
+  BasicAttackCooldown: 0.35
+  SlashCooldown: 4
+  ShieldBashCooldown: 6
+  PiercingArrowCooldown: 5
+  AbilityCooldownReductionPerLevel: 0.04
+  ShieldBashStunDuration: 1.2
+  PiercingArrowMaxTargets: 3
+  RespawnDelay: 2.5
+  ResourcesKeptOnDeath: 

@@ -80,12 +80,62 @@ namespace SaveSystem
         /// </summary>
         public static void DeleteAllSavedData()
         {
+            TryDeleteFile(Path.Combine(Application.persistentDataPath, WorldSaveFileName));
             TryDeleteFile(SaveFilePath);
             TryDeleteFile(TemporarySaveFilePath);
             TryDeleteFile(BackupSaveFilePath);
             PlayerPrefs.DeleteAll();
             PlayerPrefs.Save();
             Debug.Log("All saved player data deleted.");
+        }
+
+        // --- GENERIC JSON FILES (world state, future: chests, quests) ---
+
+        public const string WorldSaveFileName = "world_save.json";
+
+        /// <summary>Writes any JsonUtility-serializable object to persistentDataPath/fileName (atomic replace).</summary>
+        public static bool SaveJson<T>(string fileName, T data)
+        {
+            string path = Path.Combine(Application.persistentDataPath, fileName);
+            string tmp = path + ".tmp";
+            try
+            {
+                Directory.CreateDirectory(Application.persistentDataPath);
+                File.WriteAllText(tmp, JsonUtility.ToJson(data, true));
+                if (File.Exists(path))
+                    File.Replace(tmp, path, path + ".bak", true);
+                else
+                    File.Move(tmp, path);
+                return true;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError($"Failed to save '{fileName}': {exception}");
+                TryDeleteFile(tmp);
+                return false;
+            }
+        }
+
+        /// <summary>Reads a JSON file written by <see cref="SaveJson{T}"/>. Falls back to the .bak copy.</summary>
+        public static bool TryLoadJson<T>(string fileName, out T data) where T : class
+        {
+            string path = Path.Combine(Application.persistentDataPath, fileName);
+            foreach (var candidate in new[] { path, path + ".bak" })
+            {
+                if (!File.Exists(candidate)) continue;
+                try
+                {
+                    data = JsonUtility.FromJson<T>(File.ReadAllText(candidate));
+                    if (data != null) return true;
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogError($"Failed to load '{candidate}': {exception}");
+                }
+            }
+
+            data = null;
+            return false;
         }
 
         private static bool TryReadSaveFile(string path, out PlayerProfileSaveData saveData)

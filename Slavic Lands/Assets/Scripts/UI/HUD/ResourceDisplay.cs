@@ -23,14 +23,14 @@ public class ResourceDisplay : MonoBehaviour
     private void CreateResourceUI(ResourceType type, int amount)
     {
         var textElement = Instantiate(_resourcePrefab, _container);
-        textElement.text = $"{type}: {amount}";
+        textElement.text = $"{ResourceNames.GetDisplayName(type)}: {amount}";
         _resourceTexts[type] = textElement;
     }
 
     private void UpdateResource(ResourceType type, int amount)
     {
         if (_resourceTexts.ContainsKey(type))
-            _resourceTexts[type].text = $"{type}: {amount}";
+            _resourceTexts[type].text = $"{ResourceNames.GetDisplayName(type)}: {amount}";
         else
             CreateResourceUI(type, amount);
     }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Core.Interfaces;
 using Gameplay.Resources;
@@ -13,7 +13,8 @@ namespace SaveSystem
     [Serializable]
     public class PlayerProfileSaveData
     {
-        public int SchemaVersion = 2;
+        // v3: corpse run data, v4: dungeon progress, v5: smith upgrades + quests
+        public int SchemaVersion = 5;
 
         // --- PLAYER LEVEL STATE ---
 
@@ -34,6 +35,43 @@ namespace SaveSystem
         public List<AbilitySaveData> Abilities = new();  // List of all learned/leveled abilities
         public List<ResourceSaveData> Resources = new();
         public List<InventoryItemSaveData> InventoryItems = new();
+
+        // --- DEATH PENALTY (Corpse Run) ---
+
+        public CorpseSaveData Corpse = new();     // Resources dropped on the last death (only one corpse at a time)
+
+        // --- DUNGEON ---
+
+        public int DungeonUnlockedLevel = 1;      // Deepest dungeon level the player may fast-travel to (1-based)
+
+        // --- VILLAGE (Phase 3) ---
+
+        public List<int> EquipmentTiers = new();  // Smith upgrade tier per UpgradeSlot (0 = basic)
+        public QuestSaveData Quests = new();
+    }
+
+    /// <summary>
+    /// Village elder quest chain progress.
+    /// </summary>
+    [Serializable]
+    public class QuestSaveData
+    {
+        public int CurrentIndex;          // Index of the current quest in the chain (== count when all done)
+        public bool Active;               // Accepted and not yet turned in
+        public int Progress;              // Kill counter for kill quests
+    }
+
+    /// <summary>
+    /// Resources the player dropped on death. Picking them up clears this; dying again before that deletes them.
+    /// </summary>
+    [Serializable]
+    public class CorpseSaveData
+    {
+        public bool HasCorpse;
+        public string SceneName;
+        public float PositionX;
+        public float PositionY;
+        public List<ResourceSaveData> Resources = new();
     }
 
     /// <summary>

@@ -12,8 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d689003099dd4c9d9cdf5c8e15782321, type: 3}
   m_Name: Bear
   m_EditorClassIdentifier: 
-  _resourceData: []
+  _resourceData:
+  - ResourceType: 2
+    DropAmount: 3
+  - ResourceType: 8
+    DropAmount: 5
   _dungeonData: []
   ToolType: 0300000004000000
   Health: 30
   XPReward: 5
+  XPRewardMax: 0
+  SaplingDropChance: 0.0
+  Regrows: 0
+  RegrowIntervalSeconds: 60

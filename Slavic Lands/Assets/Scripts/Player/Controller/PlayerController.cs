@@ -1,7 +1,12 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Core.Interfaces;
 using Data;
+using Gameplay.Consumables;
+using Gameplay.Crafting;
+using Gameplay.Death;
 using Gameplay.Resources;
+using Gameplay.Saplings;
+using UI.Runtime;
 using Managers;
 using SaveSystem;
 using UnityEngine;
@@ -71,6 +76,41 @@ namespace Gameplay.Player
 
             PlayerResources = new PlayerResource();
             PlayerProfile = new PlayerProfile();
+            
+            
+            PlayerResources.AddResource(100, ResourceType.Feathers);
+
+            EnsurePhase1Components();
+        }
+
+        /// <summary>
+        /// Phase 1 systems are added automatically so the existing Player prefab works without manual setup.
+        /// If a component is already on the prefab (e.g. added by "Slavic Lands/Setup Phase 1" with
+        /// configured data), that one is used. Order matters: input/state first, then their listeners.
+        /// </summary>
+        private void EnsurePhase1Components()
+        {
+            EnsureComponent<PlayerStateController>();
+            EnsureComponent<PlayerExtraInput>();
+            EnsureComponent<PlayerBlock>();
+            EnsureComponent<ArrowCrafter>();
+            EnsureComponent<PlayerFood>();
+            EnsureComponent<SaplingPlanter>();
+            EnsureComponent<PlayerDeathController>();
+            EnsureComponent<RadialWheelController>();
+
+            // Phase 3
+            EnsureComponent<Gameplay.Upgrades.EquipmentUpgrades>();
+            EnsureComponent<Gameplay.Quests.QuestManager>();
+
+            // Phase 5
+            EnsureComponent<Combat.Feedback.PlayerCombatFeedback>();
+        }
+
+        private T EnsureComponent<T>() where T : Component
+        {
+            var existing = GetComponent<T>();
+            return existing != null ? existing : gameObject.AddComponent<T>();
         }
 
         private async void Start()
@@ -96,10 +136,36 @@ namespace Gameplay.Player
                     if (saveData.SceneName == SceneManager.GetActiveScene().name)
                         transform.position = new Vector3(saveData.PositionX, saveData.PositionY, transform.position.z);
                 }
+
+                // Corpse run: resources dropped on the last death are still waiting there.
+                GetComponent<PlayerDeathController>()?.LoadFromSaveData(saveData.Corpse);
+
+                // Phase 3: smith upgrades and quest progress.
+                GetComponent<Gameplay.Upgrades.EquipmentUpgrades>()?.LoadFromSaveData(saveData.EquipmentTiers);
+                GetComponent<Gameplay.Quests.QuestManager>()?.LoadFromSaveData(saveData.Quests);
             }
+
+            // Dungeon progress (unlocked levels for fast travel)
+            if (Gameplay.Dungeon.DungeonManager.Instance != null)
+                Gameplay.Dungeon.DungeonManager.Instance.LoadProgress(_loadedSaveData != null ? _loadedSaveData.DungeonUnlockedLevel : 1);
+
+            PlayerProfile.PlayerLevelData.OnLevelChanged += HandlePlayerLevelUp;
 
             // Notify other systems that the player is initialized
             GameManager.Instance.PlayerInit();
+        }
+
+        /// <summary>
+        /// Player level up: +1 Ability Point (handled by PlayerLevelData), more max HP and stamina.
+        /// </summary>
+        private void HandlePlayerLevelUp()
+        {
+            int level = PlayerProfile.PlayerLevelData.CurrentLevel;
+            GameAudio.AudioManager.Play(GameAudio.SoundId.LevelUp);
+            PlayerHealth.RecalculateMax(level);
+            PlayerEnergy.RecalculateMax(level);
+            ScreenMessageUI.Show($"NIVO {level}!\n+1 Ability Point (TAB)", 2.5f);
+            SavePlayer();
         }
 
         /// <summary>
@@ -220,11 +286,11 @@ namespace Gameplay.Player
         }
 
         /// <summary>
-        /// Attempts to spend the specified amount of Gold.
+        /// Attempts to spend the specified amount of Groš (currency).
         /// </summary>
-        public bool TrySpendGold(int amount)
+        public bool TrySpendGros(int amount)
         {
-            return TrySpendResource(ResourceType.Gold, amount);
+            return TrySpendResource(ResourceType.Gros, amount);
         }
 
         /// <summary>
@@ -243,6 +309,26 @@ namespace Gameplay.Player
             {
                 saveData.InventoryItems = Inventory.ToSaveData();
             }
+
+            if (Gameplay.Dungeon.DungeonManager.Instance != null)
+                saveData.DungeonUnlockedLevel = Gameplay.Dungeon.DungeonManager.Instance.UnlockedLevel;
+            else if (_loadedSaveData != null)
+                saveData.DungeonUnlockedLevel = _loadedSaveData.DungeonUnlockedLevel;
+
+            var deathController = GetComponent<PlayerDeathController>();
+            if (deathController != null)
+                saveData.Corpse = deathController.ToSaveData();
+
+            var upgrades = GetComponent<Gameplay.Upgrades.EquipmentUpgrades>();
+            if (upgrades != null)
+                saveData.EquipmentTiers = upgrades.ToSaveData();
+
+            var quests = GetComponent<Gameplay.Quests.QuestManager>();
+            if (quests != null && quests.IsLoaded)
+                saveData.Quests = quests.ToSaveData();
+            else if (_loadedSaveData != null && _loadedSaveData.Quests != null)
+                saveData.Quests = _loadedSaveData.Quests;
+
             SaveManager.SavePlayer(saveData);
         }
 

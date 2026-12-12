@@ -7,7 +7,7 @@ AnimationClip:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mine
-  serializedVersion: 7
+  serializedVersion: 8
   m_Legacy: 0
   m_Compressed: 0
   m_UseHighQualityCurve: 1
@@ -31,7 +31,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 1.1666666
+        time: 0.5833333
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -52,17 +52,17 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 944427858, guid: 0d668a161f3a48c4c910dbef1ae03674, type: 3}
-    - time: 0.16666667
+    - time: 0.083333336
       value: {fileID: 915220012, guid: 0d668a161f3a48c4c910dbef1ae03674, type: 3}
-    - time: 0.33333334
+    - time: 0.16666667
       value: {fileID: 1046138367, guid: 0d668a161f3a48c4c910dbef1ae03674, type: 3}
-    - time: 0.5
+    - time: 0.25
       value: {fileID: -1569082745, guid: 0d668a161f3a48c4c910dbef1ae03674, type: 3}
-    - time: 0.6666667
+    - time: 0.33333334
       value: {fileID: -275444475, guid: 0d668a161f3a48c4c910dbef1ae03674, type: 3}
-    - time: 0.8333333
+    - time: 0.41666666
       value: {fileID: 2057521509, guid: 0d668a161f3a48c4c910dbef1ae03674, type: 3}
-    - time: 1
+    - time: 0.5
       value: {fileID: -1103243837, guid: 0d668a161f3a48c4c910dbef1ae03674, type: 3}
     attribute: m_Sprite
     path: 
@@ -73,24 +73,24 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 690763130, guid: e6625eb63f0135847a7650b135cf0fb8, type: 3}
-    - time: 0.16666667
+    - time: 0.083333336
       value: {fileID: -711306135, guid: e6625eb63f0135847a7650b135cf0fb8, type: 3}
-    - time: 0.33333334
+    - time: 0.16666667
       value: {fileID: -924804702, guid: e6625eb63f0135847a7650b135cf0fb8, type: 3}
-    - time: 0.5
+    - time: 0.25
       value: {fileID: 1822404293, guid: e6625eb63f0135847a7650b135cf0fb8, type: 3}
-    - time: 0.6666667
+    - time: 0.33333334
       value: {fileID: -972063440, guid: e6625eb63f0135847a7650b135cf0fb8, type: 3}
-    - time: 0.8333333
+    - time: 0.41666666
       value: {fileID: 1763097586, guid: e6625eb63f0135847a7650b135cf0fb8, type: 3}
-    - time: 1
+    - time: 0.5
       value: {fileID: -2059661739, guid: e6625eb63f0135847a7650b135cf0fb8, type: 3}
     attribute: m_Sprite
     path: Setup/Pickaxe
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 6
+  m_SampleRate: 12
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -106,6 +106,7 @@ AnimationClip:
       isPPtrCurve: 0
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 0
       attribute: 0
@@ -115,6 +116,7 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     - serializedVersion: 2
       path: 672913187
       attribute: 0
@@ -124,6 +126,7 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     pptrCurveMapping:
     - {fileID: 944427858, guid: 0d668a161f3a48c4c910dbef1ae03674, type: 3}
     - {fileID: 915220012, guid: 0d668a161f3a48c4c910dbef1ae03674, type: 3}
@@ -144,7 +147,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.1666666
+    m_StopTime: 0.5833333
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -174,7 +177,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 1.1666666
+        time: 0.5833333
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -194,7 +197,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.5
+  - time: 0.25
     functionName: ExecuteMeleeHit
     data: 
     objectReferenceParameter: {fileID: 0}
