@@ -16,8 +16,21 @@ MonoBehaviour:
   - ResourceType: 7
     DropAmount: 1
   _dungeonData:
-  - DungeonLevels: 2
+  - DungeonLevels: 7
     MaxNodeAmount: 2
+  - DungeonLevels: 8
+    MaxNodeAmount: 2
+  - DungeonLevels: 9
+    MaxNodeAmount: 3
+  - DungeonLevels: 10
+    MaxNodeAmount: 3
+  - DungeonLevels: 11
+    MaxNodeAmount: 3
   ToolType: 02000000
   Health: 32
   XPReward: 5
+  XPRewardMax: 0
+  SaplingDropChance: 0
+  Regrows: 0
+  RegrowIntervalSeconds: 60
+  LootTable: []
