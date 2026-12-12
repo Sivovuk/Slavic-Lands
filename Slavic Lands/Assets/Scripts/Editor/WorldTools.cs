@@ -90,7 +90,7 @@ namespace SlavicLands.EditorTools
             var data = AssetDatabase.LoadAssetAtPath<ShrineSO>($"{ShrineFolder}/Shrine_{id}.asset");
             if (data == null)
             {
-                Debug.LogError($"[Slavic Lands] {ShrineFolder}/Shrine_{id}.asset not found - run Slavic Lands/Setup Phase 7 first.");
+                Debug.LogError($"[Slavic Lands] {ShrineFolder}/Shrine_{id}.asset not found.");
                 return;
             }
 
