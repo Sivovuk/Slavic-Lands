@@ -1,243 +1,187 @@
+# Slavic Lands
 
+2D side-scroller akcioni RPG inspirisan slovenskom mitologijom. Igrač seče šumu, kopa rudu, lovi, bori se sa slovenskim bićima u tamnici od 12 nivoa, unapređuje opremu u selu i posle smrti se vraća po svoje stvari (Corpse Run, kao u Dark Souls igrama).
 
-Let me explore the full project structure and read through all the scripts to understand the architecture before writing the documentation.Now let me read through all the key script files to understand the architecture:Now let me read the remaining key files to complete my understanding. Based on everything I've gathered, here's a comprehensive README for your GitHub repository:
-
----
-
-# 🏰 Slavic Lands
-
-> A 2D action-adventure game built in **Unity 6** (6000.3.10f1), set in a world inspired by Slavic mythology. Explore the wilderness, gather resources, fight mythological creatures, dive into dungeons, and interact with villagers — all rendered with the **Universal Render Pipeline (URP)**.
-
-![Unity](https://img.shields.io/badge/Unity-6000.3-blue?logo=unity)
-![C#](https://img.shields.io/badge/C%23-9.0-purple?logo=csharp)
-![URP](https://img.shields.io/badge/Render%20Pipeline-URP-green)
-![Platform](https://img.shields.io/badge/Platform-PC-lightgrey)
+Ovaj dokument je glavna specifikacija projekta: tehnologija, plan razvoja i pravila po kojima se piše kod. Kad se nešto od ovoga promeni, menja se i README.
 
 ---
 
-## 📖 Table of Contents
+## Sadržaj
 
-- [Overview](#overview)
-- [Features](#features)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Core Systems](#core-systems)
-- [Data-Driven Design](#data-driven-design)
-- [How to Run](#how-to-run)
-
----
-
-## Overview
-
-**Slavic Lands** is a personal portfolio project demonstrating proficiency in Unity game development, C# programming, and software architecture patterns. The game features a player character who can explore an open world, harvest resources (trees, rocks), engage in melee and ranged combat, use special abilities, level up multiple skills, enter procedural-style dungeons, and interact with NPCs through a dialogue system.
-
-The project emphasizes **clean code architecture**, **data-driven design via ScriptableObjects**, **interface-based abstraction**, and a **modular component system** — all hallmarks of production-ready game development practices.
+- [Tehnologija](#tehnologija)
+- [Pokretanje](#pokretanje)
+- [Kontrole](#kontrole)
+- [Plan razvoja](#plan-razvoja)
+- [Igra ukratko](#igra-ukratko)
+- [Struktura projekta](#struktura-projekta)
+- [Arhitektura](#arhitektura)
+- [Pravila projekta](#pravila-projekta)
+- [Editor alati](#editor-alati)
 
 ---
 
-## Features
+## Tehnologija
 
-| Feature | Description |
+| | |
 |---|---|
-| ⚔️ **Combat System** | Melee attacks, ranged bow combat, and special abilities (Slash, Shield Bash, Piercing Arrow) |
-| 🏃 **Player Movement** | Walk, run, jump, and dash with energy management |
-| 🌲 **Resource Gathering** | Harvest trees with axes and mine rocks with pickaxes; tool-specific interactions |
-| 📈 **Leveling & Progression** | Per-skill XP and leveling (combat, cutting, mining, archery) with stat scaling |
-| 🐺 **Entity AI** | Animals and NPCs with idle, patrol, chase, and attack behaviors |
-| 🏚️ **Dungeon System** | Dungeon entrances in the world leading to multi-level encounters with mobs and loot |
-| 💬 **Dialogue System** | NPC interaction with a trigger-based dialogue manager |
-| 💾 **Save System** | Persistent player data saving and loading |
-| 🖥️ **HUD & UI** | Health/energy bars, resource display, player profile panel with skill/ability details, tab-based menus |
+| Engine | Unity **6000.5.4f1** |
+| Render | URP 2D (`com.unity.render-pipelines.universal` 17.5) |
+| Kamera | Cinemachine 3.1.7 |
+| Unos | Input System 1.19 (`Assets/Settings/InputSystem_Actions.inputactions`, generisan `Controls.cs`) |
+| UI | uGUI 2.5 + TextMeshPro |
+| Platforma | PC (tastatura + miš) |
+| Jezik igre | srpski (latinica, ekavica) |
 
 ---
 
-## Architecture
+## Pokretanje
 
-The project follows a **component-based architecture** with clear separation of concerns:
+1. Otvori folder `Slavic Lands` u Unity Hub-u (verzija 6000.5.4f1).
+2. Otvori scenu `Assets/Scenes/Village.unity` i pritisni Play.
 
-```
-┌─────────────────────────────────────────────────┐
-│                  Managers Layer                  │
-│         GameManager · DialogueManager           │
-│         DungeonManager · SaveManager            │
-├─────────────────────────────────────────────────┤
-│                Gameplay Layer                    │
-│  Player (Controller, Combat, Health, Energy,    │
-│          Movement, Input, Profile)              │
-│  Entities (Base → Animals, NPCs)                │
-│  Environment (Resources)                        │
-│  Combat (Projectiles)                           │
-│  World (Dungeon Controllers)                    │
-├─────────────────────────────────────────────────┤
-│               Core Layer                        │
-│  Interfaces: IDamageable, IInteractable,        │
-│              ILevelData, ILoadingStatsPlayer,    │
-│              ILoadStatsResource, ILoadStatsEntity│
-│  Constants                                      │
-├─────────────────────────────────────────────────┤
-│              Data Layer (ScriptableObjects)      │
-│  PlayerSO · EntitySO · ResourceSO · XPDataSO   │
-│  PlayerProfileSO · DialogueDataSO               │
-└─────────────────────────────────────────────────┘
-```
+Save fajlovi su u `Application.persistentDataPath`:
+- `player_save.json` čuva igrača: nivoe, resurse, inventar, Corpse Run, tamnicu, opremu i questove.
+- `world_save.json` čuva svet: posečeno drveće, stanje stena, mladice i biljke.
 
-
-### Key Design Principles
-
-- **Interface Segregation** — Core interfaces (`IDamageable`, `IInteractable`, `ILevelData`) ensure loose coupling between systems. Any object that can be damaged implements `IDamageable`, whether it's a player, animal, NPC, or resource node.
-- **Inheritance Hierarchy** — Entities use a base class pattern (`EntityBase` → `Animal` / `NPC`; `EntityMovement` → `AnimalMovement` / `NPCMovement`; `EntityAttack` → `AnimalAttack` / `NPCAttack`), promoting code reuse while allowing specialized behavior.
-- **ScriptableObject-Driven Configuration** — All stats, drops, XP values, and dialogue are defined in ScriptableObjects, keeping data out of code and enabling designer-friendly tuning without recompilation.
-- **Component Composition** — The player is composed of focused components (`PlayerMovement`, `PlayerCombat`, `PlayerHealth`, `PlayerEnergy`, `PlayerInputSystem`, `PlayerProfile`) rather than a monolithic script.
+Za čist start uključi `SaveAdminTool` → *Reseting Save Data On Load* na objektu `GameManager` u sceni.
 
 ---
 
-## Project Structure
+## Kontrole
 
-```
-Assets/
-├── Animations/          # Animator controllers and animation clips
-├── Data/                # ScriptableObject asset instances
-│   ├── Entity/Animals/  # Per-animal stat definitions
-│   ├── Resource/        # Resource nodes, XP data, player resources
-│   └── DialogueVillager # NPC dialogue data
-├── Prefabs/
-│   ├── Player/          # Player character prefab
-│   ├── Animals/         # Bear, Wolf, Stag, Rabbit, Eagle
-│   ├── Mob/             # Mythological enemies (Drekavac)
-│   ├── Village/         # House, Wall, Villager NPCs
-│   ├── Dungeon/         # Entrance, ground, level prefabs
-│   ├── Ammo/            # Arrow, Piercing Arrow projectiles
-│   ├── Enviroment/      # Trees, rocks, terrain
-│   └── UI/              # HUD, panels, profile buttons
-├── Scenes/              # Game scenes
-├── Scripts/             # All C# source code (see below)
-├── Sprites/             # 2D art assets
-├── Settings/            # URP and project settings
-└── _ThirdParty/         # External plugins and assets
-```
-
-
-### Scripts Breakdown
-
-| Folder | Purpose |
+| Taster | Akcija |
 |---|---|
-| `Scripts/Core/Interfaces/` | Core abstractions — `IDamageable`, `IInteractable`, `ILevelData`, stat-loading interfaces |
-| `Scripts/Core/Constants/` | String constants for save keys and shared values |
-| `Scripts/Data/` | ScriptableObject definitions for players, entities, resources, XP, dialogues |
-| `Scripts/Player/Controller/` | Player components: `PlayerController`, `PlayerMovement`, `PlayerCombat`, `PlayerHealth`, `PlayerEnergy` |
-| `Scripts/Player/Input/` | Input abstraction layer (`PlayerInputSystem`) |
-| `Scripts/Player/Profile/` | Player progression: `PlayerProfile`, `PlayerResource` |
-| `Scripts/Entities/Base/` | Abstract entity classes: `EntityBase`, `EntityMovement`, `EntityAttack` |
-| `Scripts/Entities/Animals/` | Animal-specific: `Animal`, `AnimalMovement`, `AnimalAttack` |
-| `Scripts/Entities/NPCs/` | NPC-specific: `NPC`, `NPCMovement`, `NPCAttack`, `NPCDialogueTrigger` |
-| `Scripts/Combat/Projectiles/` | Projectile behavior (`ArrowProjectile`) |
-| `Scripts/Environment/Resources/` | Harvestable world objects (`Resource`) |
-| `Scripts/World/Dungeon/` | Dungeon system: `DungeonManager`, `DungeonEntranceController`, `DungeonMobController`, `DungeonResourcesController` |
-| `Scripts/Managers/` | Singletons/managers: `GameManager`, `DialogueManager` |
-| `Scripts/SaveSystem/` | Persistence: `SaveManager`, `PlayerSaveData` |
-| `Scripts/UI/HUD/` | Runtime HUD: `HUDController`, `ResourceDisplay` |
-| `Scripts/UI/Game/` | Menus & panels: `GameUIController`, `TabController`, `PlayerProfileUI`, `SkillUIBlock`, `DungeonLevelsUI` |
-| `Scripts/_Debug/` | Development-only debug tools |
+| A / D | Kretanje |
+| Shift | Trčanje (troši izdržljivost) |
+| Space | Skok |
+| Shift + smer, Space + smer | Izmicanje (dash) |
+| Levi klik | Napad / seča / kopanje / pucanje (zavisi od opreme) |
+| Desni klik | Blok štitom |
+| Q (drži) | Točak opreme: ratna sekira + štit, luk, sekira, kramp |
+| 1 / 2 / 3 | Veštine: Zamah, Udarac štitom, Probojna strela |
+| E | Razgovor, ulaz u tamnicu, branje biljaka, izlaz nivoa |
+| Tab | Profil igrača (nivo, veštine) |
+| C | Izrada strela |
+| F | Jedenje (meso, kuvano meso, napitak) |
+| V | Sadnja mladice |
+| F6 / F7 | Samo u editoru: +3 sata / promena vremena |
 
 ---
 
-## Core Systems
+## Plan razvoja
 
-### 🎮 Player System
-The player is built from **five focused components** managed by a central `PlayerController`:
-- **PlayerMovement** — Walk, run, jump, and dash mechanics with energy consumption
-- **PlayerCombat** — Melee (axe/battle axe) and ranged (bow) attacks, plus three special abilities: *Slash*, *Shield Bash*, and *Piercing Arrow*, each with unique knockback forces
-- **PlayerHealth** — Implements `IDamageable`; manages health with knockback response
-- **PlayerEnergy** — Energy pool for dashing and abilities
-- **PlayerInputSystem** — Decoupled input handling layer
+| Faza | Sadržaj | Status |
+|---|---|---|
+| 1 | Osnovna petlja i borba: blok, dash, izdržljivost, hrana, smrt i Corpse Run, mladice, jazbine životinja, izrada strela, HUD | urađeno |
+| 2 | Nivoi igrača i veština (max 30), tamnica nivoi 1–3, mobovi Drekavac, Milosnica, Rusalka | urađeno |
+| 3 | Ekonomija sela u grošima: questovi starešine, nadogradnja opreme kod kovača, kuvanje, dijalozi, prodavnica, seljani | urađeno |
+| 4 | Tamnica nivoi 4–12, kristali od 8. nivoa, 7 mobova (Nežit, Talason, Psoglav, Vampir, Todorac, Leši, Ala), bosovi Patuljak (6) i Zmaj (12). Mobovi daju samo XP. | urađeno, čeka proveru u Play Mode |
+| 5 | Combat feel: hit-stop, drmanje kamere, brojevi štete, partikli, telegrafi napada, oznaka za Corpse Run | urađeno |
+| 6 | Audio (SFX, krici bića, muzika, ambijent), dan i noć (noću su životinje agresivnije), vreme, lekovite biljke i napici | urađeno, čeka proveru u Play Mode |
+| 7 | 4 slovenska svetilišta (Dažbog/vuk, Veles/medved, Perun/orao, Živa/jelen): žrtva daje privremeni buff, aktivan je samo jedan. Bestijarijum. | sledeće |
+| 8 | Kompletan save/load, glavni meni, pauza, podešavanja, tutorijal, finalni balans (oko 30. nivoa kod Zmaja) | |
+| 9 | Vizuelni inventar (do tada je tekstualni) i loot tabele mobova | |
 
-### 🐾 Entity System (Animals & NPCs)
-All entities extend from a shared base:
-- **EntityBase** — Core entity logic (health, level, data loading via `ILoadStatsEntity`)
-- **EntityMovement** — Patrol/idle/chase state-driven movement with configurable walk ranges and speeds
-- **EntityAttack** — Attack logic with cooldowns, detection radius, and attack range
+**Backlog (ne radi se u fazama 1–9):** kovčeg u selu, nadogradnja zgrada, New Game+, lokalizacija.
 
-Animals (Bear, Wolf, Stag, Rabbit, Eagle) and NPCs (Villagers) specialize these base classes for their unique behaviors. NPCs additionally support dialogue through `NPCDialogueTrigger`.
-
-### ⛏️ Resource System
-Resources (trees, rocks) implement `IDamageable` and use `ResourceSO` to define:
-- Required **tool type** (Axe, Pickaxe)
-- **Health** (hit count before destruction)
-- **Drop tables** with resource type and amount
-- **XP rewards** on harvest
-
-### 🏔️ Dungeon System
-A complete dungeon loop:
-- **DungeonEntranceController** — World-space entry points triggering dungeon loading
-- **DungeonManager** — Orchestrates dungeon levels, progression, and exit
-- **DungeonMobController** — Spawns and manages enemies within dungeon levels
-- **DungeonResourcesController** — Handles dungeon-specific loot and resources
-- **DungeonLevelsUI** — UI representation of dungeon floor progression
-
-### 💬 Dialogue System
-- **DialogueDataSO** — Designer-friendly multi-line dialogue authored in the inspector
-- **NPCDialogueTrigger** — Proximity-based trigger on NPC entities
-- **DialogueManager** — Centralized manager that queues and displays sentences
-
-### 💾 Save System
-- **PlayerSaveData** — Serializable data structure for player state
-- **SaveManager** — Handles read/write operations for persistence
-- Uses defined **Constants** (`SavedHealth`, `SavedEnergy`, `PlayerLevel`) as save keys
-
-### 📊 Progression & XP
-- Per-tool/ability XP tracking via `XPDataSO` (attack, shoot, cut, mine, slash, shield bash, piercing arrow)
-- `ILevelData` interface for any levelable entity
-- Player profile tracks **skill levels** and **ability levels** separately
-- Stats scale with a configurable **level multiplier** (default 1.2×)
+Kod koji je napisan unapred za kasnije faze stoji u `_Parked/` (van Unity projekta, ne kompajlira se). `_Parked/README.md` opisuje kako se vraća.
 
 ---
 
-## Data-Driven Design
+## Igra ukratko
 
-All game-balance values are defined as **ScriptableObject assets**, not hardcoded:
+- **Resursi:** drvo (bukva, breza, hrast, bor), kamen, ugalj, gvožđe, zlato, kristal, koža, meso, perje, mladice, strele, lekovite biljke, groš (valuta). Kamen i ruda se vraćaju u stenu s vremenom. Drveće se vraća samo ako posadiš mladicu.
+- **Životinje:** vuk, medved, jelen, zec, orao. Agresivne životinje najavljuju napad (0,35 s) i noću vide dalje i udaraju jače.
+- **Tamnica:** 12 nivoa. Do izlaza nivoa N otključava se nivo N+1. Sadržaj nivoa se generiše pri svakom ulasku. Izlaz nivoa sa bosom je zapečaćen dok bos ne padne.
+- **Smrt:** resursi ostaju na mestu smrti (leš sa svetlosnim stubom i strelicom na ivici ekrana). Kad ih pokupiš, vraćaju se.
+- **Selo:** starešina Radomir (lanac questova), kovač (nadogradnja 5 slotova × 3 nivoa), trgovac, kuvarica (kuvano meso, napici), seljani sa savetima.
+- **Napredak:** XP od borbe, seče, kopanja i luka. Svaki nivo igrača daje 1 poen za veštine (Tab).
 
-| ScriptableObject | Purpose |
+---
+
+## Struktura projekta
+
+```
+Slavic-Lands/
+├─ README.md               ovaj dokument
+├─ _Parked/                kod za kasnije faze (van Unity-ja)
+└─ Slavic Lands/           Unity projekat
+   └─ Assets/
+      ├─ Data/             ScriptableObject asseti (entiteti, resursi, itemi, prodavnice, ekonomija, dijalozi)
+      ├─ Prefabs/          igrač, životinje, mobovi, selo, tamnica, UI
+      ├─ Resources/Audio/  SoundLibrary (zvukovi; prazan slot = privremeni sintetizovani zvuk)
+      ├─ Scenes/           Village.unity (jedina scena: selo, šuma, tamnica)
+      ├─ Settings/         Input System, URP
+      └─ Scripts/
+         ├─ Audio/         AudioManager, SoundLibrarySO, proceduralni zvuk
+         ├─ Combat/        projektili, feedback (hit-stop, brojevi, telegrafi)
+         ├─ Core/          interfejsi, HitInfo, konstante
+         ├─ Data/          ScriptableObject klase
+         ├─ Editor/        editor alati (setup menija)
+         ├─ Entities/      bazni entitet, životinje, NPC-ovi, mobovi i bosovi
+         ├─ Environment/   resursi (drvo/stena), mladice, biljke, parallax
+         ├─ Gameplay/      inventar, prodavnica, izrada, kuvanje, questovi, nadogradnje, smrt
+         ├─ Managers/      GameManager, DialogueManager, bootstrap
+         ├─ Player/        kontroler, borba, blok, kretanje, energija, zdravlje, unos, profil
+         ├─ SaveSystem/    SaveManager, šema save-a
+         ├─ UI/            HUD, profil, prodavnica, tamnica, runtime UI
+         └─ World/         tamnica, dan/noć, vreme, stanje sveta, jazbine
+```
+
+---
+
+## Arhitektura
+
+- **Podaci u ScriptableObject-ima.** Statistike igrača, entiteta, resursa, predmeta, prodavnica, recepata, questova i nadogradnji su asseti u `Assets/Data`. Kod čita vrednosti iz njih i ne drži brojeve za balans.
+- **Interfejsi u `Core.Interfaces`:** `IDamageable`, `IInteractable`, `ILevelData`, `ILoadStatsResource`, `ILoadingStatsPlayer`. Šteta ide kroz `HitInfo` (`Core.Combat`).
+- **Komponente su male i jednonamenske.** Igrač je `PlayerController` sa delovima `PlayerMovement`, `PlayerCombat`, `PlayerBlock`, `PlayerHealth`, `PlayerEnergy`, `PlayerResource`, `PlayerInventory` i ostalim.
+- **Događaji umesto polling-a.** Sistemi se pretplate na C# događaje (`OnHealthChanged`, `OnResourceChanged`, `DialogueStarted`…) u `OnEnable` i odjave u `OnDisable`.
+- **Singletoni samo za servise scene:** `GameManager`, `DialogueManager`, `ShopManager`, `CraftingManager`, `AudioManager`, `DungeonLevelsUI`, `PlayerController`. Šablon je `Instance` sa `private set`, a duplikat se uništava u `Awake`.
+- **Bootstrap.** `Phase1Bootstrap` (`RuntimeInitializeOnLoad`) pravi servise i runtime UI (statusni HUD, poruke, quest tracker, boss traka, oznaka leša), pa scena ne mora ručno da se povezuje.
+- **UI:**
+  - Paneli koje treba ručno raspoređivati su prefabi u `Prefabs/UI` i stoje na `Canvas - UI` (Screen Space Overlay, sort order 100).
+  - Runtime UI pravi `RuntimeUIFactory` na svojim canvas-ima (sort order 8–60), ispod panela.
+  - Prozori koji traže klik (nadogradnja) imaju sort order 120.
+- **Save:** `SaveManager` piše JSON atomski (tmp → replace, `.bak` kopija). Šema ima `SchemaVersion` (trenutno 5). Kad se šema promeni, verzija raste, a stari save se učitava sa podrazumevanim vrednostima.
+
+---
+
+## Pravila projekta
+
+### Kod
+1. **Namespace prati sloj, ne folder do kraja:** `Core.*`, `Data.*`, `Entities`, `Environment.*`, `Combat.*`, `UI.*`, `SaveSystem`, `Managers`, `GameAudio`. Gameplay sistemi su u `Gameplay.*`, a to važi i za `Player/*` (`Gameplay.Player`), `World/Dungeon` (`Gameplay.Dungeon`) i `Environment/Resources` (`Gameplay.Resources`). Svaka skripta je u nekom namespace-u.
+2. **Imena:** klase, metode i svojstva su `PascalCase`. Privatna polja su `_camelCase`. Konstante su `PascalCase`. ScriptableObject klase imaju sufiks `SO`.
+3. **Inspector:** `[SerializeField] private` umesto `public` polja. Za javni pristup koristi se svojstvo (`[field: SerializeField] public X Y { get; private set; }`). Polja se grupišu sa `[Header]`, a nejasna dobijaju `[Tooltip]`.
+4. **Događaji:** pretplata u `OnEnable`, odjava u `OnDisable`, uvek u paru. Pre pristupa singletonu proverava se `null`.
+5. **Bez magičnih brojeva za balans:** sve što se štimuje ide u SO ili u `[SerializeField]` sa podrazumevanom vrednošću.
+6. **Komentari i imena u kodu su na engleskom.** XML `<summary>` se piše za javne klase i nejasne metode.
+7. **Bez zakomentarisanog koda i praznih Unity metoda.** Izuzetak je kod koji je namerno ostavljen za kasnije, uz komentar koji kaže zašto.
+8. **Proveren Unity API:** Unity 6.5 je neke stare pozive označio kao zastarele (`GetInstanceID` više ne prolazi kompajliranje, `FindObjectOfType` daje upozorenje). Koriste se `FindAnyObjectByType` / `FindObjectsByType`.
+
+### Tekst u igri
+9. **Sav tekst koji igrač vidi je na srpskom, latinicom, ekavicom** (poruke, imena predmeta, dijalozi, UI). Valuta je *groš*, ruda je *gvožđe* (ne „željezo“), prodavnica je *prodavnica* (ne „trgovina“).
+
+### Rad na projektu
+10. **Faza po faza.** Sledeća faza počinje tek kad se prethodna proveri u Play Mode. Ništa iz kasnijih faza i backloga ne ulazi ranije.
+11. **Refaktor ne dodaje funkcije.** Sve što se primeti usput prvo se dogovori.
+12. **Editor alati umesto ručnog klikanja.** Kad nešto treba podesiti u sceni, pravi se meni stavka „Slavic Lands → …“ koja se pokreće jednim klikom i sme da se pokrene više puta bez štete. Jednokratni alati se brišu kad posluže.
+13. **Git:** commit i push se rade po fazama, na `main`, sa kratkom porukom na engleskom („Phase N: …“). Ne commit-uje se `Library/`, `Temp/`, `Logs/` ni lični fajlovi.
+14. **Taskovi su na ClickUp-u** (lista *Slavic Lands*) i ažuriraju se uz rad.
+
+---
+
+## Editor alati
+
+| Meni | Šta radi |
 |---|---|
-| `PlayerSO` | Player movement speeds, dash parameters, health, energy, all damage values, ability stats, level scaling |
-| `EntitySO` | Entity idle/walk/run speeds, patrol ranges, attack damage/cooldown/range, detection radius, health, level scaling |
-| `ResourceSO` | Tool requirements, node health, drop tables (type + amount), XP rewards |
-| `XPDataSO` | XP values per tool/ability action |
-| `PlayerProfileSO` | Player level data, skill XP entries, ability level data |
-| `DialogueDataSO` | Multi-line dialogue sentences for NPC interactions |
+| Slavic Lands → Setup Phase 1 | Igrač, HUD, podaci za mladice i strele |
+| Slavic Lands → World → Create Den / Burrow / Nest | Jazbine za vukove, medvede, zečeve, jelene, orlove |
+| Slavic Lands → Debug → … | Test resursi, ubij igrača, reset sveta (Play Mode) |
+| Slavic Lands → Setup Phase 2 | Tamnica 1–3, mobovi, izlazi nivoa |
+| Slavic Lands → Setup Phase 3 | Predmeti i cene, prodavnice, quest lanac, nadogradnje, NPC-ovi sela |
+| Slavic Lands → Setup Phase 4 | Nivoi 4–12, novi mobovi i bosovi, kristali |
+| Slavic Lands → Setup Phase 6 | Biblioteka zvukova, zona sela, lekovite biljke |
+| Slavic Lands → Create Herb | Ručno postavljanje lekovite biljke |
+| Tools → Setup Shop Assets / Setup Shop Scene & UI | Stari alati za prodavnicu. **Ne pokretati**: pregaze podešavanja iz Faze 3. |
 
-This approach allows **tuning without touching code** and supports rapid iteration.
-
----
-
-## How to Run
-
-1. **Clone** the repository
-2. Open with **Unity 6** (version 6000.3.10f1 or compatible)
-3. Ensure **Universal Render Pipeline** is enabled (configured in `Assets/Settings/`)
-4. Open the main scene from `Assets/Scenes/`
-5. Press **Play** ▶️
-
-### Requirements
-- Unity 6000.3.x
-- .NET Framework 4.7.1 target
-- C# 9.0
-
----
-
-## 🛠️ Technical Highlights
-
-- **Unity 6** with **URP** for optimized 2D rendering
-- **C# 9.0** features (pattern matching with `switch` expressions, `field:` serialization attributes)
-- **Interface-driven architecture** enabling polymorphic damage, interaction, and data-loading systems
-- **OOP inheritance hierarchy** for entities with clean base → specialization patterns
-- **ScriptableObject pipeline** for fully data-driven game design
-- **Component composition** over monolithic scripts
-- **Namespace organization** mirroring folder structure for clean code navigation
-
----
-
-*Built with ❤️ and a fascination for Slavic mythology.*
-
----
-
-Feel free to customize the badges, add screenshots/GIFs of gameplay, and include a license section. This README is structured to give recruiters a clear picture of both **what the game does** and—more importantly—**how it's engineered** under the hood. 🎯
+Setup alati su idempotentni (sigurno ih je pokrenuti ponovo) i rade sa otvorenom `Village` scenom. Posle pokretanja scenu treba sačuvati (Ctrl+S).

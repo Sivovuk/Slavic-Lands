@@ -60,13 +60,27 @@ namespace UI.Runtime
 
             float x = -300f;
             const float step = 100f;
-            _abilitySlots[ToolType.Slashed] = CreateSlot(root, new Vector2(x, 0f), "[1]\nSlash"); x += step;
-            _abilitySlots[ToolType.ShieldBash] = CreateSlot(root, new Vector2(x, 0f), "[2]\nBash"); x += step;
-            _abilitySlots[ToolType.PiercingArrow] = CreateSlot(root, new Vector2(x, 0f), "[3]\nPierce"); x += step + 40f;
+            _abilitySlots[ToolType.Slashed] = CreateSlot(root, new Vector2(x, 0f), "[1]\nZamah"); x += step;
+            _abilitySlots[ToolType.ShieldBash] = CreateSlot(root, new Vector2(x, 0f), "[2]\nŠtit"); x += step;
+            _abilitySlots[ToolType.PiercingArrow] = CreateSlot(root, new Vector2(x, 0f), "[3]\nProboj"); x += step + 40f;
             _arrowSlot = CreateSlot(root, new Vector2(x, 0f), "", Image.FillMethod.Radial360); x += step;
             _foodSlot = CreateSlot(root, new Vector2(x, 0f), ""); x += step;
             _saplingSlot = CreateSlot(root, new Vector2(x, 0f), "");
         }
+
+        private static string GetStateName(PlayerState state) => state switch
+        {
+            PlayerState.Idle => "Miruje",
+            PlayerState.Walk => "Hoda",
+            PlayerState.Run => "Trči",
+            PlayerState.Dash => "Izmicanje",
+            PlayerState.Block => "Blok",
+            PlayerState.Attack => "Napad",
+            PlayerState.Hurt => "Pogođen",
+            PlayerState.Stunned => "Ošamućen",
+            PlayerState.Death => "Mrtav",
+            _ => state.ToString()
+        };
 
         private static TextMeshProUGUI CreateLabel(Transform parent, string name, Vector2 pos, Vector2 size, float fontSize)
         {
@@ -109,7 +123,7 @@ namespace UI.Runtime
             var resources = _player.PlayerResources;
 
             _loadoutText.text = $"[Q] {PlayerCombat.GetLoadoutName(combat.EquippedTool)}";
-            _stateText.text = _state != null ? _state.Current.ToString() : string.Empty;
+            _stateText.text = _state != null ? GetStateName(_state.Current) : string.Empty;
 
             // Ability cooldowns
             foreach (var pair in _abilitySlots)

@@ -112,14 +112,20 @@ namespace Gameplay.Player
         /// <summary>
         /// Loads all stats and progression from saved data.
         /// </summary>
-        public void LoadFromSaveData(PlayerProfileSaveData saveData, float levelMultiplier)
+        /// <param name="defaults">Profile asset the first-level XP values are taken from (they are not saved).</param>
+        public void LoadFromSaveData(PlayerProfileSaveData saveData, float levelMultiplier, Data.PlayerProfileSO defaults = null)
         {
-            PlayerLevelData = new PlayerLevelData(saveData.PlayerLevel, saveData.PlayerXp, saveData.PlayerXpToNext, saveData.MaxLevel, saveData.LevelPointsAvailable, levelMultiplier);
+            int playerFirstLevelXp = defaults != null && defaults.PlayerLevelData != null ? defaults.PlayerLevelData.FirstLevelXp : 0;
+            PlayerLevelData = new PlayerLevelData(saveData.PlayerLevel, saveData.PlayerXp, saveData.PlayerXpToNext, saveData.MaxLevel, saveData.LevelPointsAvailable, levelMultiplier, playerFirstLevelXp);
 
             SkillXpEntries.Clear();
             foreach (var skill in saveData.Skills)
             {
-                var levelData = new LevelData(skill.CurrentLevel, skill.CurrentXp, skill.XpToNextLevel, skill.MaxLevel, levelMultiplier);
+                var defaultSkill = defaults != null && defaults.SkillXpEntries != null
+                    ? defaults.SkillXpEntries.Find(entry => entry.ToolType == skill.ToolType)
+                    : null;
+                int skillFirstLevelXp = defaultSkill != null && defaultSkill.LevelData != null ? defaultSkill.LevelData.FirstLevelXp : 0;
+                var levelData = new LevelData(skill.CurrentLevel, skill.CurrentXp, skill.XpToNextLevel, skill.MaxLevel, levelMultiplier, skillFirstLevelXp);
                 SkillXpEntries.Add(new SkillLevelEntry { ToolType = skill.ToolType, LevelData = levelData });
             }
 
@@ -169,6 +175,7 @@ namespace Gameplay.Player
         public int CurrentLevel => _currentLevel;
         public int XpToNextLevel => _xpToNextLevel;
         public int MaxLevel => _maxLevel;
+        public int FirstLevelXp => _firstLevelXp;
         public float LevelMultiplier => _levelMultiplier;
 
         protected LevelDataBase() { }
@@ -231,8 +238,8 @@ namespace Gameplay.Player
         public LevelData(int baseXp, float multiplier, int maxLvl)
             : base(baseXp, multiplier, maxLvl) { }
 
-        public LevelData(int level, int xp, int xpToNext, int maxLevel, float multiplier)
-            : base(level, xp, xpToNext, maxLevel, maxLevel, multiplier) { }
+        public LevelData(int level, int xp, int xpToNext, int maxLevel, float multiplier, int firstLevelXp = 0)
+            : base(level, xp, xpToNext, maxLevel, firstLevelXp, multiplier) { }
     }
 
     [Serializable]
@@ -249,8 +256,8 @@ namespace Gameplay.Player
             _levelPointsAvailable = copyFrom._levelPointsAvailable;
         }
 
-        public PlayerLevelData(int level, int xp, int xpToNext, int maxLevel, int points, float multiplier)
-            : base(level, xp, xpToNext, maxLevel, points, multiplier)
+        public PlayerLevelData(int level, int xp, int xpToNext, int maxLevel, int points, float multiplier, int firstLevelXp = 0)
+            : base(level, xp, xpToNext, maxLevel, firstLevelXp, multiplier)
         {
             _levelPointsAvailable = points;
         }

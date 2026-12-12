@@ -105,7 +105,7 @@ namespace Data.Economy
             {
                 Title = "Zlato iz dubine", Objective = QuestObjective.Deliver, Resource = ResourceType.Gold, Amount = 5,
                 ObjectiveText = "Donesi zlato",
-                Intro = new[] { "Treći nivo krije zlato. Čuva ga Milosnica - lebdi i nikad ne sleće.", "Samo luk je može dohvatiti. Donesi mi 5 zlata." },
+                Intro = new[] { "Treći nivo krije zlato. Čuva ga Milosnica - lebdi i nikad ne sleće.", "Samo luk može da je dosegne. Donesi mi 5 zlata." },
                 CompletionText = "Zlato za nove zvona i nove zidove. Selo ti duguje.", RewardGros = 100, RewardXp = 50
             },
             new QuestDefinition

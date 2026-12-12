@@ -27,30 +27,32 @@ namespace UI.HUD
 
         private void OnEnable()
         {
-            GameManager.Instance.OnPlayerInit += OnInit;
-        }
-        
-        private void OnDestroy()
-        {
-            GameManager.Instance.OnPlayerInit -= OnInit;
-        }
-
-        public void OnInit()
-        {
-            PlayerController.Instance.PlayerHealth.OnHealthChanged += UpdateHealthBar;
-            PlayerController.Instance.PlayerEnergy.OnEnergyChanged += UpdateEnergyBar;
-
-            // Initialize resource UI
-            ResourceDisplay.Initialize(PlayerController.Instance.PlayerResources);
+            if (GameManager.Instance != null)
+                GameManager.Instance.OnPlayerInit += OnInit;
         }
 
         private void OnDisable()
         {
+            if (GameManager.Instance != null)
+                GameManager.Instance.OnPlayerInit -= OnInit;
+
             if (PlayerController.Instance != null)
             {
                 PlayerController.Instance.PlayerHealth.OnHealthChanged -= UpdateHealthBar;
                 PlayerController.Instance.PlayerEnergy.OnEnergyChanged -= UpdateEnergyBar;
             }
+        }
+
+        public void OnInit()
+        {
+            // Unsubscribe first so a repeated init never doubles the handlers.
+            PlayerController.Instance.PlayerHealth.OnHealthChanged -= UpdateHealthBar;
+            PlayerController.Instance.PlayerEnergy.OnEnergyChanged -= UpdateEnergyBar;
+            PlayerController.Instance.PlayerHealth.OnHealthChanged += UpdateHealthBar;
+            PlayerController.Instance.PlayerEnergy.OnEnergyChanged += UpdateEnergyBar;
+
+            // Initialize resource UI
+            ResourceDisplay.Initialize(PlayerController.Instance.PlayerResources);
         }
 
         public void UpdateHealthBar(float current, float max) =>

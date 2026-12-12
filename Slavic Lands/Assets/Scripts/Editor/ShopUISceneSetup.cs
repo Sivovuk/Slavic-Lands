@@ -133,7 +133,7 @@ namespace Editor
                 headerRect.sizeDelta = new Vector2(0, 70);
                 headerRect.anchoredPosition = new Vector2(0, 0);
 
-                TMP_Text titleText = CreateText(header.transform, "TitleText", "Trgovina", 30, TextAlignmentOptions.Left, new Vector2(30, -35), new Vector2(400, 50));
+                TMP_Text titleText = CreateText(header.transform, "TitleText", "Prodavnica", 30, TextAlignmentOptions.Left, new Vector2(30, -35), new Vector2(400, 50));
                 titleText.color = new Color(1f, 0.88f, 0.4f, 1f);
 
                 TMP_Text goldText = CreateText(header.transform, "GoldText", "Groš: 0", 24, TextAlignmentOptions.Right, new Vector2(-120, -35), new Vector2(300, 50));
@@ -151,9 +151,9 @@ namespace Editor
                 tabsRect.sizeDelta = new Vector2(0, 50);
                 tabsRect.anchoredPosition = new Vector2(25, -75);
 
-                Button tabBuy = CreateButton(tabs.transform, "TabBuy", "Kupi (Buy)", new Vector2(80, -25), new Vector2(150, 42), new Color(0.2f, 0.35f, 0.55f, 1f));
-                Button tabSell = CreateButton(tabs.transform, "TabSell", "Prodaj (Sell)", new Vector2(245, -25), new Vector2(150, 42), new Color(0.2f, 0.45f, 0.35f, 1f));
-                Button tabCraft = CreateButton(tabs.transform, "TabCraft", "Izrada / Taljenje", new Vector2(420, -25), new Vector2(180, 42), new Color(0.55f, 0.35f, 0.2f, 1f));
+                Button tabBuy = CreateButton(tabs.transform, "TabBuy", "Kupi", new Vector2(80, -25), new Vector2(150, 42), new Color(0.2f, 0.35f, 0.55f, 1f));
+                Button tabSell = CreateButton(tabs.transform, "TabSell", "Prodaj", new Vector2(245, -25), new Vector2(150, 42), new Color(0.2f, 0.45f, 0.35f, 1f));
+                Button tabCraft = CreateButton(tabs.transform, "TabCraft", "Izrada / Topljenje", new Vector2(420, -25), new Vector2(180, 42), new Color(0.55f, 0.35f, 0.2f, 1f));
 
                 // 3. Scroll View / Item Grid Container
                 GameObject scrollObj = new GameObject("ItemsScrollView", typeof(RectTransform), typeof(ScrollRect));
@@ -237,7 +237,7 @@ namespace Editor
                 detailDesc.color = new Color(0.85f, 0.85f, 0.85f, 1f);
 
                 // Requirements / Info
-                TMP_Text detailReqs = CreateText(detailPanel.transform, "DetailRequirements", "Zahtjevi...", 15, TextAlignmentOptions.TopLeft, new Vector2(0, -220), new Vector2(310, 90));
+                TMP_Text detailReqs = CreateText(detailPanel.transform, "DetailRequirements", "Zahtevi...", 15, TextAlignmentOptions.TopLeft, new Vector2(0, -220), new Vector2(310, 90));
                 detailReqs.color = new Color(0.9f, 0.9f, 0.9f, 1f);
 
                 // Quantity Controls
@@ -418,7 +418,7 @@ namespace Editor
             nameTxt.color = new Color(1f, 0.9f, 0.4f, 1f);
 
             // Ingredients Summary
-            TMP_Text ingTxt = CreateText(slotObj.transform, "IngredientsSummary", "2x Iron Ore + 4x Coal", 13, TextAlignmentOptions.Left, new Vector2(60, -12), new Vector2(500, 22));
+            TMP_Text ingTxt = CreateText(slotObj.transform, "IngredientsSummary", "2x Gvožđe + 4x Ugalj", 13, TextAlignmentOptions.Left, new Vector2(60, -12), new Vector2(500, 22));
             ingTxt.rectTransform.anchorMin = new Vector2(0, 0.5f);
             ingTxt.rectTransform.anchorMax = new Vector2(0, 0.5f);
             ingTxt.rectTransform.pivot = new Vector2(0, 0.5f);

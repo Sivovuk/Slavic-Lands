@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 587cbbfe6cd3ba84fb403fa5b44235c4, type: 3}
   m_Name: Recipe_IronArmor
   m_EditorClassIdentifier: Assembly-CSharp::Data.Crafting.CraftingRecipeSO
-  _recipeName: "Kovanje \u017Deljeznog Oklopa"
-  _description: "Iskuj oklop od 5 \u017Eeljeznih poluga i 2 ko\u017Ee."
+  _recipeName: Kovanje gvozdenog oklopa
+  _description: "Iskuj oklop od 5 gvozdenih poluga i 2 ko\u017Ee."
   _ingredients:
   - UseRawResourceType: 0
     RawResource: 5

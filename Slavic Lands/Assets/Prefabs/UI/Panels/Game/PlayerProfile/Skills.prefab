@@ -102,7 +102,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 663391779921366375, guid: f98f9f60bcaacac4096592c6315662ab, type: 3}
       propertyPath: m_text
-      value: 'Cut Level :'
+      value: "Se\u010Da:"
       objectReference: {fileID: 0}
     - target: {fileID: 2315644393056293723, guid: f98f9f60bcaacac4096592c6315662ab, type: 3}
       propertyPath: m_Pivot.x
@@ -322,7 +322,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 663391779921366375, guid: f98f9f60bcaacac4096592c6315662ab, type: 3}
       propertyPath: m_text
-      value: 'Mine Level :'
+      value: 'Rudarenje:'
       objectReference: {fileID: 0}
     - target: {fileID: 2315644393056293723, guid: f98f9f60bcaacac4096592c6315662ab, type: 3}
       propertyPath: m_Pivot.x
@@ -432,7 +432,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 663391779921366375, guid: f98f9f60bcaacac4096592c6315662ab, type: 3}
       propertyPath: m_text
-      value: 'Shoot Level :'
+      value: 'Streljanje:'
       objectReference: {fileID: 0}
     - target: {fileID: 2315644393056293723, guid: f98f9f60bcaacac4096592c6315662ab, type: 3}
       propertyPath: m_Pivot.x

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Item_Food
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.ItemSO
   _itemId: Item_Food
-  _itemName: Hrana (Food)
+  _itemName: Hrana
   _description: Namirnice za hranu.
   _icon: {fileID: 0}
   _category: 0

@@ -164,7 +164,7 @@ namespace Gameplay.Player
             GameAudio.AudioManager.Play(GameAudio.SoundId.LevelUp);
             PlayerHealth.RecalculateMax(level);
             PlayerEnergy.RecalculateMax(level);
-            ScreenMessageUI.Show($"NIVO {level}!\n+1 Ability Point (TAB)", 2.5f);
+            ScreenMessageUI.Show($"NIVO {level}!\n+1 poen za veštine (TAB)", 2.5f);
             SavePlayer();
         }
 
@@ -176,7 +176,7 @@ namespace Gameplay.Player
             if (SaveManager.TryLoadPlayer(out var saveData))
             {
                 NormalizeLegacySaveData(saveData);
-                PlayerProfile.LoadFromSaveData(saveData, PlayerSO.LevelMultiplayer);
+                PlayerProfile.LoadFromSaveData(saveData, PlayerSO.LevelMultiplayer, PlayerProfileSO);
                 _loadedSaveData = saveData;
                 return true;
             }

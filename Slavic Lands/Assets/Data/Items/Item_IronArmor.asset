@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Item_IronArmor
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.EquipmentItemSO
   _itemId: Item_IronArmor
-  _itemName: "\u017Deljezni Oklop (Iron Armor)"
-  _description: "Te\u0161ki \u017Eeljezni oklop."
+  _itemName: Gvozdeni oklop
+  _description: "Te\u017Eak gvozdeni oklop."
   _icon: {fileID: 0}
   _category: 4
   _buyPrice: 150

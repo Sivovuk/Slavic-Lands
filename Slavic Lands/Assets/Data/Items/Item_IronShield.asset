@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Item_IronShield
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.EquipmentItemSO
   _itemId: Item_IronShield
-  _itemName: "\u017Deljezni \u0160tit (Iron Shield)"
-  _description: "Masivni \u017Eeljezni \u0161tit."
+  _itemName: "Gvozdeni \u0161tit"
+  _description: "Masivan gvozdeni \u0161tit."
   _icon: {fileID: 0}
   _category: 4
   _buyPrice: 90

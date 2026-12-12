@@ -54,13 +54,13 @@ namespace Gameplay.Shop
 
             if (entry == null || entry.Item == null)
             {
-                message = "Nevažeći artikl.";
+                message = "Nevažeći artikal.";
                 return false;
             }
 
             if (!entry.CanBuy)
             {
-                message = "Ovaj artikl se ne može kupiti.";
+                message = "Ovaj artikal se ne može kupiti.";
                 return false;
             }
 
@@ -72,7 +72,7 @@ namespace Gameplay.Shop
 
             if (!entry.IsUnlimited && entry.Stock < quantity)
             {
-                message = "Nema dovoljno zaliha u trgovini.";
+                message = "Nema dovoljno zaliha u prodavnici.";
                 return false;
             }
 
@@ -115,7 +115,7 @@ namespace Gameplay.Shop
                 entry.Stock -= quantity;
             }
 
-            message = $"Uspješno kupljeno {quantity}x {entry.Item.ItemName} za {totalPrice} groša.";
+            message = $"Uspešno kupljeno {quantity}x {entry.Item.ItemName} za {totalPrice} groša.";
             OnTransactionCompleted?.Invoke(entry.Item, quantity, true);
             return true;
         }
@@ -126,13 +126,13 @@ namespace Gameplay.Shop
 
             if (entry == null || entry.Item == null)
             {
-                message = "Nevažeći artikl.";
+                message = "Nevažeći artikal.";
                 return false;
             }
 
             if (!entry.CanSell)
             {
-                message = "Trgovac ne otkupljuje ovaj artikl.";
+                message = "Trgovac ne otkupljuje ovaj artikal.";
                 return false;
             }
 
@@ -162,7 +162,7 @@ namespace Gameplay.Shop
 
             if (playerOwned < quantity)
             {
-                message = $"Nemaš dovoljno {entry.Item.ItemName} za prodaju (posjeduješ: {playerOwned}).";
+                message = $"Nemaš dovoljno {entry.Item.ItemName} za prodaju (imaš: {playerOwned}).";
                 return false;
             }
 
@@ -195,7 +195,7 @@ namespace Gameplay.Shop
                 entry.Stock += quantity;
             }
 
-            message = $"Uspješno prodano {quantity}x {entry.Item.ItemName} za {totalGain} groša.";
+            message = $"Uspešno prodato {quantity}x {entry.Item.ItemName} za {totalGain} groša.";
             OnTransactionCompleted?.Invoke(entry.Item, quantity, false);
             return true;
         }

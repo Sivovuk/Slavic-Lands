@@ -137,7 +137,7 @@ namespace Gameplay.Crafting
 
             player.SavePlayer();
 
-            message = $"Uspješno izrađeno {outputCount}x {recipe.ResultItem.ItemName}!";
+            message = $"Uspešno izrađeno {outputCount}x {recipe.ResultItem.ItemName}!";
             OnCraftCompleted?.Invoke(recipe, quantity);
             return true;
         }

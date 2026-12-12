@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 587cbbfe6cd3ba84fb403fa5b44235c4, type: 3}
   m_Name: Recipe_IronPickaxe
   m_EditorClassIdentifier: Assembly-CSharp::Data.Crafting.CraftingRecipeSO
-  _recipeName: "Kovanje \u017Deljeznog Pijuka"
-  _description: "Iskuj pijuk od 3 \u017Eeljezne poluge i 2 drva."
+  _recipeName: Kovanje gvozdenog pijuka
+  _description: Iskuj pijuk od 3 gvozdene poluge i 2 drveta.
   _ingredients:
   - UseRawResourceType: 0
     RawResource: 5

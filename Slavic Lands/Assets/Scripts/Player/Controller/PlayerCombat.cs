@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Combat.Projectiles;
 using Core;
 using Core.Interfaces;
 using Data;
@@ -292,14 +293,14 @@ namespace Gameplay.Player
 
             if (GetAbilityLevel(ability) <= 0)
             {
-                ScreenMessageUI.Show($"{GetAbilityName(ability)} nije otključan - potroši Ability Point (TAB)", 1.8f);
+                ScreenMessageUI.Show($"Veština „{GetAbilityName(ability)}“ nije otključana - potroši poen za veštine (TAB)", 1.8f);
                 return false;
             }
 
             float remaining = GetAbilityCooldownRemaining(ability);
             if (remaining > 0f)
             {
-                ScreenMessageUI.Show($"{GetAbilityName(ability)} je spreman za {remaining:0.0}s", 1f);
+                ScreenMessageUI.Show($"Veština „{GetAbilityName(ability)}“ je spremna za {remaining:0.0}s", 1f);
                 return false;
             }
 
@@ -339,9 +340,9 @@ namespace Gameplay.Player
 
         public static string GetAbilityName(ToolType ability) => ability switch
         {
-            ToolType.Slashed => "Slash",
-            ToolType.ShieldBash => "Shield Bash",
-            ToolType.PiercingArrow => "Piercing Arrow",
+            ToolType.Slashed => "Zamah",
+            ToolType.ShieldBash => "Udarac štitom",
+            ToolType.PiercingArrow => "Probojna strela",
             _ => ability.ToString()
         };
 

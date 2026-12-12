@@ -108,7 +108,7 @@ MonoBehaviour:
   - Title: Zlato iz dubine
     Intro:
     - "Tre\u0107i nivo krije zlato. \u010Cuva ga Milosnica - lebdi i nikad ne sle\u0107e."
-    - "Samo luk je mo\u017Ee dohvatiti. Donesi mi 5 zlata."
+    - "Samo luk mo\u017Ee da je dosegne. Donesi mi 5 zlata."
     Objective: 0
     Resource: 6
     Target: 

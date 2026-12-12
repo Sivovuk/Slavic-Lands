@@ -363,13 +363,13 @@ namespace UI.Shop
                     _detailDescriptionText.text = item.Description;
 
                 if (_detailRequirementsText != null)
-                    _detailRequirementsText.text = $"Kategorija: {item.Category}";
+                    _detailRequirementsText.text = $"Kategorija: {GetCategoryName(item.Category)}";
 
                 if (_currentTab == ShopTabMode.Buy)
                 {
                     int total = _selectedItemEntry.GetEffectiveBuyPrice() * _currentQuantity;
                     if (_detailTotalCostText != null)
-                        _detailTotalCostText.text = $"Ukupna cijena: {total} groša";
+                        _detailTotalCostText.text = $"Ukupna cena: {total} groša";
 
                     if (_actionButtonText != null)
                         _actionButtonText.text = $"Kupi ({total}g)";
@@ -430,11 +430,11 @@ namespace UI.Shop
                 int totalGoldCost = _selectedRecipe.GoldCost * _currentQuantity;
                 if (_detailTotalCostText != null)
                 {
-                    _detailTotalCostText.text = totalGoldCost > 0 ? $"Cijena kovanja: {totalGoldCost} groša" : "Besplatno kovanje";
+                    _detailTotalCostText.text = totalGoldCost > 0 ? $"Cena kovanja: {totalGoldCost} groša" : "Besplatno kovanje";
                 }
 
                 if (_actionButtonText != null)
-                    _actionButtonText.text = "Izradi (Craft)";
+                    _actionButtonText.text = "Izradi";
             }
         }
 
@@ -508,6 +508,17 @@ namespace UI.Shop
                 _statusMessageText.text = $"<color={color}>{message}</color>";
             }
         }
+
+        private static string GetCategoryName(ItemCategory category) => category switch
+        {
+            ItemCategory.RawResource => "Sirovina",
+            ItemCategory.Material => "Materijal",
+            ItemCategory.Weapon => "Oružje",
+            ItemCategory.Tool => "Alat",
+            ItemCategory.Armor => "Oklop",
+            ItemCategory.Consumable => "Potrošno",
+            _ => "Ostalo"
+        };
 
         private void ClearStatus()
         {

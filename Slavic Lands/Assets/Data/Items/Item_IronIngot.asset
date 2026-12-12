@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Item_IronIngot
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.ItemSO
   _itemId: Item_IronIngot
-  _itemName: "\u017Deljezna Poluga (Iron Ingot)"
-  _description: "Poluga \u010Distog \u017Eeljeza."
+  _itemName: Gvozdena poluga
+  _description: "Poluga \u010Distog gvo\u017E\u0111a."
   _icon: {fileID: 0}
   _category: 1
   _buyPrice: 50

@@ -82,7 +82,7 @@ namespace UI.Game.PlayerProfile
         private void UpdateLevelPoints()
         {
             int available = PlayerController.Instance.PlayerProfile.PlayerLevelData.LevelPointsAvailable - _pointsUsed;
-            _levelPoints.text = $"Ability Points: {available}";
+            _levelPoints.text = $"Poeni za veštine: {available}";
         }
 
         private void SavePoints()

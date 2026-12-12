@@ -89,21 +89,5 @@ MonoBehaviour:
     CanSell: 1
     IsUnlimited: 1
     Stock: 99
-  - Item: {fileID: 11400000, guid: 4b3302487c4b49745b42c447f647f363, type: 2}
-    OverridePrices: 0
-    BuyPrice: 80
-    SellPrice: 35
-    CanBuy: 0
-    CanSell: 1
-    IsUnlimited: 1
-    Stock: 99
-  - Item: {fileID: 11400000, guid: 0167226f2fc6c6e44bd414ccbc53bf51, type: 2}
-    OverridePrices: 0
-    BuyPrice: 400
-    SellPrice: 180
-    CanBuy: 0
-    CanSell: 1
-    IsUnlimited: 1
-    Stock: 99
   _supportsCrafting: 0
   _craftingRecipes: []

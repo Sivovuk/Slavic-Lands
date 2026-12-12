@@ -258,7 +258,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2290897952372061726, guid: c809dd139c54f464e8d9e66dea39759d, type: 3}
       propertyPath: m_Name
-      value: Skills
+      value: "Ve\u0161tine"
       objectReference: {fileID: 0}
     - target: {fileID: 2290897952372061726, guid: c809dd139c54f464e8d9e66dea39759d, type: 3}
       propertyPath: m_IsActive
@@ -714,7 +714,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2556673115017893259, guid: ce89e5258feb951489fdf9be11495d82, type: 3}
       propertyPath: m_text
-      value: Skills
+      value: "Ve\u0161tine"
       objectReference: {fileID: 0}
     - target: {fileID: 5569465325135336852, guid: ce89e5258feb951489fdf9be11495d82, type: 3}
       propertyPath: m_Name

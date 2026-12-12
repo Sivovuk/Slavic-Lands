@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 587cbbfe6cd3ba84fb403fa5b44235c4, type: 3}
   m_Name: Recipe_IronSword
   m_EditorClassIdentifier: Assembly-CSharp::Data.Crafting.CraftingRecipeSO
-  _recipeName: "Kovanje \u017Deljeznog Ma\u010Da"
-  _description: "Iskuj ma\u010D od 2 \u017Eeljezne poluge i 1 drva."
+  _recipeName: "Kovanje gvozdenog ma\u010Da"
+  _description: "Iskuj ma\u010D od 2 gvozdene poluge i 1 drveta."
   _ingredients:
   - UseRawResourceType: 0
     RawResource: 5

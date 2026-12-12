@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Item_IronPickaxe
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.EquipmentItemSO
   _itemId: Item_IronPickaxe
-  _itemName: "\u017Deljezni Piju\u010Di\u0107 (Iron Pickaxe)"
+  _itemName: Gvozdeni pijuk
   _description: Kramp za rudarenje.
   _icon: {fileID: 0}
   _category: 3

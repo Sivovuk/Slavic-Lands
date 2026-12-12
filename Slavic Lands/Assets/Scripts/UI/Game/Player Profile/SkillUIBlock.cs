@@ -31,7 +31,7 @@ namespace UI.Game.PlayerProfile
         
         private void UpdateUI(LevelDataBase data)
         {
-            _levelText.text = $"Lv. {data.CurrentLevel}";
+            _levelText.text = $"Nivo {data.CurrentLevel}";
             _xpText.text = $"{data.CurrentXp} / {data.XpToNextLevel}";
             _progressBar.fillAmount = (float)data.CurrentXp / data.XpToNextLevel;
         }

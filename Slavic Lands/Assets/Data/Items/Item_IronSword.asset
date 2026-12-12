@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Item_IronSword
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.EquipmentItemSO
   _itemId: Item_IronSword
-  _itemName: "\u017Deljezni Ma\u010D (Iron Sword)"
-  _description: "O\u0161tar \u017Eeljezni ma\u010D."
+  _itemName: "Gvozdeni ma\u010D"
+  _description: "O\u0161tar gvozdeni ma\u010D."
   _icon: {fileID: 0}
   _category: 2
   _buyPrice: 120

@@ -47,10 +47,13 @@ namespace Gameplay.Inventory
         {
             if (item == null || amount <= 0) return;
 
-            // If this item is a raw resource, also add to PlayerResource
+            // Raw resources live only in PlayerResource (HasItem / GetItemCount / RemoveItem read them from there).
             if (item.IsRawResource && PlayerController.Instance != null && PlayerController.Instance.PlayerResources != null)
             {
                 PlayerController.Instance.AddResource(amount, item.ResourceType);
+                OnInventoryChanged?.Invoke();
+                AutoSave();
+                return;
             }
 
             InventorySlot existing = _slots.Find(s => s.Item != null && s.Item.ItemId == item.ItemId);

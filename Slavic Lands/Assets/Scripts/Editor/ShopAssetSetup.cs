@@ -32,45 +32,45 @@ namespace Editor
             if (!Directory.Exists("Assets/Data/Shop")) Directory.CreateDirectory("Assets/Data/Shop");
 
             // Raw Resources
-            ItemSO wood = CreateItem("Assets/Data/Items/Item_Wood.asset", "Drvo (Wood)", "Sirovo drvo.", ItemCategory.RawResource, 4, 2, true, ResourceType.Wood);
-            ItemSO stone = CreateItem("Assets/Data/Items/Item_Stone.asset", "Kamen (Stone)", "Čvrsti kamen.", ItemCategory.RawResource, 5, 2, true, ResourceType.Stone);
-            ItemSO coal = CreateItem("Assets/Data/Items/Item_Coal.asset", "Ugalj (Coal)", "Gorući ugljen za kovačnicu.", ItemCategory.RawResource, 8, 4, true, ResourceType.Coal);
-            ItemSO iron = CreateItem("Assets/Data/Items/Item_IronOre.asset", "Ruda Željeza (Iron Ore)", "Sirova željezna ruda.", ItemCategory.RawResource, 15, 7, true, ResourceType.Iron);
-            ItemSO goldOre = CreateItem("Assets/Data/Items/Item_GoldOre.asset", "Ruda Zlata (Gold Ore)", "Sirova zlatna ruda.", ItemCategory.RawResource, 30, 15, true, ResourceType.Gold);
-            ItemSO crystal = CreateItem("Assets/Data/Items/Item_Crystal.asset", "Kristal (Crystal)", "Rijedak kristal.", ItemCategory.RawResource, 50, 25, true, ResourceType.Crystal);
-            ItemSO hide = CreateItem("Assets/Data/Items/Item_Hide.asset", "Koža (Hide)", "Životinjska koža.", ItemCategory.RawResource, 10, 5, true, ResourceType.Hide);
-            ItemSO food = CreateItem("Assets/Data/Items/Item_Food.asset", "Hrana (Food)", "Namirnice za hranu.", ItemCategory.RawResource, 6, 3, true, ResourceType.Food);
+            ItemSO wood = CreateItem("Assets/Data/Items/Item_Wood.asset", "Drvo", "Sirovo drvo.", ItemCategory.RawResource, 4, 2, true, ResourceType.Wood);
+            ItemSO stone = CreateItem("Assets/Data/Items/Item_Stone.asset", "Kamen", "Čvrsti kamen.", ItemCategory.RawResource, 5, 2, true, ResourceType.Stone);
+            ItemSO coal = CreateItem("Assets/Data/Items/Item_Coal.asset", "Ugalj", "Gorivo za kovačnicu.", ItemCategory.RawResource, 8, 4, true, ResourceType.Coal);
+            ItemSO iron = CreateItem("Assets/Data/Items/Item_IronOre.asset", "Gvožđe", "Gvozdena ruda.", ItemCategory.RawResource, 15, 7, true, ResourceType.Iron);
+            ItemSO goldOre = CreateItem("Assets/Data/Items/Item_GoldOre.asset", "Zlato", "Sirova zlatna ruda.", ItemCategory.RawResource, 30, 15, true, ResourceType.Gold);
+            ItemSO crystal = CreateItem("Assets/Data/Items/Item_Crystal.asset", "Kristal", "Redak kristal.", ItemCategory.RawResource, 50, 25, true, ResourceType.Crystal);
+            ItemSO hide = CreateItem("Assets/Data/Items/Item_Hide.asset", "Koža", "Životinjska koža.", ItemCategory.RawResource, 10, 5, true, ResourceType.Hide);
+            ItemSO food = CreateItem("Assets/Data/Items/Item_Food.asset", "Hrana", "Namirnice za hranu.", ItemCategory.RawResource, 6, 3, true, ResourceType.Food);
 
             // Materials (Ingots)
-            ItemSO ironIngot = CreateItem("Assets/Data/Items/Item_IronIngot.asset", "Željezna Poluga (Iron Ingot)", "Poluga čistog željeza.", ItemCategory.Material, 50, 25, false, ResourceType.Iron);
-            ItemSO goldIngot = CreateItem("Assets/Data/Items/Item_GoldIngot.asset", "Zlatna Poluga (Gold Ingot)", "Poluga čistog zlata.", ItemCategory.Material, 100, 50, false, ResourceType.Gold);
+            ItemSO ironIngot = CreateItem("Assets/Data/Items/Item_IronIngot.asset", "Gvozdena poluga", "Poluga čistog gvožđa.", ItemCategory.Material, 50, 25, false, ResourceType.Iron);
+            ItemSO goldIngot = CreateItem("Assets/Data/Items/Item_GoldIngot.asset", "Zlatna poluga", "Poluga čistog zlata.", ItemCategory.Material, 100, 50, false, ResourceType.Gold);
 
             // Equipment
-            EquipmentItemSO ironSword = CreateEquipment("Assets/Data/Items/Item_IronSword.asset", "Željezni Mač (Iron Sword)", "Oštar željezni mač.", EquipmentSlot.Weapon, ToolType.Axe, 25f, 0f, 120, 60);
-            EquipmentItemSO ironPickaxe = CreateEquipment("Assets/Data/Items/Item_IronPickaxe.asset", "Željezni Pijučić (Iron Pickaxe)", "Kramp za rudarenje.", EquipmentSlot.Tool, ToolType.Pickaxe, 10f, 0f, 100, 50);
-            EquipmentItemSO ironArmor = CreateEquipment("Assets/Data/Items/Item_IronArmor.asset", "Željezni Oklop (Iron Armor)", "Teški željezni oklop.", EquipmentSlot.Chest, ToolType.None, 0f, 15f, 150, 75);
-            EquipmentItemSO hunterBow = CreateEquipment("Assets/Data/Items/Item_HunterBow.asset", "Lovački Luk (Hunter Bow)", "Precizan luk.", EquipmentSlot.Weapon, ToolType.Bow, 20f, 0f, 110, 55);
-            EquipmentItemSO ironShield = CreateEquipment("Assets/Data/Items/Item_IronShield.asset", "Željezni Štit (Iron Shield)", "Masivni željezni štit.", EquipmentSlot.Shield, ToolType.ShieldBash, 5f, 20f, 90, 45);
+            EquipmentItemSO ironSword = CreateEquipment("Assets/Data/Items/Item_IronSword.asset", "Gvozdeni mač", "Oštar gvozdeni mač.", EquipmentSlot.Weapon, ToolType.Axe, 25f, 0f, 120, 60);
+            EquipmentItemSO ironPickaxe = CreateEquipment("Assets/Data/Items/Item_IronPickaxe.asset", "Gvozdeni pijuk", "Kramp za rudarenje.", EquipmentSlot.Tool, ToolType.Pickaxe, 10f, 0f, 100, 50);
+            EquipmentItemSO ironArmor = CreateEquipment("Assets/Data/Items/Item_IronArmor.asset", "Gvozdeni oklop", "Težak gvozdeni oklop.", EquipmentSlot.Chest, ToolType.None, 0f, 15f, 150, 75);
+            EquipmentItemSO hunterBow = CreateEquipment("Assets/Data/Items/Item_HunterBow.asset", "Lovački luk", "Precizan luk.", EquipmentSlot.Weapon, ToolType.Bow, 20f, 0f, 110, 55);
+            EquipmentItemSO ironShield = CreateEquipment("Assets/Data/Items/Item_IronShield.asset", "Gvozdeni štit", "Masivan gvozdeni štit.", EquipmentSlot.Shield, ToolType.ShieldBash, 5f, 20f, 90, 45);
 
             // Crafting Recipes
-            CraftingRecipeSO rIronIngot = CreateRecipe("Assets/Data/Crafting/Recipe_IronIngot.asset", "Taljenje Željeza (Smelt Iron Ingot)",
-                "Istopi 2 rude željeza i 4 ugljena u 1 željeznu polugu.", ironIngot, 1, 0,
+            CraftingRecipeSO rIronIngot = CreateRecipe("Assets/Data/Crafting/Recipe_IronIngot.asset", "Topljenje gvožđa",
+                "Istopi 2 rude gvožđa i 4 uglja u 1 gvozdenu polugu.", ironIngot, 1, 0,
                 new (bool, ResourceType, ItemSO, int)[] { (true, ResourceType.Iron, null, 2), (true, ResourceType.Coal, null, 4) });
 
-            CraftingRecipeSO rGoldIngot = CreateRecipe("Assets/Data/Crafting/Recipe_GoldIngot.asset", "Taljenje Zlata (Smelt Gold Ingot)",
-                "Istopi 2 rude zlata i 4 ugljena u 1 zlatnu polugu.", goldIngot, 1, 0,
+            CraftingRecipeSO rGoldIngot = CreateRecipe("Assets/Data/Crafting/Recipe_GoldIngot.asset", "Topljenje zlata",
+                "Istopi 2 rude zlata i 4 uglja u 1 zlatnu polugu.", goldIngot, 1, 0,
                 new (bool, ResourceType, ItemSO, int)[] { (true, ResourceType.Gold, null, 2), (true, ResourceType.Coal, null, 4) });
 
-            CraftingRecipeSO rSword = CreateRecipe("Assets/Data/Crafting/Recipe_IronSword.asset", "Kovanje Željeznog Mača",
-                "Iskuj mač od 2 željezne poluge i 1 drva.", ironSword, 1, 10,
+            CraftingRecipeSO rSword = CreateRecipe("Assets/Data/Crafting/Recipe_IronSword.asset", "Kovanje gvozdenog mača",
+                "Iskuj mač od 2 gvozdene poluge i 1 drveta.", ironSword, 1, 10,
                 new (bool, ResourceType, ItemSO, int)[] { (false, ResourceType.Iron, ironIngot, 2), (true, ResourceType.Wood, null, 1) });
 
-            CraftingRecipeSO rPickaxe = CreateRecipe("Assets/Data/Crafting/Recipe_IronPickaxe.asset", "Kovanje Željeznog Pijuka",
-                "Iskuj pijuk od 3 željezne poluge i 2 drva.", ironPickaxe, 1, 10,
+            CraftingRecipeSO rPickaxe = CreateRecipe("Assets/Data/Crafting/Recipe_IronPickaxe.asset", "Kovanje gvozdenog pijuka",
+                "Iskuj pijuk od 3 gvozdene poluge i 2 drveta.", ironPickaxe, 1, 10,
                 new (bool, ResourceType, ItemSO, int)[] { (false, ResourceType.Iron, ironIngot, 3), (true, ResourceType.Wood, null, 2) });
 
-            CraftingRecipeSO rArmor = CreateRecipe("Assets/Data/Crafting/Recipe_IronArmor.asset", "Kovanje Željeznog Oklopa",
-                "Iskuj oklop od 5 željeznih poluga i 2 kože.", ironArmor, 1, 15,
+            CraftingRecipeSO rArmor = CreateRecipe("Assets/Data/Crafting/Recipe_IronArmor.asset", "Kovanje gvozdenog oklopa",
+                "Iskuj oklop od 5 gvozdenih poluga i 2 kože.", ironArmor, 1, 15,
                 new (bool, ResourceType, ItemSO, int)[] { (false, ResourceType.Iron, ironIngot, 5), (true, ResourceType.Hide, null, 2) });
 
             // Shops

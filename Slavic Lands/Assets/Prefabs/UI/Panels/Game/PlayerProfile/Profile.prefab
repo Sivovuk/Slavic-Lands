@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Points : 0'
+  m_text: 'Poeni: 0'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -430,7 +430,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2556673115017893259, guid: ce89e5258feb951489fdf9be11495d82, type: 3}
       propertyPath: m_text
-      value: Save
+      value: "Sa\u010Duvaj"
       objectReference: {fileID: 0}
     - target: {fileID: 5569465325135336852, guid: ce89e5258feb951489fdf9be11495d82, type: 3}
       propertyPath: m_Name
@@ -558,7 +558,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 663391779921366375, guid: f98f9f60bcaacac4096592c6315662ab, type: 3}
       propertyPath: m_text
-      value: 'Level :'
+      value: 'Nivo:'
       objectReference: {fileID: 0}
     - target: {fileID: 2315644393056293723, guid: f98f9f60bcaacac4096592c6315662ab, type: 3}
       propertyPath: m_Pivot.x

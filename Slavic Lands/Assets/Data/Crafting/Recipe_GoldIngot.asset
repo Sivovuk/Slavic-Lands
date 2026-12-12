@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 587cbbfe6cd3ba84fb403fa5b44235c4, type: 3}
   m_Name: Recipe_GoldIngot
   m_EditorClassIdentifier: Assembly-CSharp::Data.Crafting.CraftingRecipeSO
-  _recipeName: Taljenje Zlata (Smelt Gold Ingot)
-  _description: Istopi 2 rude zlata i 4 ugljena u 1 zlatnu polugu.
+  _recipeName: Topljenje zlata
+  _description: Istopi 2 rude zlata i 4 uglja u 1 zlatnu polugu.
   _ingredients:
   - UseRawResourceType: 1
     RawResource: 6

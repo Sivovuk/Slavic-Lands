@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Item_HunterBow
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.EquipmentItemSO
   _itemId: Item_HunterBow
-  _itemName: "Lova\u010Dki Luk (Hunter Bow)"
+  _itemName: "Lova\u010Dki luk"
   _description: Precizan luk.
   _icon: {fileID: 0}
   _category: 2

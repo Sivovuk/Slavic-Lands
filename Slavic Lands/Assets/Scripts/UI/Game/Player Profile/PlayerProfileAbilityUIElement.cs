@@ -46,7 +46,7 @@ namespace UI.Game.PlayerProfile
         {
             int level = _playerAbilityLevelData.CurrentLevel;
             string name = PlayerCombat.GetAbilityName(_playerAbilityLevelData.ToolType);
-            _abilityLevel.text = level <= 0 ? $"{name} : zaključan" : $"{name} : {level}/10";
+            _abilityLevel.text = level <= 0 ? $"{name}: zaključano" : $"{name}: {level}/10";
         }
 
         public void OnClose()

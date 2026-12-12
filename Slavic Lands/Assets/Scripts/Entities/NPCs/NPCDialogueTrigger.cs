@@ -11,7 +11,7 @@ namespace Entities
     /// </summary>
     public class NPCDialogueTrigger : MonoBehaviour
     {
-        [SerializeField] private string _npcName = "Mještanin";
+        [SerializeField] private string _npcName = "Meštanin";
         [SerializeField] private DialogueDataSO _dialogueData; // The dialogue script assigned to this NPC
         [SerializeField] private Data.Shop.ShopSO _shopData;   // Optional shop assigned to this NPC
         private static readonly HashSet<NPCDialogueTrigger> ActiveTriggers = new HashSet<NPCDialogueTrigger>();

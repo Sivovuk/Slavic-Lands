@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Item_GoldIngot
   m_EditorClassIdentifier: Assembly-CSharp::Data.Items.ItemSO
   _itemId: Item_GoldIngot
-  _itemName: Zlatna Poluga (Gold Ingot)
+  _itemName: Zlatna poluga
   _description: "Poluga \u010Distog zlata."
   _icon: {fileID: 0}
   _category: 1
