@@ -15,7 +15,7 @@ MonoBehaviour:
   _itemId: Item_IronShield
   _itemName: "Gvozdeni \u0161tit"
   _description: "Masivan gvozdeni \u0161tit."
-  _icon: {fileID: 0}
+  _icon: {fileID: 4302173597487708754, guid: 392542cbe28e86d45ab15eb17dd87579, type: 3}
   _category: 4
   _buyPrice: 90
   _sellPrice: 45

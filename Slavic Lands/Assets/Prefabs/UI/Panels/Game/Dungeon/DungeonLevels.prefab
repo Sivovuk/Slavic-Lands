@@ -378,6 +378,14 @@ PrefabInstance:
       propertyPath: m_text
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5779906971556701256, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
+    - target: {fileID: 5779906971556701256, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -6721868687587686065, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
     - target: {fileID: 6819888151233360030, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
       propertyPath: m_Name
       value: LevelUI 3
@@ -484,6 +492,14 @@ PrefabInstance:
       propertyPath: m_text
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5779906971556701256, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
+    - target: {fileID: 5779906971556701256, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -6721868687587686065, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
     - target: {fileID: 6819888151233360030, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
       propertyPath: m_Name
       value: LevelUI 2
@@ -586,6 +602,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5779906971556701256, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
+    - target: {fileID: 5779906971556701256, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -6721868687587686065, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
     - target: {fileID: 6819888151233360030, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
       propertyPath: m_Name
       value: LevelUI 0
@@ -692,6 +716,14 @@ PrefabInstance:
       propertyPath: m_text
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5779906971556701256, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
+    - target: {fileID: 5779906971556701256, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -6721868687587686065, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
     - target: {fileID: 6819888151233360030, guid: 418ffb81e3d53694891b720a93889a45, type: 3}
       propertyPath: m_Name
       value: LevelUI 1

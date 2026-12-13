@@ -15,7 +15,7 @@ MonoBehaviour:
   _itemId: Item_Stone
   _itemName: Kamen
   _description: Kamen iz stena.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: a36de232d467dc645afcd13525d5cd91, type: 3}
   _category: 0
   _buyPrice: 3
   _sellPrice: 1

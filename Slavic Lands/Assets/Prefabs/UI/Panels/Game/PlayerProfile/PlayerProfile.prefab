@@ -575,6 +575,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Profile
       objectReference: {fileID: 0}
+    - target: {fileID: 9048229811998300401, guid: 92ba2999afe40f541bc98a26de34187b, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
+    - target: {fileID: 9048229811998300401, guid: 92ba2999afe40f541bc98a26de34187b, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -6721868687587686065, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

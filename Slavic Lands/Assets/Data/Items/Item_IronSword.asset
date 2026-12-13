@@ -15,7 +15,7 @@ MonoBehaviour:
   _itemId: Item_IronSword
   _itemName: "Gvozdeni ma\u010D"
   _description: "O\u0161tar gvozdeni ma\u010D."
-  _icon: {fileID: 0}
+  _icon: {fileID: 8166634275430047505, guid: 392542cbe28e86d45ab15eb17dd87579, type: 3}
   _category: 2
   _buyPrice: 120
   _sellPrice: 60

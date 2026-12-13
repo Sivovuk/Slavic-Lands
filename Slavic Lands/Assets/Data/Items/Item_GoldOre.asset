@@ -15,7 +15,7 @@ MonoBehaviour:
   _itemId: Item_GoldOre
   _itemName: Zlato
   _description: "Zlatna ruda sa tre\u0107eg nivoa."
-  _icon: {fileID: 0}
+  _icon: {fileID: -6683504579667291007, guid: 84b785081df776f429c46b5fa6bf2c62, type: 3}
   _category: 0
   _buyPrice: 30
   _sellPrice: 12

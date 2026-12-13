@@ -15,7 +15,7 @@ MonoBehaviour:
   _itemId: Item_IronPickaxe
   _itemName: Gvozdeni pijuk
   _description: Kramp za rudarenje.
-  _icon: {fileID: 0}
+  _icon: {fileID: -8325907052560607807, guid: 392542cbe28e86d45ab15eb17dd87579, type: 3}
   _category: 3
   _buyPrice: 100
   _sellPrice: 50

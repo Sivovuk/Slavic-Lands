@@ -176,6 +176,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5448506183993996165, guid: d65869da49cceba449a02d04140bcd39, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
+    - target: {fileID: 5448506183993996165, guid: d65869da49cceba449a02d04140bcd39, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -6721868687587686065, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -282,6 +290,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5448506183993996165, guid: d65869da49cceba449a02d04140bcd39, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
+    - target: {fileID: 5448506183993996165, guid: d65869da49cceba449a02d04140bcd39, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -6721868687587686065, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -384,6 +400,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5448506183993996165, guid: d65869da49cceba449a02d04140bcd39, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
+    - target: {fileID: 5448506183993996165, guid: d65869da49cceba449a02d04140bcd39, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -6721868687587686065, guid: dd3ea181907ef1b4793cc49dd8c0689b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

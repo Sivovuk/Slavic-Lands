@@ -15,7 +15,7 @@ MonoBehaviour:
   _itemId: Item_HunterBow
   _itemName: "Lova\u010Dki luk"
   _description: Precizan luk.
-  _icon: {fileID: 0}
+  _icon: {fileID: -8348490357147810895, guid: 392542cbe28e86d45ab15eb17dd87579, type: 3}
   _category: 2
   _buyPrice: 110
   _sellPrice: 55

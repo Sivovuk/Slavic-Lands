@@ -15,7 +15,7 @@ MonoBehaviour:
   _itemId: Item_Coal
   _itemName: Ugalj
   _description: "Gorivo za kova\u010Dnicu."
-  _icon: {fileID: 0}
+  _icon: {fileID: -9215768272316334417, guid: 84b785081df776f429c46b5fa6bf2c62, type: 3}
   _category: 0
   _buyPrice: 5
   _sellPrice: 2

@@ -15,7 +15,7 @@ MonoBehaviour:
   _itemId: Item_IronOre
   _itemName: "Gvo\u017E\u0111e"
   _description: Gvozdena ruda iz tamnice.
-  _icon: {fileID: 0}
+  _icon: {fileID: 431997817292433809, guid: 84b785081df776f429c46b5fa6bf2c62, type: 3}
   _category: 0
   _buyPrice: 12
   _sellPrice: 5

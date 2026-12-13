@@ -1,4 +1,4 @@
-using Core;
+﻿using Core;
 using Gameplay.Player;
 using Gameplay.Resources;
 using TMPro;
@@ -54,18 +54,27 @@ namespace Gameplay.Cooking
                 return;
             }
 
-            // Placeholder art: stone base + flickering fire + label.
-            var stones = new GameObject("Stones").AddComponent<SpriteRenderer>();
-            stones.transform.SetParent(transform, false);
-            stones.transform.localPosition = new Vector3(0f, 0.15f, 0f);
-            stones.transform.localScale = new Vector3(1.4f, 0.3f, 1f);
-            stones.sprite = RuntimeUIFactory.WhiteSprite;
-            stones.color = new Color(0.35f, 0.33f, 0.3f);
-            stones.sortingOrder = 4;
+            // Campfire art ("Visual" child, set up in the scene) or a placeholder stone base; flickering fire + label.
+            float fireY = 0.55f;
+            var art = transform.Find("Visual");
+            if (art != null && art.TryGetComponent(out SpriteRenderer logs))
+            {
+                fireY = logs.bounds.max.y - transform.position.y;
+            }
+            else
+            {
+                var stones = new GameObject("Stones").AddComponent<SpriteRenderer>();
+                stones.transform.SetParent(transform, false);
+                stones.transform.localPosition = new Vector3(0f, 0.15f, 0f);
+                stones.transform.localScale = new Vector3(1.4f, 0.3f, 1f);
+                stones.sprite = RuntimeUIFactory.WhiteSprite;
+                stones.color = new Color(0.35f, 0.33f, 0.3f);
+                stones.sortingOrder = 4;
+            }
 
             _fire = new GameObject("Fire").AddComponent<SpriteRenderer>();
             _fire.transform.SetParent(transform, false);
-            _fire.transform.localPosition = new Vector3(0f, 0.55f, 0f);
+            _fire.transform.localPosition = new Vector3(0f, fireY, 0f);
             _fire.transform.localScale = new Vector3(0.6f, 0.6f, 1f);
             _fire.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
             _fire.sprite = RuntimeUIFactory.WhiteSprite;

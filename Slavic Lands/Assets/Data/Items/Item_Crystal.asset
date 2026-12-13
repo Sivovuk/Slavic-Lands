@@ -15,7 +15,7 @@ MonoBehaviour:
   _itemId: Item_Crystal
   _itemName: Kristal
   _description: Redak kristal iz dubina.
-  _icon: {fileID: 0}
+  _icon: {fileID: -4926049125183253013, guid: 84b785081df776f429c46b5fa6bf2c62, type: 3}
   _category: 0
   _buyPrice: 60
   _sellPrice: 25
