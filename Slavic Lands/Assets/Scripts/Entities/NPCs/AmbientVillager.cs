@@ -11,9 +11,9 @@ namespace Entities
     /// Ambient villager (Phase 3): does a job (wander, run errands, chop, mine, smith, cook, chat) and drops
     /// short small-talk lines that hint at mobs and the dungeon. Speech bubbles appear when the player is near;
     /// E (through NPCDialogueTrigger) gives one random tip.
-    /// Work animations are placeholders (a swinging tool) until real sprites / animator states exist -
-    /// if the NPC has an Animator with a matching bool parameter (Cutting, Mining, Smithing, Cooking, Talking, Running),
-    /// it is switched on as well.
+    /// The body is animated by EntityAnimator with the controller for the gender (Resources/Villagers/VillagerMan|VillagerWoman).
+    /// A job with a matching controller state (Cutting, Mining, Smithing, Cooking) plays it while standing;
+    /// a job without one falls back to a placeholder swinging tool.
     /// </summary>
     public class AmbientVillager : MonoBehaviour, IDialogueProvider
     {
@@ -59,8 +59,10 @@ namespace Entities
             "Kuvano meso vredi triput više od sirovog."
         };
 
+        private const string ControllerFolder = "Villagers/";
+
         private NPCMovement _wander;
-        private Animator _animator;
+        private EntityAnimator _body;
         private Transform _tool;
         private TextMeshPro _bubble;
         private TextMeshPro _nameLabel;
@@ -79,7 +81,11 @@ namespace Entities
         private void Awake()
         {
             _wander = GetComponent<NPCMovement>();
-            _animator = GetComponentInChildren<Animator>();
+            _body = GetComponent<EntityAnimator>();
+
+            var animator = GetComponentInChildren<Animator>();
+            var controller = Resources.Load<RuntimeAnimatorController>(ControllerFolder + (_gender == Gender.Woman ? "VillagerWoman" : "VillagerMan"));
+            if (animator != null && controller != null) animator.runtimeAnimatorController = controller;
         }
 
         private void Start()
@@ -97,8 +103,8 @@ namespace Entities
             }
 
             BuildLabels();
-            BuildTool();
-            SetAnimatorFlag(_activity.ToString(), true);
+            bool animatedJob = _body != null && _body.SetWorkState(_activity.ToString());
+            if (!animatedJob) BuildTool();
 
             if (DialogueManager.Instance != null)
             {
@@ -188,14 +194,6 @@ namespace Entities
             _tool = pivot;
         }
 
-        private void SetAnimatorFlag(string parameter, bool value)
-        {
-            if (_animator == null || _animator.runtimeAnimatorController == null) return;
-            foreach (var p in _animator.parameters)
-                if (p.type == AnimatorControllerParameterType.Bool && p.name == parameter)
-                    _animator.SetBool(parameter, value);
-        }
-
         // --- BEHAVIOUR ---
 
         private void Update()
@@ -239,7 +237,6 @@ namespace Entities
             }
 
             float x = Mathf.MoveTowards(transform.position.x, _runTarget, _runSpeed * Time.deltaTime);
-            Face(_runTarget - transform.position.x);
             transform.position = new Vector3(x, transform.position.y, transform.position.z);
 
             if (Mathf.Approximately(x, _runTarget))
@@ -247,13 +244,6 @@ namespace Entities
                 _runTarget = _homeX + Random.Range(-_runRange, _runRange);
                 _runPause = Random.Range(1f, 3f);
             }
-        }
-
-        private void Face(float direction)
-        {
-            if (Mathf.Abs(direction) < 0.01f) return;
-            foreach (var sr in GetComponentsInChildren<SpriteRenderer>())
-                if (sr.transform == transform) sr.flipX = direction < 0f;
         }
 
         private void UpdateBubble()

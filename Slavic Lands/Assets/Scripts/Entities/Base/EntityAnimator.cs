@@ -35,6 +35,9 @@ namespace Entities
         [Tooltip("Seconds an animal keeps the attack pose after a bite / swipe starts.")]
         [SerializeField, Min(0f)] private float _attackPose = 0.6f;
 
+        [Tooltip("Without an AI that says chase / flee (villagers), faster than this (units/s) plays Run.")]
+        [SerializeField, Min(0f)] private float _runSpeed = 2.5f;
+
         [Tooltip("Seconds the corpse stays after the death animation, then fades.")]
         [SerializeField, Min(0f)] private float _corpseLinger = 1.2f;
 
@@ -47,6 +50,7 @@ namespace Entities
         private float _attackUntil;
         private int _current;
         private bool _wasAttacking;
+        private int _workState;
 
         public SpriteRenderer Body => _body;
 
@@ -54,6 +58,19 @@ namespace Entities
         {
             get => _spriteFacesRight;
             set => _spriteFacesRight = value;
+        }
+
+        /// <summary>
+        /// State played instead of Idle while standing (villager jobs: Cutting, Mining, Smithing, Cooking).
+        /// Returns false when the controller has no such state.
+        /// </summary>
+        public bool SetWorkState(string state)
+        {
+            if (_animator == null && _body != null) _animator = _body.GetComponent<Animator>();
+            int hash = string.IsNullOrEmpty(state) ? 0 : Animator.StringToHash(state);
+            bool exists = hash != 0 && _animator != null && _animator.runtimeAnimatorController != null && _animator.HasState(0, hash);
+            _workState = exists ? hash : 0;
+            return exists;
         }
 
         private void Awake()
@@ -126,7 +143,7 @@ namespace Entities
                 };
             }
 
-            if (_speed < _moveThreshold) return IdleState;
+            if (_speed < _moveThreshold) return _workState != 0 ? _workState : IdleState;
 
             bool run;
             if (_mob != null)
@@ -134,9 +151,13 @@ namespace Entities
                 float walk = _entity != null && _entity.EntityData != null ? _entity.EntityData.WalkSpeed : 1.5f;
                 run = _speed > walk * 1.25f;
             }
+            else if (_attack != null)
+            {
+                run = _attack.IsChasing || _attack.IsFleeing;
+            }
             else
             {
-                run = _attack != null && (_attack.IsChasing || _attack.IsFleeing);
+                run = _speed > _runSpeed;
             }
 
             return run ? RunState : WalkState;
@@ -157,7 +178,7 @@ namespace Entities
         private void Play(int state, bool restart)
         {
             int resolved = Resolve(state);
-            if (resolved == 0) return;
+            if (resolved == 0 || !_animator.isActiveAndEnabled) return;
             if (resolved == _current && !restart) return;
 
             _animator.Play(resolved, 0, 0f);
