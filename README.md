@@ -83,7 +83,7 @@ Za čist start uključi `SaveAdminTool` → *Reseting Save Data On Load* na obje
 | 6 | Audio (SFX, krici bića, muzika, ambijent), dan i noć (noću su životinje agresivnije), vreme, lekovite biljke i napici | urađeno |
 | 7 | 4 slovenska svetilišta (Dažbog/vuk, Veles/medved, Perun/orao, Živa/jelen): žrtva daje privremeni blagoslov, aktivan je samo jedan. Trofeji životinja. Bestijarijum (B). | urađeno |
 | 8 | Kompletan save/load, glavni meni, pauza, podešavanja, tutorijal, finalni balans (oko 30. nivoa kod Zmaja) | urađeno |
-| 9 | Vizuelni inventar (I) i loot tabele mobova (rude, kristali od 8. nivoa, trofeji, zmajeva krljušt) | urađeno, čeka proveru u Play Mode |
+| 9 | Vizuelni inventar (I) i loot tabele mobova (rude, kristali od 8. nivoa, trofeji, zmajeva krljušt) | urađeno |
 
 **Backlog (ne radi se u fazama 1–9):** kovčeg u selu, nadogradnja zgrada, New Game+, lokalizacija.
 
