@@ -202,8 +202,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: -60}
-    spritePosition: {x: 0, y: 0}
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 0, y: 64}
   - name: Earth
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -224,8 +224,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: -60, y: 12}
-    spritePosition: {x: 0, y: 0}
+    uvTransform: {x: 4, y: 76}
+    spritePosition: {x: 64, y: 64}
   - name: Top
     originalName: 
     pivot: {x: 0.5, y: 0.5}
@@ -246,8 +246,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 116}
-    spritePosition: {x: 0, y: 0}
+    uvTransform: {x: 4, y: 148}
+    spritePosition: {x: 0, y: 32}
   spriteImportData:
   - name: Cave-assets_1
     originalName: 
@@ -499,7 +499,7 @@ ScriptedImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     androidETC2FallbackOverride: 0
-  mosaicLayers: 0
+  mosaicLayers: 1
   characterMode: 0
   documentPivot: {x: 0, y: 0}
   documentAlignment: 7
@@ -535,8 +535,8 @@ ScriptedImporter:
     layerID: 13
     mosaicPosition: {x: 4, y: 4}
     flatten: 0
-    isImported: 0
-    isVisible: 0
+    isImported: 1
+    isVisible: 1
   - name: Earth
     spriteName: Earth
     isGroup: 0
@@ -545,8 +545,8 @@ ScriptedImporter:
     layerID: 17
     mosaicPosition: {x: 4, y: 76}
     flatten: 0
-    isImported: 0
-    isVisible: 0
+    isImported: 1
+    isVisible: 1
   - name: Top
     spriteName: Top
     isGroup: 0
@@ -555,8 +555,8 @@ ScriptedImporter:
     layerID: 16
     mosaicPosition: {x: 4, y: 148}
     flatten: 0
-    isImported: 0
-    isVisible: 0
+    isImported: 1
+    isVisible: 1
   mosaicPSDLayers:
   - name: Earth_shadow
     spriteName: Earth_shadow
