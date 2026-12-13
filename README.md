@@ -122,7 +122,8 @@ Slavic-Lands/
 ├─ _Parked/                kod za kasnije faze (van Unity-ja)
 └─ Slavic Lands/           Unity projekat
    └─ Assets/
-      ├─ _Production/      art, animacije, muzika, zvuci i fontovi preneti iz starog projekta (još nisu povezani sa svim entitetima)
+      ├─ _Production/      art, animacije, muzika, zvuci i fontovi preneti iz starog projekta (izvor; životinje i mobovi su povezani, ostalo ide po fazama)
+      ├─ Animations/       Player/ i Entities/<Vrsta>/ (čisti sprite klipovi + kontroler bez tranzicija za svaku životinju i moba)
       ├─ Data/             ScriptableObject asseti (entiteti, resursi, itemi, prodavnice, ekonomija, dijalozi)
       ├─ Prefabs/          igrač, životinje, mobovi, selo, tamnica, UI
       ├─ Resources/        Audio/SoundLibrary (prazan slot = sintetizovani zvuk; muzika i deo zvukova su pravi klipovi iz `_Production`), Shrines/, Bestiary/
@@ -158,6 +159,7 @@ Slavic-Lands/
   - Paneli koje treba ručno raspoređivati su prefabi u `Prefabs/UI` i stoje na `Canvas - UI` (Screen Space Overlay, sort order 100).
   - Runtime UI pravi `RuntimeUIFactory` na svojim canvas-ima (sort order 8–60), ispod panela.
   - Prozori koji traže klik (nadogradnja) imaju sort order 120.
+- **Animacije entiteta:** telo je dete „Visual“ (SpriteRenderer + Animator). `EntityAnimator` na korenu pušta stanja po imenu (`Idle`, `Walk`, `Run`, `Attack`, `AttackRanged`, `AttackCharge`, `AttackSlam`, `Death`); stanje koje vrsta nema pada na sledeće (Run → Walk → Idle, Attack* → Attack). `DungeonMobAI` sam okreće sprajt i javlja koji napad radi, životinje okreće `EntityAnimator`. Pri smrti telo se odvaja kao `EntityCorpse`, odigra `Death` (ili samo izbledi) i nestane. Strana na koju gleda art je polje `Sprite Faces Right`.
 - **Save:** `SaveManager` piše JSON atomski (tmp → replace, `.bak` kopija). Šema ima `SchemaVersion` (trenutno 5). Kad se šema promeni, verzija raste, a stari save se učitava sa podrazumevanim vrednostima.
 
 ---
@@ -177,12 +179,15 @@ Slavic-Lands/
 ### Tekst u igri
 9. **Sav tekst koji igrač vidi je na srpskom, latinicom, ekavicom** (poruke, imena predmeta, dijalozi, UI). Valuta je *groš*, ruda je *gvožđe* (ne „željezo“), prodavnica je *prodavnica* (ne „trgovina“).
 
+### Art
+10. **Sav art je pixel art:** sprajtovi se uvoze sa *Filter Mode: Point (no filter)* i *Compression: None*. Stari klipovi u `_Production` su samo izvor sprajtova; klipovi i kontroleri koje igra koristi su u `Assets/Animations`.
+
 ### Rad na projektu
-10. **Faza po faza.** Sledeća faza počinje tek kad se prethodna proveri u Play Mode. Ništa iz kasnijih faza i backloga ne ulazi ranije.
-11. **Refaktor ne dodaje funkcije.** Sve što se primeti usput prvo se dogovori.
-12. **Editor alati umesto ručnog klikanja.** Kad nešto treba podesiti u sceni, pravi se meni stavka „Slavic Lands → …“ koja se pokreće jednim klikom i sme da se pokrene više puta bez štete. Jednokratni alati se brišu kad posluže.
-13. **Git:** commit i push se rade po fazama, na `main`, sa kratkom porukom na engleskom („Phase N: …“). Ne commit-uje se `Library/`, `Temp/`, `Logs/` ni lični fajlovi.
-14. **Taskovi su na ClickUp-u** (lista *Slavic Lands*) i ažuriraju se uz rad.
+11. **Faza po faza.** Sledeća faza počinje tek kad se prethodna proveri u Play Mode. Ništa iz kasnijih faza i backloga ne ulazi ranije.
+12. **Refaktor ne dodaje funkcije.** Sve što se primeti usput prvo se dogovori.
+13. **Editor alati umesto ručnog klikanja.** Kad nešto treba podesiti u sceni, pravi se meni stavka „Slavic Lands → …“ koja se pokreće jednim klikom i sme da se pokrene više puta bez štete. Jednokratni alati se brišu kad posluže.
+14. **Git:** commit i push se rade po fazama, na `main`, sa kratkom porukom na engleskom („Phase N: …“). Ne commit-uje se `Library/`, `Temp/`, `Logs/` ni lični fajlovi.
+15. **Taskovi su na ClickUp-u** (lista *Slavic Lands*) i ažuriraju se uz rad.
 
 ---
 

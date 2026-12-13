@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using Combat.Feedback;
 using Combat.Projectiles;
@@ -30,6 +30,15 @@ namespace Entities
             Melee,
             Ranged,
             Hybrid
+        }
+
+        /// <summary>Which attack animation EntityAnimator should show.</summary>
+        public enum AttackAnim
+        {
+            Melee,
+            Ranged,
+            Charge,
+            Slam
         }
 
         [SerializeField] private AttackStyle _style = AttackStyle.Melee;
@@ -136,6 +145,11 @@ namespace Entities
         public float Knockback { get => _knockback; set => _knockback = value; }
 
         public bool HasTarget => _target != null;
+
+        /// <summary>True from the wind-up until the attack is finished (EntityAnimator plays the attack).</summary>
+        public bool IsAttacking => _busy;
+
+        public AttackAnim CurrentAttack { get; private set; }
 
         private void Awake()
         {
@@ -291,6 +305,7 @@ namespace Entities
             _attackCounter++;
 
             bool slam = _slamRadius > 0f && _attackCounter % Mathf.Max(1, _slamEvery) == 0;
+            CurrentAttack = slam ? AttackAnim.Slam : AttackAnim.Melee;
             if (slam)
             {
                 yield return Telegraph(_windUp * 1.8f, AttackTelegraph.Kind.Unblockable, _slamRadius);
@@ -317,6 +332,7 @@ namespace Entities
         {
             _busy = true;
             _lungeVelocity = 0f;
+            CurrentAttack = AttackAnim.Charge;
 
             float chargeDir = _target != null ? Mathf.Sign(_target.position.x - transform.position.x) : FacingSign();
             yield return Telegraph(_windUp * 1.3f, AttackTelegraph.Kind.Charge, 0f, chargeDir);
@@ -401,6 +417,7 @@ namespace Entities
         {
             _busy = true;
             _lungeVelocity = 0f;
+            CurrentAttack = AttackAnim.Ranged;
 
             yield return Telegraph(_windUp, AttackTelegraph.Kind.Ranged);
 

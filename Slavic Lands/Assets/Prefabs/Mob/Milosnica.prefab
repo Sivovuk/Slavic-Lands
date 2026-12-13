@@ -533,8 +533,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3318383400237975798}
   - component: {fileID: 1730852071377474218}
+  - component: {fileID: 9200679401878306059}
   m_Layer: 0
-  m_Name: Circle
+  m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -548,9 +549,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7066632633563289898}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.31523663, z: 0}
+  m_LocalScale: {x: 1.1885713, y: 1.1885713, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6357358697769070210}
@@ -604,8 +605,8 @@ SpriteRenderer:
   m_SortingLayer: 3
   m_SortingOrder: 100
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.85, g: 0.6, b: 1, a: 1}
+  m_Sprite: {fileID: -8806195833510166915, guid: fcd9bedf1601f9b4ab9bba35810e60fa, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -615,6 +616,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &9200679401878306059
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7066632633563289898}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ee2f25a71a70ca64a929f4062f4dc2d1, type: 2}
+  m_CullingMode: 2
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8353007644685208510
 GameObject:
   m_ObjectHideFlags: 0
@@ -628,6 +651,7 @@ GameObject:
   - component: {fileID: 7703899043417989576}
   - component: {fileID: 7353915135132434404}
   - component: {fileID: 6887573818041179872}
+  - component: {fileID: 7573642099957063428}
   m_Layer: 10
   m_Name: Milosnica
   m_TagString: Untagged
@@ -686,7 +710,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.000000059604645}
+  m_Offset: {x: 0, y: 0.1480937}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -696,7 +720,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.0774841, y: 2.0438123}
+  m_Size: {x: 0.8579999, y: 2.3399997}
   m_EdgeRadius: 0
 --- !u!50 &7703899043417989576
 Rigidbody2D:
@@ -765,9 +789,40 @@ MonoBehaviour:
   _projectileColor: {r: 1, g: 0.5, b: 0.9, a: 1}
   _slowMultiplier: 1
   _slowDuration: 0
+  _projectileCount: 1
+  _spreadAngle: 15
+  _projectileSize: 0.3
   _hover: 1
   _hoverHeight: 4
   _bobAmplitude: 0.35
   _bobSpeed: 2
+  _chargeSpeed: 0
+  _chargeMinDistance: 3
+  _chargeDuration: 0.7
+  _lifeSteal: 0
+  _blinkChance: 0
+  _slamRadius: 0
+  _slamEvery: 3
+  _slamDamageMultiplier: 1.5
+  _enrageBelow: 0
+  _enrageCooldownMultiplier: 0.65
   _wanderRange: 3
   _spriteFacesRight: 1
+--- !u!114 &7573642099957063428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8353007644685208510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f437731bb9fd7f948b8add18a8d9be18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Entities.EntityAnimator
+  _body: {fileID: 1730852071377474218}
+  _animator: {fileID: 9200679401878306059}
+  _spriteFacesRight: 1
+  _moveThreshold: 0.15
+  _attackPose: 0.6
+  _corpseLinger: 1.2
