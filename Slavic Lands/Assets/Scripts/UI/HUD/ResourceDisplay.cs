@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using Gameplay.Player;
 using Gameplay.Resources;
 using TMPro;
+using UI.Runtime;
 using UnityEngine;
 
 namespace UI.HUD
 {
     /// <summary>
     /// Small HUD list in the top-left corner. Since Phase 9 the full list is in the inventory (I),
-    /// so the HUD only shows Groš and arrows, plus a hint for the inventory key.
+    /// so the HUD only shows Groš (with the coin from UIArt) and arrows, plus a hint for the inventory key.
     /// </summary>
     public class ResourceDisplay : MonoBehaviour
     {
@@ -19,6 +20,7 @@ namespace UI.HUD
         [SerializeField] private TMP_Text _resourcePrefab;
 
         private readonly Dictionary<ResourceType, TMP_Text> _resourceTexts = new();
+        private bool _grosHasCoin;
 
         public void Initialize(PlayerResource playerResource)
         {
@@ -41,6 +43,11 @@ namespace UI.HUD
         {
             var textElement = Instantiate(_resourcePrefab, _container);
             _resourceTexts[type] = textElement;
+
+            // Groš gets the coin instead of its name.
+            if (type == ResourceType.Gros && UIArt.Instance != null)
+                _grosHasCoin = RuntimeUIFactory.AddLeadingIcon(textElement, UIArt.Instance.Coin, textElement.fontSize * 1.1f) != null;
+
             SetText(type, amount);
         }
 
@@ -54,7 +61,9 @@ namespace UI.HUD
         private void SetText(ResourceType type, int amount)
         {
             var text = _resourceTexts[type];
-            text.text = $"{ResourceNames.GetDisplayName(type)}: {amount}";
+            text.text = type == ResourceType.Gros && _grosHasCoin
+                ? amount.ToString()
+                : $"{ResourceNames.GetDisplayName(type)}: {amount}";
             text.gameObject.SetActive(type == ResourceType.Gros || amount > 0);
         }
     }

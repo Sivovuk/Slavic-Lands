@@ -55,9 +55,7 @@ namespace UI.Runtime
 
             var window = RuntimeUIFactory.CreateRect("Window", dim.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 Vector2.zero, new Vector2(1200f, 800f));
-            var bg = window.gameObject.AddComponent<Image>();
-            bg.sprite = RuntimeUIFactory.WhiteSprite;
-            bg.color = new Color(0.16f, 0.12f, 0.08f, 0.97f);
+            RuntimeUIFactory.StyleWindow(window, new Color(0.16f, 0.12f, 0.08f, 0.97f));
 
             var header = RuntimeUIFactory.CreateText("Header", window, 40f);
             SetRect(header.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -45f), new Vector2(1000f, 60f));

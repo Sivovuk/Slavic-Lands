@@ -99,7 +99,7 @@ ScriptedImporter:
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
-    border: {x: 0, y: 112, z: 0, w: 96}
+    border: {x: 22, y: 112, z: 22, w: 96}
     customData: 
     rect:
       serializedVersion: 2
@@ -121,7 +121,7 @@ ScriptedImporter:
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
+    border: {x: 40, y: 0, z: 40, w: 0}
     customData: 
     rect:
       serializedVersion: 2
@@ -143,7 +143,7 @@ ScriptedImporter:
     originalName: 
     pivot: {x: 0.5, y: 0.5}
     alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
+    border: {x: 40, y: 0, z: 40, w: 0}
     customData: 
     rect:
       serializedVersion: 2

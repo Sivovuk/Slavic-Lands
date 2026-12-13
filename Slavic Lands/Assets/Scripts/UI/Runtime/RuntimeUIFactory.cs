@@ -1,4 +1,4 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -110,6 +110,67 @@ namespace UI.Runtime
             var text = CreateText("Label", rect, fontSize);
             text.text = label;
             return button;
+        }
+
+        /// <summary>
+        /// Window background: parchment with rods at the top and bottom (UIArt), or the given flat colour without it.
+        /// Call after the window has its final size.
+        /// </summary>
+        public static Image StyleWindow(RectTransform window, Color fallback)
+        {
+            if (!window.TryGetComponent(out Image bg)) bg = window.gameObject.AddComponent<Image>();
+            bg.sprite = WhiteSprite;
+            bg.color = fallback;
+
+            var art = UIArt.Instance;
+            if (art == null || art.Window == null) return bg;
+
+            // Pixel art at 2x on big windows, 1x on small ones (so the borders fit).
+            float pixel = window.rect.height >= 600f ? 2f : 1f;
+            bg.sprite = art.Window;
+            bg.type = Image.Type.Sliced;
+            bg.pixelsPerUnitMultiplier = 1f / pixel;
+            bg.color = art.WindowTint;
+
+            AddRod("RodTop", window, art.WindowTop, 1f, pixel);
+            AddRod("RodBottom", window, art.WindowBottom, 0f, pixel);
+            return bg;
+        }
+
+        private static void AddRod(string name, RectTransform window, Sprite sprite, float edge, float pixel)
+        {
+            if (sprite == null || window.Find(name) != null) return;
+
+            float height = sprite.rect.height * pixel;
+            // Mostly outside the window, so the rods do not cover titles and buttons.
+            var rect = CreateRect(name, window, new Vector2(0.5f, edge), new Vector2(0.5f, edge > 0.5f ? 0.15f : 0.85f),
+                Vector2.zero, Vector2.zero);
+            rect.anchorMin = new Vector2(0f, edge);
+            rect.anchorMax = new Vector2(1f, edge);
+            rect.sizeDelta = new Vector2(24f * pixel, height);
+            rect.anchoredPosition = Vector2.zero;
+
+            var image = rect.gameObject.AddComponent<Image>();
+            image.sprite = sprite;
+            image.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            image.pixelsPerUnitMultiplier = 1f / pixel;
+            image.raycastTarget = false;
+        }
+
+        /// <summary>Small icon left of a left-aligned text (e.g. the coin next to Groš); the text moves right.</summary>
+        public static Image AddLeadingIcon(TMP_Text text, Sprite icon, float size)
+        {
+            if (icon == null) return null;
+            var rect = CreateRect("Icon", text.transform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero,
+                new Vector2(size, size));
+            var image = rect.gameObject.AddComponent<Image>();
+            image.sprite = icon;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+
+            var margin = text.margin;
+            text.margin = new Vector4(size + size * 0.3f, margin.y, margin.z, margin.w);
+            return image;
         }
 
         public static Image CreateFill(string name, Transform parent, Color color, Image.FillMethod method)
