@@ -122,7 +122,7 @@ Slavic-Lands/
 ├─ _Parked/                kod za kasnije faze (van Unity-ja)
 └─ Slavic Lands/           Unity projekat
    └─ Assets/
-      ├─ _Production/      art, animacije, muzika, zvuci i fontovi preneti iz starog projekta (izvor; životinje, mobovi i seljani su povezani, ostalo ide po fazama)
+      ├─ _Production/      art, animacije, muzika, zvuci i fontovi preneti iz starog projekta (izvor; povezani su životinje, mobovi, seljani, drveće, stene i rude, kuće, palisada i ulaz u tamnicu)
       ├─ Animations/       Player/ i Entities/<Vrsta>/ (čisti sprite klipovi + kontroler bez tranzicija za svaku životinju i moba; klipovi seljana)
       ├─ Data/             ScriptableObject asseti (entiteti, resursi, itemi, prodavnice, ekonomija, dijalozi)
       ├─ Prefabs/          igrač, životinje, mobovi, selo, tamnica, UI
