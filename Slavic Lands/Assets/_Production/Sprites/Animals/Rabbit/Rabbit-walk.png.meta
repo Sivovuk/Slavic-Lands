@@ -1,0 +1,471 @@
+fileFormatVersion: 2
+guid: 65bcd872f00558e4590702e876cfd483
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1889605814665428868
+    second: Rabbit-walk_0
+  - first:
+      213: -4906114626142864599
+    second: Rabbit-walk_1
+  - first:
+      213: 4774052677015355186
+    second: Rabbit-walk_2
+  - first:
+      213: -1499863030584382960
+    second: Rabbit-walk_3
+  - first:
+      213: 5392350731844360323
+    second: Rabbit-walk_4
+  - first:
+      213: 500995377384210339
+    second: Rabbit-walk_5
+  - first:
+      213: -6027429767195609509
+    second: Rabbit-walk_6
+  - first:
+      213: -6126361794195028652
+    second: Rabbit-walk_7
+  - first:
+      213: 8279718321812197875
+    second: Rabbit-walk_8
+  - first:
+      213: 3341267265260227479
+    second: Rabbit-walk_9
+  - first:
+      213: 5143282658965857910
+    second: Rabbit-walk_10
+  - first:
+      213: -6941807647597091671
+    second: Rabbit-walk_11
+  - first:
+      213: 7476474167134380813
+    second: Rabbit-walk_0
+  - first:
+      213: 7711456845223847107
+    second: Rabbit-walk_1
+  - first:
+      213: -5836679091857860599
+    second: Rabbit-walk_2
+  - first:
+      213: 1344578359713935051
+    second: Rabbit-walk_3
+  - first:
+      213: -8016332955495281973
+    second: Rabbit-walk_4
+  - first:
+      213: -4149587180465214880
+    second: Rabbit-walk_5
+  - first:
+      213: -3938719916518839584
+    second: Rabbit-walk_6
+  - first:
+      213: -6483101780440206798
+    second: Rabbit-walk_7
+  - first:
+      213: 6118509505155998137
+    second: Rabbit-walk_8
+  - first:
+      213: -2614628492757241879
+    second: Rabbit-walk_9
+  - first:
+      213: -7744338097511043837
+    second: Rabbit-walk_10
+  - first:
+      213: 7852419629491144980
+    second: Rabbit-walk_11
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 42
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rabbit-walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 175
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d03ed6894a5c1c760800000000000000
+      internalID: 1889605814665428868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 175
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c46258c429940b60800000000000000
+      internalID: -4906114626142864599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 175
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 908dcdd3a43fffea0800000000000000
+      internalID: 4774052677015355186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 175
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bce2d6fe4e6e8a210800000000000000
+      internalID: -1499863030584382960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 175
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bca427a36a340c090800000000000000
+      internalID: 5392350731844360323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 94
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06a2bdfd174b966c0800000000000000
+      internalID: 500995377384210339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_6
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 94
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ea632aaa1bd659c0800000000000000
+      internalID: -6027429767195609509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_7
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 94
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 232b82697456706a0800000000000000
+      internalID: -6126361794195028652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_8
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 94
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b1aca94aff49e450800000000000000
+      internalID: 8279718321812197875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_9
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 94
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9efe69d1d39f6bbd0800000000000000
+      internalID: 3341267265260227479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 13
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30d64551885968490800000000000000
+      internalID: 5143282658965857910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-walk_11
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 13
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 419cf139c0669fc60800000000000000
+      internalID: -6941807647597091671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Rabbit-walk_7: -6126361794195028652
+      Rabbit-walk_9: 3341267265260227479
+      Rabbit-walk_0: 1889605814665428868
+      Rabbit-walk_8: 8279718321812197875
+      Rabbit-walk_3: -1499863030584382960
+      Rabbit-walk_2: 4774052677015355186
+      Rabbit-walk_11: -6941807647597091671
+      Rabbit-walk_10: 5143282658965857910
+      Rabbit-walk_1: -4906114626142864599
+      Rabbit-walk_6: -6027429767195609509
+      Rabbit-walk_5: 500995377384210339
+      Rabbit-walk_4: 5392350731844360323
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

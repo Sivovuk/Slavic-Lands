@@ -1,0 +1,1938 @@
+fileFormatVersion: 2
+guid: 392542cbe28e86d45ab15eb17dd87579
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 1
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: Icons_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 128
+      height: 128
+    spriteID: e9a309fc6cb015a49b807999508069c9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: (Hammer/Saw)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 406
+      width: 64
+      height: 54
+    spriteID: fd8cd658f2955e840a7d625be5f431e0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 406}
+    spritePosition: {x: 62, y: 18}
+  - name: Hammer/Saw
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 4
+      width: 64
+      height: 54
+    spriteID: 719c63b05668ad046b144c4b351fd6b5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 180, y: 4}
+    spritePosition: {x: 2, y: 19}
+  - name: (Shield with simbol)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 68
+      width: 58
+      height: 58
+    spriteID: 62465c0e4404f5942aae87b0e5cc1d35
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 68}
+    spritePosition: {x: 66, y: 65}
+  - name: Shield with simbol
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 200
+      width: 56
+      height: 56
+    spriteID: b6c2ad32a7bb69c4c8f148edd61e8c89
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 200}
+    spritePosition: {x: 6, y: 66}
+  - name: (Shield without simbol)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 134
+      width: 58
+      height: 58
+    spriteID: 1ed983324d7bc374eb86054cfe8a0909
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 134}
+    spritePosition: {x: 66, y: 3}
+  - name: Shield without simbol
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 264
+      width: 56
+      height: 56
+    spriteID: 7c145d525fcd78742adddbc469f8f8a0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 264}
+    spritePosition: {x: 5, y: 4}
+  - name: (Hammer)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 119
+      width: 48
+      height: 50
+    spriteID: a8fc007fc478a11428010807093e2853
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 119}
+    spritePosition: {x: 43, y: 0}
+  - name: Hammer
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 177
+      width: 46
+      height: 48
+    spriteID: ee2f7b7fa4a75c445b39783458801c92
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 177}
+    spritePosition: {x: 2, y: 1}
+  - name: (Hammer 2)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 233
+      width: 44
+      height: 48
+    spriteID: 059b16ca204447442a95136023697c6c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 233}
+    spritePosition: {x: 73, y: 23}
+  - name: Hammer_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 400
+      width: 42
+      height: 46
+    spriteID: 3f18236a4cfa0ff4a9f71b0136f4d42b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 151, y: 399}
+    spritePosition: {x: 31, y: 25}
+  - name: (Pickaxe/Axe)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 454
+      width: 58
+      height: 48
+    spriteID: 97ec1253836712e49b0cca2c6c61c031
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 454}
+    spritePosition: {x: 67, y: 3}
+  - name: Pickaxe/Axe
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 64
+      width: 57
+      height: 47
+    spriteID: 6f78ded500a1f344c8817279a6762047
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 64}
+    spritePosition: {x: 5, y: 3}
+  - name: Pickaxe
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 345
+      width: 42
+      height: 47
+    spriteID: ad661b049aa6a4b4394f20b83d6155f4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 345}
+    spritePosition: {x: 2, y: 39}
+  - name: (Pickaxe)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 289
+      width: 43
+      height: 48
+    spriteID: e3612010a8d133243b318e1c53bfc954
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 289}
+    spritePosition: {x: 43, y: 38}
+  - name: Long axe
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 4
+      width: 61
+      height: 56
+    spriteID: 97500e46aa00dba44a6bbc0c3b1135ab
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 4}
+    spritePosition: {x: 1, y: 60}
+  - name: (Long axe)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 340
+      width: 63
+      height: 58
+    spriteID: 9104f933dc271974189c900535364bfb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 340}
+    spritePosition: {x: 48, y: 59}
+  - name: War ax
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 264
+      width: 61
+      height: 68
+    spriteID: 12a451bbf94d7aa4aa956445b8aed8ed
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 264}
+    spritePosition: {x: 1, y: 1}
+  - name: (War ax)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 186
+      width: 63
+      height: 70
+    spriteID: ee56221b551265a4ea90e223e4ed755f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 186}
+    spritePosition: {x: 48, y: 0}
+  - name: Shield/Ax
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 96
+      width: 99
+      height: 82
+    spriteID: dfb68dce62454094ea53a77dee1e8071
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 96}
+    spritePosition: {x: 15, y: 29}
+  - name: (Shield/Ax)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 101
+      height: 84
+    spriteID: 34aec8a1642e86345a1940c8b5d6dace
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 14, y: 28}
+  - name: Bow
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 145
+      y: 328
+      width: 22
+      height: 116
+    spriteID: c08fc66252b187a429c45d99e5e0bbd9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 145, y: 328}
+    spritePosition: {x: 40, y: 6}
+  - name: (Bow)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 328
+      width: 24
+      height: 118
+    spriteID: 446680d7b61924644866101235c7daf6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 328}
+    spritePosition: {x: 81, y: 5}
+  spriteImportData:
+  - name: Icons_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 128
+      height: 128
+    spriteID: e9a309fc6cb015a49b807999508069c9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  rigSpriteImportData:
+  - name: (Hammer/Saw)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 406
+      width: 64
+      height: 54
+    spriteID: fd8cd658f2955e840a7d625be5f431e0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 406}
+    spritePosition: {x: 62, y: 18}
+  - name: Hammer/Saw
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 4
+      width: 64
+      height: 54
+    spriteID: 719c63b05668ad046b144c4b351fd6b5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 180, y: 4}
+    spritePosition: {x: 2, y: 19}
+  - name: (Shield with simbol)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 68
+      width: 58
+      height: 58
+    spriteID: 62465c0e4404f5942aae87b0e5cc1d35
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 68}
+    spritePosition: {x: 66, y: 65}
+  - name: Shield with simbol
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 200
+      width: 56
+      height: 56
+    spriteID: b6c2ad32a7bb69c4c8f148edd61e8c89
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 200}
+    spritePosition: {x: 6, y: 66}
+  - name: (Shield without simbol)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 134
+      width: 58
+      height: 58
+    spriteID: 1ed983324d7bc374eb86054cfe8a0909
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 134}
+    spritePosition: {x: 66, y: 3}
+  - name: Shield without simbol
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 264
+      width: 56
+      height: 56
+    spriteID: 7c145d525fcd78742adddbc469f8f8a0
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 264}
+    spritePosition: {x: 5, y: 4}
+  - name: (Hammer)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 119
+      width: 48
+      height: 50
+    spriteID: a8fc007fc478a11428010807093e2853
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 119}
+    spritePosition: {x: 43, y: 0}
+  - name: Hammer
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 177
+      width: 46
+      height: 48
+    spriteID: ee2f7b7fa4a75c445b39783458801c92
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 177}
+    spritePosition: {x: 2, y: 1}
+  - name: (Hammer 2)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 233
+      width: 44
+      height: 48
+    spriteID: 059b16ca204447442a95136023697c6c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 233}
+    spritePosition: {x: 73, y: 23}
+  - name: Hammer_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 400
+      width: 42
+      height: 46
+    spriteID: 3f18236a4cfa0ff4a9f71b0136f4d42b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 151, y: 399}
+    spritePosition: {x: 31, y: 25}
+  - name: (Pickaxe/Axe)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 454
+      width: 58
+      height: 48
+    spriteID: 97ec1253836712e49b0cca2c6c61c031
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 454}
+    spritePosition: {x: 67, y: 3}
+  - name: Pickaxe/Axe
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 64
+      width: 57
+      height: 47
+    spriteID: 6f78ded500a1f344c8817279a6762047
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 64}
+    spritePosition: {x: 5, y: 3}
+  - name: Pickaxe
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 345
+      width: 42
+      height: 47
+    spriteID: ad661b049aa6a4b4394f20b83d6155f4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 345}
+    spritePosition: {x: 2, y: 39}
+  - name: (Pickaxe)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 182
+      y: 289
+      width: 43
+      height: 48
+    spriteID: e3612010a8d133243b318e1c53bfc954
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 182, y: 289}
+    spritePosition: {x: 43, y: 38}
+  - name: Long axe
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 4
+      width: 61
+      height: 56
+    spriteID: 97500e46aa00dba44a6bbc0c3b1135ab
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 4}
+    spritePosition: {x: 1, y: 60}
+  - name: (Long axe)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 340
+      width: 63
+      height: 58
+    spriteID: 9104f933dc271974189c900535364bfb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 340}
+    spritePosition: {x: 48, y: 59}
+  - name: War ax
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 264
+      width: 61
+      height: 68
+    spriteID: 12a451bbf94d7aa4aa956445b8aed8ed
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 264}
+    spritePosition: {x: 1, y: 1}
+  - name: (War ax)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 186
+      width: 63
+      height: 70
+    spriteID: ee56221b551265a4ea90e223e4ed755f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 186}
+    spritePosition: {x: 48, y: 0}
+  - name: Shield/Ax
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 96
+      width: 99
+      height: 82
+    spriteID: dfb68dce62454094ea53a77dee1e8071
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 96}
+    spritePosition: {x: 15, y: 29}
+  - name: (Shield/Ax)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 101
+      height: 84
+    spriteID: 34aec8a1642e86345a1940c8b5d6dace
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 14, y: 28}
+  - name: Bow
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 145
+      y: 328
+      width: 22
+      height: 116
+    spriteID: c08fc66252b187a429c45d99e5e0bbd9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 145, y: 328}
+    spritePosition: {x: 40, y: 6}
+  - name: (Bow)
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 328
+      width: 24
+      height: 118
+    spriteID: 446680d7b61924644866101235c7daf6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 328}
+    spritePosition: {x: 81, y: 5}
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings:
+  - name: Default
+    overridden: 1
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 0
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 0
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: Hammer/Saw
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 6f87ba8563562b342980505c5077b727
+    layerID: 71
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: (Hammer/Saw)
+    spriteName: (Hammer/Saw)
+    isGroup: 0
+    parentIndex: 0
+    spriteID: fd8cd658f2955e840a7d625be5f431e0
+    layerID: 81
+    mosaicPosition: {x: 4, y: 406}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Hammer/Saw
+    spriteName: Hammer/Saw
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 719c63b05668ad046b144c4b351fd6b5
+    layerID: 80
+    mosaicPosition: {x: 182, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shield
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 425ab8686cc32204c8aad5305516741b
+    layerID: 24
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: (Shield with simbol)
+    spriteName: (Shield with simbol)
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 62465c0e4404f5942aae87b0e5cc1d35
+    layerID: 35
+    mosaicPosition: {x: 113, y: 68}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shield with simbol
+    spriteName: Shield with simbol
+    isGroup: 0
+    parentIndex: 3
+    spriteID: b6c2ad32a7bb69c4c8f148edd61e8c89
+    layerID: 34
+    mosaicPosition: {x: 113, y: 200}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Shield without simbol)
+    spriteName: (Shield without simbol)
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 1ed983324d7bc374eb86054cfe8a0909
+    layerID: 36
+    mosaicPosition: {x: 113, y: 134}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shield without simbol
+    spriteName: Shield without simbol
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 7c145d525fcd78742adddbc469f8f8a0
+    layerID: 28
+    mosaicPosition: {x: 113, y: 264}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Hammer
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 58cce1aade92e8d45975d09f39df2216
+    layerID: 22
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: (Hammer)
+    spriteName: (Hammer)
+    isGroup: 0
+    parentIndex: 8
+    spriteID: a8fc007fc478a11428010807093e2853
+    layerID: 15
+    mosaicPosition: {x: 182, y: 119}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Hammer
+    spriteName: Hammer
+    isGroup: 0
+    parentIndex: 8
+    spriteID: ee2f7b7fa4a75c445b39783458801c92
+    layerID: 14
+    mosaicPosition: {x: 182, y: 177}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Hammer 2
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 6ce6a92230d54904c8f60a6a87203451
+    layerID: 75
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: (Hammer 2)
+    spriteName: (Hammer 2)
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 059b16ca204447442a95136023697c6c
+    layerID: 79
+    mosaicPosition: {x: 182, y: 233}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Hammer
+    spriteName: Hammer_1
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 3f18236a4cfa0ff4a9f71b0136f4d42b
+    layerID: 78
+    mosaicPosition: {x: 182, y: 400}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Pickaxe/Axe
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 850d3185e00dc7a46951c89841c638c1
+    layerID: 20
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: (Pickaxe/Axe)
+    spriteName: (Pickaxe/Axe)
+    isGroup: 0
+    parentIndex: 14
+    spriteID: 97ec1253836712e49b0cca2c6c61c031
+    layerID: 12
+    mosaicPosition: {x: 113, y: 454}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Pickaxe/Axe
+    spriteName: Pickaxe/Axe
+    isGroup: 0
+    parentIndex: 14
+    spriteID: 6f78ded500a1f344c8817279a6762047
+    layerID: 10
+    mosaicPosition: {x: 182, y: 64}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Pickaxe
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: d21193efc97cbf5499eeb4601d9f1ce8
+    layerID: 18
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Pickaxe
+    spriteName: Pickaxe
+    isGroup: 0
+    parentIndex: 17
+    spriteID: ad661b049aa6a4b4394f20b83d6155f4
+    layerID: 7
+    mosaicPosition: {x: 182, y: 345}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Pickaxe)
+    spriteName: (Pickaxe)
+    isGroup: 0
+    parentIndex: 17
+    spriteID: e3612010a8d133243b318e1c53bfc954
+    layerID: 9
+    mosaicPosition: {x: 182, y: 289}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Long axe
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: c722b864f5c695a47a63b4096ce96f93
+    layerID: 37
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Long axe
+    spriteName: Long axe
+    isGroup: 0
+    parentIndex: 20
+    spriteID: 97500e46aa00dba44a6bbc0c3b1135ab
+    layerID: 40
+    mosaicPosition: {x: 113, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Long axe)
+    spriteName: (Long axe)
+    isGroup: 0
+    parentIndex: 20
+    spriteID: 9104f933dc271974189c900535364bfb
+    layerID: 41
+    mosaicPosition: {x: 4, y: 340}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: War ax
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: a5ae1bb52d2dc83438ec1a9e1745db3c
+    layerID: 45
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: War ax
+    spriteName: War ax
+    isGroup: 0
+    parentIndex: 23
+    spriteID: 12a451bbf94d7aa4aa956445b8aed8ed
+    layerID: 46
+    mosaicPosition: {x: 4, y: 264}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (War ax)
+    spriteName: (War ax)
+    isGroup: 0
+    parentIndex: 23
+    spriteID: ee56221b551265a4ea90e223e4ed755f
+    layerID: 47
+    mosaicPosition: {x: 4, y: 186}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Saw
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 84153a375cf5fed448bf8f12c9bcf574
+    layerID: 64
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Shield/Ax
+    spriteName: 
+    isGroup: 1
+    parentIndex: 26
+    spriteID: 23afd1a369131b14dbc5a5f87a6c28e3
+    layerID: 48
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Shield/Ax
+    spriteName: Shield/Ax
+    isGroup: 0
+    parentIndex: 27
+    spriteID: dfb68dce62454094ea53a77dee1e8071
+    layerID: 50
+    mosaicPosition: {x: 4, y: 96}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Shield/Ax)
+    spriteName: (Shield/Ax)
+    isGroup: 0
+    parentIndex: 27
+    spriteID: 34aec8a1642e86345a1940c8b5d6dace
+    layerID: 56
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Saw)
+    spriteName: 
+    isGroup: 0
+    parentIndex: 26
+    spriteID: a66f541bd54229b43a992f4c7e995969
+    layerID: 69
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Saw
+    spriteName: 
+    isGroup: 0
+    parentIndex: 26
+    spriteID: 4b70d973fe1506d48a12f504ff6c5ae4
+    layerID: 68
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Bow
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: e64444d670db2794c9b76d4532d2dce7
+    layerID: 60
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Bow
+    spriteName: Bow
+    isGroup: 0
+    parentIndex: 32
+    spriteID: c08fc66252b187a429c45d99e5e0bbd9
+    layerID: 62
+    mosaicPosition: {x: 145, y: 328}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Bow)
+    spriteName: (Bow)
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 446680d7b61924644866101235c7daf6
+    layerID: 63
+    mosaicPosition: {x: 113, y: 328}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Short axe
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 86d459be05f611c4cb823d7c98cbb010
+    layerID: 16
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: (Short axe)
+    spriteName: 
+    isGroup: 0
+    parentIndex: 35
+    spriteID: c799f013195da5347bfed70c6cb2d2c7
+    layerID: 6
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Short axe)
+    spriteName: 
+    isGroup: 0
+    parentIndex: 35
+    spriteID: 815affb58b1bdca40aeba5f9da39ce52
+    layerID: 4
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Layer 1
+    spriteName: 
+    isGroup: 0
+    parentIndex: -1
+    spriteID: aef5021aedcf05d45b065c4fb9eb3765
+    layerID: 82
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  mosaicPSDLayers: []
+  rigPSDLayers:
+  - name: Hammer/Saw
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 6f87ba8563562b342980505c5077b727
+    layerID: 71
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: (Hammer/Saw)
+    spriteName: (Hammer/Saw)
+    isGroup: 0
+    parentIndex: 0
+    spriteID: fd8cd658f2955e840a7d625be5f431e0
+    layerID: 81
+    mosaicPosition: {x: 4, y: 406}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Hammer/Saw
+    spriteName: Hammer/Saw
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 719c63b05668ad046b144c4b351fd6b5
+    layerID: 80
+    mosaicPosition: {x: 182, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shield
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 425ab8686cc32204c8aad5305516741b
+    layerID: 24
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: (Shield with simbol)
+    spriteName: (Shield with simbol)
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 62465c0e4404f5942aae87b0e5cc1d35
+    layerID: 35
+    mosaicPosition: {x: 113, y: 68}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shield with simbol
+    spriteName: Shield with simbol
+    isGroup: 0
+    parentIndex: 3
+    spriteID: b6c2ad32a7bb69c4c8f148edd61e8c89
+    layerID: 34
+    mosaicPosition: {x: 113, y: 200}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Shield without simbol)
+    spriteName: (Shield without simbol)
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 1ed983324d7bc374eb86054cfe8a0909
+    layerID: 36
+    mosaicPosition: {x: 113, y: 134}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Shield without simbol
+    spriteName: Shield without simbol
+    isGroup: 0
+    parentIndex: 3
+    spriteID: 7c145d525fcd78742adddbc469f8f8a0
+    layerID: 28
+    mosaicPosition: {x: 113, y: 264}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Hammer
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 58cce1aade92e8d45975d09f39df2216
+    layerID: 22
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: (Hammer)
+    spriteName: (Hammer)
+    isGroup: 0
+    parentIndex: 8
+    spriteID: a8fc007fc478a11428010807093e2853
+    layerID: 15
+    mosaicPosition: {x: 182, y: 119}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Hammer
+    spriteName: Hammer
+    isGroup: 0
+    parentIndex: 8
+    spriteID: ee2f7b7fa4a75c445b39783458801c92
+    layerID: 14
+    mosaicPosition: {x: 182, y: 177}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Hammer 2
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 6ce6a92230d54904c8f60a6a87203451
+    layerID: 75
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: (Hammer 2)
+    spriteName: (Hammer 2)
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 059b16ca204447442a95136023697c6c
+    layerID: 79
+    mosaicPosition: {x: 182, y: 233}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Hammer
+    spriteName: Hammer_1
+    isGroup: 0
+    parentIndex: 11
+    spriteID: 3f18236a4cfa0ff4a9f71b0136f4d42b
+    layerID: 78
+    mosaicPosition: {x: 182, y: 400}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Pickaxe/Axe
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 850d3185e00dc7a46951c89841c638c1
+    layerID: 20
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: (Pickaxe/Axe)
+    spriteName: (Pickaxe/Axe)
+    isGroup: 0
+    parentIndex: 14
+    spriteID: 97ec1253836712e49b0cca2c6c61c031
+    layerID: 12
+    mosaicPosition: {x: 113, y: 454}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Pickaxe/Axe
+    spriteName: Pickaxe/Axe
+    isGroup: 0
+    parentIndex: 14
+    spriteID: 6f78ded500a1f344c8817279a6762047
+    layerID: 10
+    mosaicPosition: {x: 182, y: 64}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Pickaxe
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: d21193efc97cbf5499eeb4601d9f1ce8
+    layerID: 18
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Pickaxe
+    spriteName: Pickaxe
+    isGroup: 0
+    parentIndex: 17
+    spriteID: ad661b049aa6a4b4394f20b83d6155f4
+    layerID: 7
+    mosaicPosition: {x: 182, y: 345}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Pickaxe)
+    spriteName: (Pickaxe)
+    isGroup: 0
+    parentIndex: 17
+    spriteID: e3612010a8d133243b318e1c53bfc954
+    layerID: 9
+    mosaicPosition: {x: 182, y: 289}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Long axe
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: c722b864f5c695a47a63b4096ce96f93
+    layerID: 37
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Long axe
+    spriteName: Long axe
+    isGroup: 0
+    parentIndex: 20
+    spriteID: 97500e46aa00dba44a6bbc0c3b1135ab
+    layerID: 40
+    mosaicPosition: {x: 113, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Long axe)
+    spriteName: (Long axe)
+    isGroup: 0
+    parentIndex: 20
+    spriteID: 9104f933dc271974189c900535364bfb
+    layerID: 41
+    mosaicPosition: {x: 4, y: 340}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: War ax
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: a5ae1bb52d2dc83438ec1a9e1745db3c
+    layerID: 45
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: War ax
+    spriteName: War ax
+    isGroup: 0
+    parentIndex: 23
+    spriteID: 12a451bbf94d7aa4aa956445b8aed8ed
+    layerID: 46
+    mosaicPosition: {x: 4, y: 264}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (War ax)
+    spriteName: (War ax)
+    isGroup: 0
+    parentIndex: 23
+    spriteID: ee56221b551265a4ea90e223e4ed755f
+    layerID: 47
+    mosaicPosition: {x: 4, y: 186}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Saw
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 84153a375cf5fed448bf8f12c9bcf574
+    layerID: 64
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Shield/Ax
+    spriteName: 
+    isGroup: 1
+    parentIndex: 26
+    spriteID: 23afd1a369131b14dbc5a5f87a6c28e3
+    layerID: 48
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Shield/Ax
+    spriteName: Shield/Ax
+    isGroup: 0
+    parentIndex: 27
+    spriteID: dfb68dce62454094ea53a77dee1e8071
+    layerID: 50
+    mosaicPosition: {x: 4, y: 96}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Shield/Ax)
+    spriteName: (Shield/Ax)
+    isGroup: 0
+    parentIndex: 27
+    spriteID: 34aec8a1642e86345a1940c8b5d6dace
+    layerID: 56
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Saw)
+    spriteName: 
+    isGroup: 0
+    parentIndex: 26
+    spriteID: a66f541bd54229b43a992f4c7e995969
+    layerID: 69
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Saw
+    spriteName: 
+    isGroup: 0
+    parentIndex: 26
+    spriteID: 4b70d973fe1506d48a12f504ff6c5ae4
+    layerID: 68
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Bow
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: e64444d670db2794c9b76d4532d2dce7
+    layerID: 60
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Bow
+    spriteName: Bow
+    isGroup: 0
+    parentIndex: 32
+    spriteID: c08fc66252b187a429c45d99e5e0bbd9
+    layerID: 62
+    mosaicPosition: {x: 145, y: 328}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: (Bow)
+    spriteName: (Bow)
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 446680d7b61924644866101235c7daf6
+    layerID: 63
+    mosaicPosition: {x: 113, y: 328}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Short axe
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 86d459be05f611c4cb823d7c98cbb010
+    layerID: 16
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: (Short axe)
+    spriteName: 
+    isGroup: 0
+    parentIndex: 35
+    spriteID: c799f013195da5347bfed70c6cb2d2c7
+    layerID: 6
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Short axe)
+    spriteName: 
+    isGroup: 0
+    parentIndex: 35
+    spriteID: 815affb58b1bdca40aeba5f9da39ce52
+    layerID: 4
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Layer 1
+    spriteName: 
+    isGroup: 0
+    parentIndex: -1
+    spriteID: aef5021aedcf05d45b065c4fb9eb3765
+    layerID: 82
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: Icons Texture
+  prefabAssetName: Icons Prefab
+  spriteLibAssetName: Icons Sprite Lib
+  skeletonAssetName: 
+  secondarySpriteTextures: []

@@ -122,9 +122,10 @@ Slavic-Lands/
 ├─ _Parked/                kod za kasnije faze (van Unity-ja)
 └─ Slavic Lands/           Unity projekat
    └─ Assets/
+      ├─ _Production/      art, animacije, muzika, zvuci i fontovi preneti iz starog projekta (još nisu povezani sa svim entitetima)
       ├─ Data/             ScriptableObject asseti (entiteti, resursi, itemi, prodavnice, ekonomija, dijalozi)
       ├─ Prefabs/          igrač, životinje, mobovi, selo, tamnica, UI
-      ├─ Resources/        Audio/SoundLibrary (prazan slot = sintetizovani zvuk), Shrines/, Bestiary/
+      ├─ Resources/        Audio/SoundLibrary (prazan slot = sintetizovani zvuk; muzika i deo zvukova su pravi klipovi iz `_Production`), Shrines/, Bestiary/
       ├─ Scenes/           Village.unity (jedina scena: selo, šuma, tamnica)
       ├─ Settings/         Input System, URP
       └─ Scripts/

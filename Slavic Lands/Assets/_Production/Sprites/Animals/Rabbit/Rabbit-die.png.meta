@@ -1,0 +1,552 @@
+fileFormatVersion: 2
+guid: 24e15c7a71365c545891c9bf12805b96
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6870658262839159232
+    second: Rabbit_die_0
+  - first:
+      213: -4205065524762440220
+    second: Rabbit_die_1
+  - first:
+      213: 1368174484561711891
+    second: Rabbit_die_2
+  - first:
+      213: 4896775382194372816
+    second: Rabbit_die_3
+  - first:
+      213: 8472014866885645653
+    second: Rabbit_die_4
+  - first:
+      213: 2863674794180210030
+    second: Rabbit_die_5
+  - first:
+      213: 9210778760220672604
+    second: Rabbit_die_6
+  - first:
+      213: -5537650248196807385
+    second: Rabbit_die_7
+  - first:
+      213: -8740712984296517645
+    second: Rabbit_die_8
+  - first:
+      213: 6047137841799689010
+    second: Rabbit_die_9
+  - first:
+      213: 5950066378507043959
+    second: Rabbit_die_10
+  - first:
+      213: 8688707070222521326
+    second: Rabbit_die_11
+  - first:
+      213: -4102865655732050802
+    second: Rabbit_die_12
+  - first:
+      213: -384399518296802768
+    second: Rabbit_die_13
+  - first:
+      213: -8049701741485139512
+    second: Rabbit_die_14
+  - first:
+      213: 8917614213916994210
+    second: Rabbit_die_15
+  - first:
+      213: 4969648455964253764
+    second: Rabbit_die_16
+  - first:
+      213: -6710290720713690912
+    second: Rabbit_die_17
+  - first:
+      213: -8583890025453839990
+    second: Rabbit_die_18
+  - first:
+      213: 8166179575711735762
+    second: Rabbit_die_19
+  - first:
+      213: 5558872926749284826
+    second: Rabbit_die_20
+  - first:
+      213: -5438629571224395434
+    second: Rabbit_die_21
+  - first:
+      213: 7088417814497961689
+    second: Rabbit_die_22
+  - first:
+      213: -5906522593503891230
+    second: Rabbit_die_23
+  - first:
+      213: 8668751569991162206
+    second: Rabbit_die_24
+  - first:
+      213: -9193610536779533796
+    second: Rabbit_die_25
+  - first:
+      213: 4549205981101982023
+    second: Rabbit_die_26
+  - first:
+      213: 8033590787724687121
+    second: Rabbit-die_0
+  - first:
+      213: 5418372988927008821
+    second: Rabbit-die_1
+  - first:
+      213: 8587666801084443450
+    second: Rabbit-die_2
+  - first:
+      213: -4922204639478285177
+    second: Rabbit-die_3
+  - first:
+      213: 7207528230801462213
+    second: Rabbit-die_4
+  - first:
+      213: 757411002777688757
+    second: Rabbit-die_5
+  - first:
+      213: -9152440994627786441
+    second: Rabbit-die_6
+  - first:
+      213: 3983423111999098590
+    second: Rabbit-die_7
+  - first:
+      213: 2189219333571560524
+    second: Rabbit-die_8
+  - first:
+      213: -6530711919874886569
+    second: Rabbit-die_9
+  - first:
+      213: -3442327868817165270
+    second: Rabbit-die_10
+  - first:
+      213: -5957713160985451477
+    second: Rabbit-die_11
+  - first:
+      213: -443303197216292316
+    second: Rabbit-die_0
+  - first:
+      213: -6674695837676778002
+    second: Rabbit-die_1
+  - first:
+      213: -1606509334815927714
+    second: Rabbit-die_2
+  - first:
+      213: 2991549629905737356
+    second: Rabbit-die_3
+  - first:
+      213: 6032827382196716060
+    second: Rabbit-die_4
+  - first:
+      213: 8475318835245755362
+    second: Rabbit-die_5
+  - first:
+      213: 2848221041358832067
+    second: Rabbit-die_6
+  - first:
+      213: 3251292502588733908
+    second: Rabbit-die_7
+  - first:
+      213: 4045611302390495581
+    second: Rabbit-die_8
+  - first:
+      213: 296773771990899952
+    second: Rabbit-die_9
+  - first:
+      213: 3574863063529101838
+    second: Rabbit-die_10
+  - first:
+      213: -5835900933222068566
+    second: Rabbit-die_11
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 42
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rabbit-die_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 175
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 422c022471219d9f0800000000000000
+      internalID: 8033590787724687121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 175
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eed4f7bef77be53a0800000000000000
+      internalID: 5418372988927008821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 175
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5292f9854884b9e0800000000000000
+      internalID: 8587666801084443450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 175
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c869b7ad98e148920800000000000000
+      internalID: -4922204639478285177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 175
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c12c5137a88e8b350800000000000000
+      internalID: 7207528230801462213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 94
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eb200593916e9570800000000000000
+      internalID: 757411002777688757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_6
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 94
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c18cf352f9e68720800000000000000
+      internalID: -9152440994627786441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_7
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 94
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d931b51e49ee1d20800000000000000
+      internalID: 3983423111999098590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_8
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 94
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d597a428b06e42830800000000000000
+      internalID: 2189219333571560524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_9
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 94
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fc9b2a5c2a5e1400800000000000000
+      internalID: -6530711919874886569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 13
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0a115e04077c9130800000000000000
+      internalID: -3442327868817165270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-die_11
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 13
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aae8dea6507b20fa0800000000000000
+      internalID: -5957713160985451477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Rabbit-die_4: 7207528230801462213
+      Rabbit-die_0: 8033590787724687121
+      Rabbit-die_8: 2189219333571560524
+      Rabbit-die_7: 3983423111999098590
+      Rabbit-die_11: -5957713160985451477
+      Rabbit-die_3: -4922204639478285177
+      Rabbit-die_9: -6530711919874886569
+      Rabbit-die_10: -3442327868817165270
+      Rabbit-die_2: 8587666801084443450
+      Rabbit-die_6: -9152440994627786441
+      Rabbit-die_5: 757411002777688757
+      Rabbit-die_1: 5418372988927008821
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

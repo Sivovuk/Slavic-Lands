@@ -1,0 +1,667 @@
+fileFormatVersion: 2
+guid: 5bc69f73db8a2c143840ea922253b1a0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6020315338915349507
+    second: Rabbit-eat_0
+  - first:
+      213: 4397584058958122978
+    second: Rabbit-eat_1
+  - first:
+      213: 62280815366524220
+    second: Rabbit-eat_2
+  - first:
+      213: -1854005395918406364
+    second: Rabbit-eat_3
+  - first:
+      213: -4705224336123170313
+    second: Rabbit-eat_4
+  - first:
+      213: 2538468663052086755
+    second: Rabbit-eat_5
+  - first:
+      213: -6579052317467802947
+    second: Rabbit-eat_6
+  - first:
+      213: -8702861567792532585
+    second: Rabbit-eat_7
+  - first:
+      213: -4332845752321668352
+    second: Rabbit-eat_8
+  - first:
+      213: -1517420932447289048
+    second: Rabbit-eat_9
+  - first:
+      213: -3103306491733666570
+    second: Rabbit-eat_10
+  - first:
+      213: -5936232278867166173
+    second: Rabbit-eat_11
+  - first:
+      213: -2910244041089741394
+    second: Rabbit-eat_12
+  - first:
+      213: 3520940289620943964
+    second: Rabbit-eat_13
+  - first:
+      213: 3084955211146267023
+    second: Rabbit-eat_14
+  - first:
+      213: 3753418714373743730
+    second: Rabbit-eat_15
+  - first:
+      213: -4299023439185297908
+    second: Rabbit-eat_16
+  - first:
+      213: 7300854888282971452
+    second: Rabbit-eat_17
+  - first:
+      213: -1344295340581500287
+    second: Rabbit-eat_18
+  - first:
+      213: -3374447923327730301
+    second: Rabbit-eat_0
+  - first:
+      213: -9074404079112187884
+    second: Rabbit-eat_1
+  - first:
+      213: 7572048852770305056
+    second: Rabbit-eat_2
+  - first:
+      213: -1755829753160073817
+    second: Rabbit-eat_3
+  - first:
+      213: 2658397294361785258
+    second: Rabbit-eat_4
+  - first:
+      213: 5296158402706379380
+    second: Rabbit-eat_5
+  - first:
+      213: -2913357833930813353
+    second: Rabbit-eat_6
+  - first:
+      213: 5834265954310509279
+    second: Rabbit-eat_7
+  - first:
+      213: -7193141980675207562
+    second: Rabbit-eat_8
+  - first:
+      213: -1956888142441076932
+    second: Rabbit-eat_9
+  - first:
+      213: -6637855227158335198
+    second: Rabbit-eat_10
+  - first:
+      213: -9110101284547002334
+    second: Rabbit-eat_11
+  - first:
+      213: -1574248339782685137
+    second: Rabbit-eat_12
+  - first:
+      213: 6187745425639963802
+    second: Rabbit-eat_13
+  - first:
+      213: 7284305310519373779
+    second: Rabbit-eat_14
+  - first:
+      213: 179160141538358440
+    second: Rabbit-eat_15
+  - first:
+      213: 2384665923507547305
+    second: Rabbit-eat_16
+  - first:
+      213: 5851995002456418754
+    second: Rabbit-eat_17
+  - first:
+      213: 6140439480375440302
+    second: Rabbit-eat_18
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 42
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rabbit-eat_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 431
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38dfef80e7d8b21d0800000000000000
+      internalID: 6020315338915349507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 431
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 410992c719d311280800000000000000
+      internalID: 4397584058958122978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 431
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 024374b2052551960800000000000000
+      internalID: 62280815366524220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 431
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7adf4dc642a02a7e0800000000000000
+      internalID: -1854005395918406364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 431
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa33b42214684e420800000000000000
+      internalID: -4705224336123170313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 350
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 472938bc10cbf7940800000000000000
+      internalID: 2538468663052086755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_6
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 350
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 750d3f45c7ca197d0800000000000000
+      internalID: -6579052317467802947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_7
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 350
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd255d369f977f050800000000000000
+      internalID: -8702861567792532585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_8
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 350
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67e87eeba73dc2c90800000000000000
+      internalID: -4332845752321668352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_9
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 350
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3720ac3a9cb7d4e0800000000000000
+      internalID: -1517420932447289048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 269
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 221f1caf6d991e3a0800000000000000
+      internalID: -3103306491733666570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_11
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 269
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2200fba262b629180800000000000000
+      internalID: -5936232278867166173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_12
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 269
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2e2107c975272ae0800000000000000
+      internalID: -2910244041089741394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_13
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 269
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9c71d73ea94fd550800000000000000
+      internalID: 3520940289620943964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_14
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 269
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dfaff4061d071560800000000000000
+      internalID: 3084955211146267023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 188
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a47d4213318c7200800000000000000
+      internalID: 3753418714373743730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_16
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 188
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ac65aed509081120800000000000000
+      internalID: -4299023439185297908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_17
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 188
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c9a6c41376763150800000000000000
+      internalID: 7300854888282971452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rabbit-eat_18
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 188
+        width: 100
+        height: 81
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea3ff888c29373550800000000000000
+      internalID: -1344295340581500287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Rabbit-eat_4: -4705224336123170313
+      Rabbit-eat_5: 2538468663052086755
+      Rabbit-eat_10: -3103306491733666570
+      Rabbit-eat_3: -1854005395918406364
+      Rabbit-eat_8: -4332845752321668352
+      Rabbit-eat_17: 7300854888282971452
+      Rabbit-eat_18: -1344295340581500287
+      Rabbit-eat_1: 4397584058958122978
+      Rabbit-eat_7: -8702861567792532585
+      Rabbit-eat_12: -2910244041089741394
+      Rabbit-eat_9: -1517420932447289048
+      Rabbit-eat_13: 3520940289620943964
+      Rabbit-eat_16: -4299023439185297908
+      Rabbit-eat_15: 3753418714373743730
+      Rabbit-eat_6: -6579052317467802947
+      Rabbit-eat_2: 62280815366524220
+      Rabbit-eat_0: 6020315338915349507
+      Rabbit-eat_14: 3084955211146267023
+      Rabbit-eat_11: -5936232278867166173
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

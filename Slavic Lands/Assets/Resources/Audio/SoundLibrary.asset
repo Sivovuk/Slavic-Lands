@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47d13e2a6f8b2474694b8dccd5cc19e6, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: 
+  Sfx:
+  - Id: 0
+    Clips:
+    - {fileID: 8300000, guid: a3468721f09d2b14082900e25281317a, type: 3}
+    Volume: 0.7
+    PitchVariance: 0.08
+  - Id: 2
+    Clips:
+    - {fileID: 8300000, guid: 74e2bf5514df2f94e97ca536b4687dee, type: 3}
+    Volume: 0.8
+    PitchVariance: 0.08
+  - Id: 7
+    Clips:
+    - {fileID: 8300000, guid: 998c05683bba45b4a82ba7a6355e1ad9, type: 3}
+    Volume: 0.7
+    PitchVariance: 0.08
+  - Id: 13
+    Clips:
+    - {fileID: 8300000, guid: d6a28ae3c895a78458e630a8f3006df2, type: 3}
+    Volume: 0.6
+    PitchVariance: 0.08
+  - Id: 12
+    Clips:
+    - {fileID: 8300000, guid: 7116e516e7d27044097460aee2edb4b1, type: 3}
+    Volume: 0.8
+    PitchVariance: 0.08
+  Cries: []
+  Music:
+  - Track: 1
+    Clip: {fileID: 8300000, guid: afcab2a12e092524190a1e2bccd46d0b, type: 3}
+    Volume: 0.5
+  - Track: 2
+    Clip: {fileID: 8300000, guid: 4ca5c65fd9d510842bb7fa70083b693b, type: 3}
+    Volume: 0.5
+  - Track: 3
+    Clip: {fileID: 8300000, guid: 53406e4530f20f449a8baf108a81c4fc, type: 3}
+    Volume: 0.5
+  - Track: 4
+    Clip: {fileID: 8300000, guid: 74cd62b8ecb35464a9dd28ebcb7dbcd5, type: 3}
+    Volume: 0.5
+  Ambience:
+  - Id: 3
+    Clip: {fileID: 8300000, guid: 4fd0ec8abb662e947981b283757ed4f4, type: 3}
+    Volume: 0.5

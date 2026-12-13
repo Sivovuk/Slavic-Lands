@@ -1,0 +1,3805 @@
+fileFormatVersion: 2
+guid: 482b170ae7c4e3343a7d241491dc8934
+ScriptedImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2667589067915142571
+    second: Stones_0
+  - first:
+      213: 6898035379108858973
+    second: Stones_1
+  - first:
+      213: -8868248462342347919
+    second: Stones_2
+  - first:
+      213: -1605707320451941170
+    second: Stones_3
+  - first:
+      213: -8493071338603864884
+    second: Stones_4
+  - first:
+      213: 7747454605161465366
+    second: Stones_5
+  - first:
+      213: -5681067627176997163
+    second: Stones_6
+  - first:
+      213: -380787975181734724
+    second: Stones_7
+  - first:
+      213: -3421976813228421599
+    second: Stones_8
+  - first:
+      213: -2001126191710807234
+    second: Stones_9
+  - first:
+      213: 7346228064021348092
+    second: Stones_10
+  - first:
+      213: -2777294020172681479
+    second: Stones_11
+  - first:
+      213: 2984858500509702482
+    second: Stones_12
+  - first:
+      213: 1039436432919645745
+    second: Stones_13
+  - first:
+      213: -4716070987222481008
+    second: Stones_14
+  - first:
+      213: 4672593623024293921
+    second: Stones_15
+  - first:
+      213: -3669104876399100523
+    second: Stones_16
+  - first:
+      213: 615216402626070932
+    second: Stones_17
+  - first:
+      213: 466620905214957166
+    second: Stones_18
+  - first:
+      213: -8086065000658564810
+    second: Stones_19
+  - first:
+      213: 531676467267067523
+    second: Stones_20
+  - first:
+      213: -8195458840382423323
+    second: Stones_21
+  - first:
+      213: 6464228488880048002
+    second: Stones_22
+  - first:
+      213: -4895059879599606733
+    second: Stones_23
+  - first:
+      213: -6524324279296331823
+    second: Stones_24
+  - first:
+      213: 8072695857689634873
+    second: Stones_25
+  - first:
+      213: -4830381161919784990
+    second: Stones_26
+  - first:
+      213: 3546556115807561561
+    second: Stones_27
+  - first:
+      213: 2960258041326780116
+    second: Stones_28
+  - first:
+      213: -8688753520334904954
+    second: Stones_29
+  - first:
+      213: -1374767437777007748
+    second: Stones_30
+  - first:
+      213: 2746442618971984481
+    second: Stones_31
+  - first:
+      213: -535996807198893837
+    second: Stones_32
+  - first:
+      213: -5426386837664553263
+    second: Stones_33
+  - first:
+      213: -1710307226120384128
+    second: Stones_34
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 1
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 7
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 32
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: Stones_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 32
+      height: 32
+    spriteID: 8e51c5bcf446ddf4089f15e9c532b01f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: Stone 1 frame 7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 130
+      width: 32
+      height: 14
+    spriteID: 6d8cc5de7a0ba954a8fd29249ebb3ba4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 130}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 1 frame 6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 57
+      width: 32
+      height: 17
+    spriteID: 81d67c1727e2d9247a4009dac52b9f8f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 57}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 1 frame 5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 4
+      width: 32
+      height: 19
+    spriteID: afd68dffa4f37f04cb3646f00c065d79
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 4}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 1 frame 4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 132
+      width: 31
+      height: 23
+    spriteID: 2500623393e27ec4093909baa2c82b60
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 132}
+    spritePosition: {x: 1, y: 0}
+  - name: Stone 1 frame 3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 39
+      width: 29
+      height: 24
+    spriteID: 27228260c69fb504b9b2aa5a62e81a75
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 39}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 1 frame 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 71
+      width: 29
+      height: 24
+    spriteID: 03f4b2d121ce2a94faa3688e97e34993
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 71}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 1 frame 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 103
+      width: 29
+      height: 24
+    spriteID: 70c614b65da42fe4f95e14003bb765bc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 103}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 232
+      width: 29
+      height: 19
+    spriteID: dd88212e04064a44e82791ee0c81fc77
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 232}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 135
+      width: 29
+      height: 24
+    spriteID: 6a2bb22efef56ef46b343bc714b8d0e7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 135}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 4
+      width: 29
+      height: 27
+    spriteID: 038280c48192aa64d84ef82544790a55
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 4}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 29
+      height: 30
+    spriteID: 895830662a7209f4b88c5b9fed535e06
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 42
+      width: 29
+      height: 30
+    spriteID: 0036c15ccab8ca649aa004655f95a937
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 42}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 80
+      width: 29
+      height: 30
+    spriteID: ab903f57622b12d4e86111444ea5af2a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 80}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 118
+      width: 29
+      height: 30
+    spriteID: 4e5d2d0c7149a324b8fbcdcaeefe6bc6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 118}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 3 frame 7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 221
+      width: 26
+      height: 10
+    spriteID: 7872506ac01a53048921c35514a16cd6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 221}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 199
+      width: 28
+      height: 14
+    spriteID: e83c5394d7659744dad2c707be277a8d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 199}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 167
+      width: 27
+      height: 24
+    spriteID: abf27a776080890458782e32f6e2cec7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 167}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 156
+      width: 27
+      height: 30
+    spriteID: df25aaf43237adb49819200893a233fc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 156}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 194
+      width: 27
+      height: 30
+    spriteID: c420176dc5b60c84abd4e47d8a21c015
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 194}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 41
+      y: 4
+      width: 27
+      height: 30
+    spriteID: 7a2ca235b8428534a92e6bb287c798dc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 41, y: 4}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 41
+      y: 42
+      width: 27
+      height: 30
+    spriteID: 398b531cb4ed51f4f8e5aedcd8061bda
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 41, y: 42}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 4 frame 7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 174
+      width: 32
+      height: 12
+    spriteID: c99abd3dc0dd53f40947b7114c016d36
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 174}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 82
+      width: 32
+      height: 16
+    spriteID: 4fe529d9fa6619a43a965b24a4f2480d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 82}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 31
+      width: 32
+      height: 18
+    spriteID: 55458fbdaedd36247af5c34e6b820965
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 31}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 4
+      width: 32
+      height: 24
+    spriteID: 402df89a6b255ad4493075e25880a301
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 4}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 36
+      width: 32
+      height: 24
+    spriteID: d839162a41f04c645b8483445f120146
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 36}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 68
+      width: 32
+      height: 24
+    spriteID: 5a7d2661b42dca543bf8c30956b85ebb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 68}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 100
+      width: 32
+      height: 24
+    spriteID: cc28b7b989dca5c4189556c1755e424c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 100}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 194
+      width: 31
+      height: 10
+    spriteID: 98f005c17969bca42b91d92ed57461aa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 194}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 152
+      width: 32
+      height: 14
+    spriteID: f3681921a06fc6a409b7b83290b79250
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 152}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 106
+      width: 32
+      height: 16
+    spriteID: 0b062c3848d797e4facd189b5b7c786e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 106}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 163
+      width: 32
+      height: 22
+    spriteID: 26c7b557fc8d210488aa43984fa2be31
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 163}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 193
+      width: 32
+      height: 22
+    spriteID: dfecd48050caa0e4580f263d546e74ec
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 193}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 223
+      width: 32
+      height: 22
+    spriteID: 7057632ecc6dfd744a46e10aee09449d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 223}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 153
+      y: 4
+      width: 31
+      height: 22
+    spriteID: 56697dd70fd6dfa4fab4b49bdc59f4fa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 153, y: 4}
+    spritePosition: {x: 0, y: 0}
+  spriteImportData:
+  - name: Stones_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 32
+      height: 32
+    spriteID: 8e51c5bcf446ddf4089f15e9c532b01f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  rigSpriteImportData:
+  - name: Stone 1 frame 7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 130
+      width: 32
+      height: 14
+    spriteID: 6d8cc5de7a0ba954a8fd29249ebb3ba4
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 130}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 1 frame 6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 57
+      width: 32
+      height: 17
+    spriteID: 81d67c1727e2d9247a4009dac52b9f8f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 57}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 1 frame 5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 4
+      width: 32
+      height: 19
+    spriteID: afd68dffa4f37f04cb3646f00c065d79
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 4}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 1 frame 4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 132
+      width: 31
+      height: 23
+    spriteID: 2500623393e27ec4093909baa2c82b60
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 132}
+    spritePosition: {x: 1, y: 0}
+  - name: Stone 1 frame 3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 39
+      width: 29
+      height: 24
+    spriteID: 27228260c69fb504b9b2aa5a62e81a75
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 39}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 1 frame 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 71
+      width: 29
+      height: 24
+    spriteID: 03f4b2d121ce2a94faa3688e97e34993
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 71}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 1 frame 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 103
+      width: 29
+      height: 24
+    spriteID: 70c614b65da42fe4f95e14003bb765bc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 103}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 232
+      width: 29
+      height: 19
+    spriteID: dd88212e04064a44e82791ee0c81fc77
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 232}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 135
+      width: 29
+      height: 24
+    spriteID: 6a2bb22efef56ef46b343bc714b8d0e7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 135}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 4
+      width: 29
+      height: 27
+    spriteID: 038280c48192aa64d84ef82544790a55
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 4}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 29
+      height: 30
+    spriteID: 895830662a7209f4b88c5b9fed535e06
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 42
+      width: 29
+      height: 30
+    spriteID: 0036c15ccab8ca649aa004655f95a937
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 42}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 80
+      width: 29
+      height: 30
+    spriteID: ab903f57622b12d4e86111444ea5af2a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 80}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 2 frame 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 118
+      width: 29
+      height: 30
+    spriteID: 4e5d2d0c7149a324b8fbcdcaeefe6bc6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 118}
+    spritePosition: {x: 2, y: 0}
+  - name: Stone 3 frame 7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 221
+      width: 26
+      height: 10
+    spriteID: 7872506ac01a53048921c35514a16cd6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 221}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 199
+      width: 28
+      height: 14
+    spriteID: e83c5394d7659744dad2c707be277a8d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 199}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 167
+      width: 27
+      height: 24
+    spriteID: abf27a776080890458782e32f6e2cec7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 167}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 156
+      width: 27
+      height: 30
+    spriteID: df25aaf43237adb49819200893a233fc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 156}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 194
+      width: 27
+      height: 30
+    spriteID: c420176dc5b60c84abd4e47d8a21c015
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 194}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 41
+      y: 4
+      width: 27
+      height: 30
+    spriteID: 7a2ca235b8428534a92e6bb287c798dc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 41, y: 4}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 3 frame 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 41
+      y: 42
+      width: 27
+      height: 30
+    spriteID: 398b531cb4ed51f4f8e5aedcd8061bda
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 41, y: 42}
+    spritePosition: {x: 3, y: 0}
+  - name: Stone 4 frame 7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 174
+      width: 32
+      height: 12
+    spriteID: c99abd3dc0dd53f40947b7114c016d36
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 174}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 82
+      width: 32
+      height: 16
+    spriteID: 4fe529d9fa6619a43a965b24a4f2480d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 82}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 31
+      width: 32
+      height: 18
+    spriteID: 55458fbdaedd36247af5c34e6b820965
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 31}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 4
+      width: 32
+      height: 24
+    spriteID: 402df89a6b255ad4493075e25880a301
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 4}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 36
+      width: 32
+      height: 24
+    spriteID: d839162a41f04c645b8483445f120146
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 36}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 68
+      width: 32
+      height: 24
+    spriteID: 5a7d2661b42dca543bf8c30956b85ebb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 68}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 4 frame 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 100
+      width: 32
+      height: 24
+    spriteID: cc28b7b989dca5c4189556c1755e424c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 100}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 7
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 194
+      width: 31
+      height: 10
+    spriteID: 98f005c17969bca42b91d92ed57461aa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 194}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 6
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 152
+      width: 32
+      height: 14
+    spriteID: f3681921a06fc6a409b7b83290b79250
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 152}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 106
+      width: 32
+      height: 16
+    spriteID: 0b062c3848d797e4facd189b5b7c786e
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 106}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 163
+      width: 32
+      height: 22
+    spriteID: 26c7b557fc8d210488aa43984fa2be31
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 163}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 193
+      width: 32
+      height: 22
+    spriteID: dfecd48050caa0e4580f263d546e74ec
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 193}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 223
+      width: 32
+      height: 22
+    spriteID: 7057632ecc6dfd744a46e10aee09449d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 223}
+    spritePosition: {x: 0, y: 0}
+  - name: Stone 5 frame 1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 153
+      y: 4
+      width: 31
+      height: 22
+    spriteID: 56697dd70fd6dfa4fab4b49bdc59f4fa
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 153, y: 4}
+    spritePosition: {x: 0, y: 0}
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData:
+  - name: Stones_0
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 232
+      width: 29
+      height: 19
+    spriteID: ba52ccfaf1e250520800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 232}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_1
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 223
+      width: 32
+      height: 22
+    spriteID: d5c4cd341aebabf50800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 223}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_2
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 194
+      width: 27
+      height: 30
+    spriteID: 1732e2e6207ade480800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 194}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_3
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 221
+      width: 26
+      height: 10
+    spriteID: eccb73f03b167b9e0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 221}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_4
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 199
+      width: 28
+      height: 14
+    spriteID: ccc1772ad9c822a80800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 199}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_5
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 193
+      width: 32
+      height: 22
+    spriteID: 6160d166aec748b60800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 193}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_6
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 194
+      width: 31
+      height: 10
+    spriteID: 5dec429b71bc821b0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 194}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_7
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 156
+      width: 27
+      height: 30
+    spriteID: cbc6d84aa5b27baf0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 156}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_8
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 167
+      width: 27
+      height: 24
+    spriteID: 12e85e10832b280d0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 167}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_9
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 163
+      width: 32
+      height: 22
+    spriteID: e3bd850c4529a34e0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 163}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_10
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 174
+      width: 32
+      height: 12
+    spriteID: cfe7ff2908b03f560800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 174}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_11
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 135
+      width: 29
+      height: 24
+    spriteID: 9fe6acaadc11579d0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 135}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_12
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 132
+      width: 31
+      height: 23
+    spriteID: 2599fa3edf85c6920800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 132}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_13
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 152
+      width: 32
+      height: 14
+    spriteID: 13e46c6bde1dc6e00800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 152}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_14
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 118
+      width: 29
+      height: 30
+    spriteID: 09704178c662d8eb0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 118}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_15
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 130
+      width: 32
+      height: 14
+    spriteID: 1285e18c42368d040800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 130}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_16
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 80
+      width: 29
+      height: 30
+    spriteID: 59df39efd88b41dc0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 80}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_17
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 103
+      width: 29
+      height: 24
+    spriteID: 49945820f00b98800800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 103}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_18
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 100
+      width: 32
+      height: 24
+    spriteID: e66db14bd35c97600800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 100}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_19
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 106
+      width: 32
+      height: 16
+    spriteID: 639070549b688cf80800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 106}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_20
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 71
+      width: 29
+      height: 24
+    spriteID: 38e53e61ee4e06700800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 71}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_21
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 68
+      width: 32
+      height: 24
+    spriteID: 5eebba72b91e34e80800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 68}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_22
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 82
+      width: 32
+      height: 16
+    spriteID: 287c7aacf8d85b950800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 82}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_23
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 42
+      width: 29
+      height: 30
+    spriteID: 334f23289f0411cb0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 42}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_24
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 41
+      y: 42
+      width: 27
+      height: 30
+    spriteID: 1dfe515a2a1f475a0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 41, y: 42}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_25
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 39
+      width: 29
+      height: 24
+    spriteID: 938ab519c1af70070800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 39}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_26
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 36
+      width: 32
+      height: 24
+    spriteID: 2e7580afce907fcb0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 36}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_27
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 57
+      width: 32
+      height: 17
+    spriteID: 957e2b23ff5e73130800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 57}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_28
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 29
+      height: 30
+    spriteID: 4deb6c42103f41920800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_29
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 41
+      y: 4
+      width: 27
+      height: 30
+    spriteID: 681638f45b85b6780800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 41, y: 4}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_30
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 31
+      width: 32
+      height: 18
+    spriteID: c7b07869c48dbece0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 31}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_31
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 76
+      y: 4
+      width: 29
+      height: 27
+    spriteID: 16291dbb2035d1620800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 76, y: 4}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_32
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 4
+      width: 32
+      height: 24
+    spriteID: 3f89a226eb1cf88f0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 113, y: 4}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_33
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 153
+      y: 4
+      width: 31
+      height: 22
+    spriteID: 1d6262fdbe991b4b0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 153, y: 4}
+    spritePosition: {x: 0, y: 0}
+  - name: Stones_34
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 7
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 192
+      y: 4
+      width: 32
+      height: 19
+    spriteID: 0819f42b3a4c348e0800000000000000
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 192, y: 4}
+    spritePosition: {x: 0, y: 0}
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings:
+  - name: Default
+    overridden: 1
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 1
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 0
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 1
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: Stone 1
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 6462d3da40f0b064bb5e3afc0ae9c87e
+    layerID: 16
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 1 frame 7
+    spriteName: Stone 1 frame 7
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 6d8cc5de7a0ba954a8fd29249ebb3ba4
+    layerID: 14
+    mosaicPosition: {x: 192, y: 130}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 6
+    spriteName: Stone 1 frame 6
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 81d67c1727e2d9247a4009dac52b9f8f
+    layerID: 12
+    mosaicPosition: {x: 192, y: 57}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 5
+    spriteName: Stone 1 frame 5
+    isGroup: 0
+    parentIndex: 0
+    spriteID: afd68dffa4f37f04cb3646f00c065d79
+    layerID: 10
+    mosaicPosition: {x: 192, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 4
+    spriteName: Stone 1 frame 4
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 2500623393e27ec4093909baa2c82b60
+    layerID: 8
+    mosaicPosition: {x: 113, y: 132}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 3
+    spriteName: Stone 1 frame 3
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 27228260c69fb504b9b2aa5a62e81a75
+    layerID: 6
+    mosaicPosition: {x: 76, y: 39}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 2
+    spriteName: Stone 1 frame 2
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 03f4b2d121ce2a94faa3688e97e34993
+    layerID: 4
+    mosaicPosition: {x: 76, y: 71}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 1
+    spriteName: Stone 1 frame 1
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 70c614b65da42fe4f95e14003bb765bc
+    layerID: 2
+    mosaicPosition: {x: 76, y: 103}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 84633c4690f2d804c935c588ef1d3e67
+    layerID: 18
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 2 frame 7
+    spriteName: Stone 2 frame 7
+    isGroup: 0
+    parentIndex: 8
+    spriteID: dd88212e04064a44e82791ee0c81fc77
+    layerID: 33
+    mosaicPosition: {x: 4, y: 232}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 6
+    spriteName: Stone 2 frame 6
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 6a2bb22efef56ef46b343bc714b8d0e7
+    layerID: 31
+    mosaicPosition: {x: 76, y: 135}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 5
+    spriteName: Stone 2 frame 5
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 038280c48192aa64d84ef82544790a55
+    layerID: 29
+    mosaicPosition: {x: 76, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 4
+    spriteName: Stone 2 frame 4
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 895830662a7209f4b88c5b9fed535e06
+    layerID: 27
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 3
+    spriteName: Stone 2 frame 3
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 0036c15ccab8ca649aa004655f95a937
+    layerID: 25
+    mosaicPosition: {x: 4, y: 42}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 2
+    spriteName: Stone 2 frame 2
+    isGroup: 0
+    parentIndex: 8
+    spriteID: ab903f57622b12d4e86111444ea5af2a
+    layerID: 23
+    mosaicPosition: {x: 4, y: 80}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 1
+    spriteName: Stone 2 frame 1
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 4e5d2d0c7149a324b8fbcdcaeefe6bc6
+    layerID: 20
+    mosaicPosition: {x: 4, y: 118}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: a19583ddd495d2342a9f4294024b64dd
+    layerID: 35
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 3 frame 7
+    spriteName: Stone 3 frame 7
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 7872506ac01a53048921c35514a16cd6
+    layerID: 49
+    mosaicPosition: {x: 76, y: 221}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 6
+    spriteName: Stone 3 frame 6
+    isGroup: 0
+    parentIndex: 16
+    spriteID: e83c5394d7659744dad2c707be277a8d
+    layerID: 47
+    mosaicPosition: {x: 76, y: 199}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 5
+    spriteName: Stone 3 frame 5
+    isGroup: 0
+    parentIndex: 16
+    spriteID: abf27a776080890458782e32f6e2cec7
+    layerID: 45
+    mosaicPosition: {x: 76, y: 167}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 4
+    spriteName: Stone 3 frame 4
+    isGroup: 0
+    parentIndex: 16
+    spriteID: df25aaf43237adb49819200893a233fc
+    layerID: 43
+    mosaicPosition: {x: 4, y: 156}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 3
+    spriteName: Stone 3 frame 3
+    isGroup: 0
+    parentIndex: 16
+    spriteID: c420176dc5b60c84abd4e47d8a21c015
+    layerID: 41
+    mosaicPosition: {x: 4, y: 194}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 2
+    spriteName: Stone 3 frame 2
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 7a2ca235b8428534a92e6bb287c798dc
+    layerID: 39
+    mosaicPosition: {x: 41, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 1
+    spriteName: Stone 3 frame 1
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 398b531cb4ed51f4f8e5aedcd8061bda
+    layerID: 37
+    mosaicPosition: {x: 41, y: 42}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 19d74c35255bdce4db3117921a850e76
+    layerID: 51
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 4 frame 7
+    spriteName: Stone 4 frame 7
+    isGroup: 0
+    parentIndex: 24
+    spriteID: c99abd3dc0dd53f40947b7114c016d36
+    layerID: 65
+    mosaicPosition: {x: 192, y: 174}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 6
+    spriteName: Stone 4 frame 6
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 4fe529d9fa6619a43a965b24a4f2480d
+    layerID: 63
+    mosaicPosition: {x: 192, y: 82}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 5
+    spriteName: Stone 4 frame 5
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 55458fbdaedd36247af5c34e6b820965
+    layerID: 61
+    mosaicPosition: {x: 192, y: 31}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 4
+    spriteName: Stone 4 frame 4
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 402df89a6b255ad4493075e25880a301
+    layerID: 59
+    mosaicPosition: {x: 113, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 3
+    spriteName: Stone 4 frame 3
+    isGroup: 0
+    parentIndex: 24
+    spriteID: d839162a41f04c645b8483445f120146
+    layerID: 57
+    mosaicPosition: {x: 113, y: 36}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 2
+    spriteName: Stone 4 frame 2
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 5a7d2661b42dca543bf8c30956b85ebb
+    layerID: 55
+    mosaicPosition: {x: 113, y: 68}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 1
+    spriteName: Stone 4 frame 1
+    isGroup: 0
+    parentIndex: 24
+    spriteID: cc28b7b989dca5c4189556c1755e424c
+    layerID: 53
+    mosaicPosition: {x: 113, y: 100}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: fcd123806275195489bc2552483363cc
+    layerID: 67
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 5 frame 7
+    spriteName: Stone 5 frame 7
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 98f005c17969bca42b91d92ed57461aa
+    layerID: 81
+    mosaicPosition: {x: 192, y: 194}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 6
+    spriteName: Stone 5 frame 6
+    isGroup: 0
+    parentIndex: 32
+    spriteID: f3681921a06fc6a409b7b83290b79250
+    layerID: 79
+    mosaicPosition: {x: 192, y: 152}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 5
+    spriteName: Stone 5 frame 5
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 0b062c3848d797e4facd189b5b7c786e
+    layerID: 77
+    mosaicPosition: {x: 192, y: 106}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 4
+    spriteName: Stone 5 frame 4
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 26c7b557fc8d210488aa43984fa2be31
+    layerID: 75
+    mosaicPosition: {x: 113, y: 163}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 3
+    spriteName: Stone 5 frame 3
+    isGroup: 0
+    parentIndex: 32
+    spriteID: dfecd48050caa0e4580f263d546e74ec
+    layerID: 73
+    mosaicPosition: {x: 113, y: 193}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 2
+    spriteName: Stone 5 frame 2
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 7057632ecc6dfd744a46e10aee09449d
+    layerID: 71
+    mosaicPosition: {x: 113, y: 223}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 1
+    spriteName: Stone 5 frame 1
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 56697dd70fd6dfa4fab4b49bdc59f4fa
+    layerID: 69
+    mosaicPosition: {x: 153, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers:
+  - name: Stone 1
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 00000000000000000000000000000000
+    layerID: 16
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 1 frame 7
+    spriteName: Stone 1 frame 7
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 86ebdb332a000b24c9e21b08ccb21a47
+    layerID: 14
+    mosaicPosition: {x: 192, y: 130}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 1 frame 6
+    spriteName: Stone 1 frame 6
+    isGroup: 0
+    parentIndex: 0
+    spriteID: a5a036c848c5b9b4dab7ba32a708dc76
+    layerID: 12
+    mosaicPosition: {x: 192, y: 57}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 1 frame 5
+    spriteName: Stone 1 frame 5
+    isGroup: 0
+    parentIndex: 0
+    spriteID: ef29ecf494c678a4a882bd2741192d68
+    layerID: 10
+    mosaicPosition: {x: 192, y: 4}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 1 frame 4
+    spriteName: Stone 1 frame 4
+    isGroup: 0
+    parentIndex: 0
+    spriteID: c328ca53cb91187438c3570e81225b3f
+    layerID: 8
+    mosaicPosition: {x: 113, y: 132}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 1 frame 3
+    spriteName: Stone 1 frame 3
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 142e60528dda55f4db395f726f698eed
+    layerID: 6
+    mosaicPosition: {x: 76, y: 39}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 1 frame 2
+    spriteName: Stone 1 frame 2
+    isGroup: 0
+    parentIndex: 0
+    spriteID: b98085df68dacbd4086e86f21dd98385
+    layerID: 4
+    mosaicPosition: {x: 76, y: 71}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 1 frame 1
+    spriteName: Stone 1 frame 1
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 8f93f29690142fd41b7e026447a3719e
+    layerID: 2
+    mosaicPosition: {x: 76, y: 103}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 2
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 00000000000000000000000000000000
+    layerID: 18
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 2 frame 7
+    spriteName: Stone 2 frame 7
+    isGroup: 0
+    parentIndex: 8
+    spriteID: cf83d05897218d443ba660bd9598e736
+    layerID: 33
+    mosaicPosition: {x: 4, y: 232}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 2 frame 6
+    spriteName: Stone 2 frame 6
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 2cb957d4043991648a24078016014663
+    layerID: 31
+    mosaicPosition: {x: 76, y: 135}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 2 frame 5
+    spriteName: Stone 2 frame 5
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 2ff4bf2f4069e804fbccca80e51ed7af
+    layerID: 29
+    mosaicPosition: {x: 76, y: 4}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 2 frame 4
+    spriteName: Stone 2 frame 4
+    isGroup: 0
+    parentIndex: 8
+    spriteID: face9f93da325d045b7e4322ff3b73f1
+    layerID: 27
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 2 frame 3
+    spriteName: Stone 2 frame 3
+    isGroup: 0
+    parentIndex: 8
+    spriteID: d44d59168a4cdfd49b573f1bf7ca9658
+    layerID: 25
+    mosaicPosition: {x: 4, y: 42}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 2 frame 2
+    spriteName: Stone 2 frame 2
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 0655fa3ce2a3f944dac28b0e28b94877
+    layerID: 23
+    mosaicPosition: {x: 4, y: 80}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 2 frame 1
+    spriteName: Stone 2 frame 1
+    isGroup: 0
+    parentIndex: 8
+    spriteID: b71e057ccf695404eb8f13383f1736ee
+    layerID: 20
+    mosaicPosition: {x: 4, y: 118}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 3
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 00000000000000000000000000000000
+    layerID: 35
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 3 frame 7
+    spriteName: Stone 3 frame 7
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 1ae7c703de25c6d49a48fe59d49d44e7
+    layerID: 49
+    mosaicPosition: {x: 76, y: 221}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 3 frame 6
+    spriteName: Stone 3 frame 6
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 23c4f237e866a6e40b98486a9288240d
+    layerID: 47
+    mosaicPosition: {x: 76, y: 199}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 3 frame 5
+    spriteName: Stone 3 frame 5
+    isGroup: 0
+    parentIndex: 16
+    spriteID: cb66a8e975510694f9669a3e703b93d4
+    layerID: 45
+    mosaicPosition: {x: 76, y: 167}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 3 frame 4
+    spriteName: Stone 3 frame 4
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 75476b888065b824d890c9a748957298
+    layerID: 43
+    mosaicPosition: {x: 4, y: 156}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 3 frame 3
+    spriteName: Stone 3 frame 3
+    isGroup: 0
+    parentIndex: 16
+    spriteID: eeec3ac82445a8740a11940ca8f4569c
+    layerID: 41
+    mosaicPosition: {x: 4, y: 194}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 3 frame 2
+    spriteName: Stone 3 frame 2
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 05fd5cf52af44344d8e223596a12ba51
+    layerID: 39
+    mosaicPosition: {x: 41, y: 4}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 3 frame 1
+    spriteName: Stone 3 frame 1
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 4185dfa918e25d74f822e54626f8a4fd
+    layerID: 37
+    mosaicPosition: {x: 41, y: 42}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 4
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 00000000000000000000000000000000
+    layerID: 51
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 4 frame 7
+    spriteName: Stone 4 frame 7
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 235dc5ddd072f064c89596a3958d1263
+    layerID: 65
+    mosaicPosition: {x: 192, y: 174}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 4 frame 6
+    spriteName: Stone 4 frame 6
+    isGroup: 0
+    parentIndex: 24
+    spriteID: c88c87af49653b5449f92f05e7f07d3b
+    layerID: 63
+    mosaicPosition: {x: 192, y: 82}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 4 frame 5
+    spriteName: Stone 4 frame 5
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 6470764a270139f4cbff1a9b2f789cb4
+    layerID: 61
+    mosaicPosition: {x: 192, y: 31}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 4 frame 4
+    spriteName: Stone 4 frame 4
+    isGroup: 0
+    parentIndex: 24
+    spriteID: fa909d0675d4e2b4fac4169242a7a2b4
+    layerID: 59
+    mosaicPosition: {x: 113, y: 4}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 4 frame 3
+    spriteName: Stone 4 frame 3
+    isGroup: 0
+    parentIndex: 24
+    spriteID: ffb7bb991031fa9478b45bb9ff4a870c
+    layerID: 57
+    mosaicPosition: {x: 113, y: 36}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 4 frame 2
+    spriteName: Stone 4 frame 2
+    isGroup: 0
+    parentIndex: 24
+    spriteID: b6da092efe9039147970f3d323d0ef08
+    layerID: 55
+    mosaicPosition: {x: 113, y: 68}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 4 frame 1
+    spriteName: Stone 4 frame 1
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 345aa087ed6bda14ba7571f6d3664a82
+    layerID: 53
+    mosaicPosition: {x: 113, y: 100}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 5
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 00000000000000000000000000000000
+    layerID: 67
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 5 frame 7
+    spriteName: Stone 5 frame 7
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 1fa91a6189772d64d80a11a1089a7952
+    layerID: 81
+    mosaicPosition: {x: 192, y: 194}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 5 frame 6
+    spriteName: Stone 5 frame 6
+    isGroup: 0
+    parentIndex: 32
+    spriteID: e8a7eb4b7abc21c41bd9394c64cc0274
+    layerID: 79
+    mosaicPosition: {x: 192, y: 152}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 5 frame 5
+    spriteName: Stone 5 frame 5
+    isGroup: 0
+    parentIndex: 32
+    spriteID: f28b741b4275d674e85168f4db68e82d
+    layerID: 77
+    mosaicPosition: {x: 192, y: 106}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 5 frame 4
+    spriteName: Stone 5 frame 4
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 71b4eb803fde08741b5d5e213b69fb3c
+    layerID: 75
+    mosaicPosition: {x: 113, y: 163}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 5 frame 3
+    spriteName: Stone 5 frame 3
+    isGroup: 0
+    parentIndex: 32
+    spriteID: d86e6f6b78e8e784b96d102ce889b7ea
+    layerID: 73
+    mosaicPosition: {x: 113, y: 193}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 5 frame 2
+    spriteName: Stone 5 frame 2
+    isGroup: 0
+    parentIndex: 32
+    spriteID: ea11de5ce14ac024b9ee6638387aaafd
+    layerID: 71
+    mosaicPosition: {x: 113, y: 223}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 5 frame 1
+    spriteName: Stone 5 frame 1
+    isGroup: 0
+    parentIndex: 32
+    spriteID: bc904e566079c6a4985f05fe1b0c42dc
+    layerID: 69
+    mosaicPosition: {x: 153, y: 4}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  rigPSDLayers:
+  - name: Stone 1
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 6462d3da40f0b064bb5e3afc0ae9c87e
+    layerID: 16
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 1 frame 7
+    spriteName: Stone 1 frame 7
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 6d8cc5de7a0ba954a8fd29249ebb3ba4
+    layerID: 14
+    mosaicPosition: {x: 192, y: 130}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 6
+    spriteName: Stone 1 frame 6
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 81d67c1727e2d9247a4009dac52b9f8f
+    layerID: 12
+    mosaicPosition: {x: 192, y: 57}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 5
+    spriteName: Stone 1 frame 5
+    isGroup: 0
+    parentIndex: 0
+    spriteID: afd68dffa4f37f04cb3646f00c065d79
+    layerID: 10
+    mosaicPosition: {x: 192, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 4
+    spriteName: Stone 1 frame 4
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 2500623393e27ec4093909baa2c82b60
+    layerID: 8
+    mosaicPosition: {x: 113, y: 132}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 3
+    spriteName: Stone 1 frame 3
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 27228260c69fb504b9b2aa5a62e81a75
+    layerID: 6
+    mosaicPosition: {x: 76, y: 39}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 2
+    spriteName: Stone 1 frame 2
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 03f4b2d121ce2a94faa3688e97e34993
+    layerID: 4
+    mosaicPosition: {x: 76, y: 71}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 1 frame 1
+    spriteName: Stone 1 frame 1
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 70c614b65da42fe4f95e14003bb765bc
+    layerID: 2
+    mosaicPosition: {x: 76, y: 103}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 84633c4690f2d804c935c588ef1d3e67
+    layerID: 18
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 2 frame 7
+    spriteName: Stone 2 frame 7
+    isGroup: 0
+    parentIndex: 8
+    spriteID: dd88212e04064a44e82791ee0c81fc77
+    layerID: 33
+    mosaicPosition: {x: 4, y: 232}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 6
+    spriteName: Stone 2 frame 6
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 6a2bb22efef56ef46b343bc714b8d0e7
+    layerID: 31
+    mosaicPosition: {x: 76, y: 135}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 5
+    spriteName: Stone 2 frame 5
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 038280c48192aa64d84ef82544790a55
+    layerID: 29
+    mosaicPosition: {x: 76, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 4
+    spriteName: Stone 2 frame 4
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 895830662a7209f4b88c5b9fed535e06
+    layerID: 27
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 3
+    spriteName: Stone 2 frame 3
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 0036c15ccab8ca649aa004655f95a937
+    layerID: 25
+    mosaicPosition: {x: 4, y: 42}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 2
+    spriteName: Stone 2 frame 2
+    isGroup: 0
+    parentIndex: 8
+    spriteID: ab903f57622b12d4e86111444ea5af2a
+    layerID: 23
+    mosaicPosition: {x: 4, y: 80}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 2 frame 1
+    spriteName: Stone 2 frame 1
+    isGroup: 0
+    parentIndex: 8
+    spriteID: 4e5d2d0c7149a324b8fbcdcaeefe6bc6
+    layerID: 20
+    mosaicPosition: {x: 4, y: 118}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: a19583ddd495d2342a9f4294024b64dd
+    layerID: 35
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 3 frame 7
+    spriteName: Stone 3 frame 7
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 7872506ac01a53048921c35514a16cd6
+    layerID: 49
+    mosaicPosition: {x: 76, y: 221}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 6
+    spriteName: Stone 3 frame 6
+    isGroup: 0
+    parentIndex: 16
+    spriteID: e83c5394d7659744dad2c707be277a8d
+    layerID: 47
+    mosaicPosition: {x: 76, y: 199}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 5
+    spriteName: Stone 3 frame 5
+    isGroup: 0
+    parentIndex: 16
+    spriteID: abf27a776080890458782e32f6e2cec7
+    layerID: 45
+    mosaicPosition: {x: 76, y: 167}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 4
+    spriteName: Stone 3 frame 4
+    isGroup: 0
+    parentIndex: 16
+    spriteID: df25aaf43237adb49819200893a233fc
+    layerID: 43
+    mosaicPosition: {x: 4, y: 156}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 3
+    spriteName: Stone 3 frame 3
+    isGroup: 0
+    parentIndex: 16
+    spriteID: c420176dc5b60c84abd4e47d8a21c015
+    layerID: 41
+    mosaicPosition: {x: 4, y: 194}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 2
+    spriteName: Stone 3 frame 2
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 7a2ca235b8428534a92e6bb287c798dc
+    layerID: 39
+    mosaicPosition: {x: 41, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 3 frame 1
+    spriteName: Stone 3 frame 1
+    isGroup: 0
+    parentIndex: 16
+    spriteID: 398b531cb4ed51f4f8e5aedcd8061bda
+    layerID: 37
+    mosaicPosition: {x: 41, y: 42}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 19d74c35255bdce4db3117921a850e76
+    layerID: 51
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 4 frame 7
+    spriteName: Stone 4 frame 7
+    isGroup: 0
+    parentIndex: 24
+    spriteID: c99abd3dc0dd53f40947b7114c016d36
+    layerID: 65
+    mosaicPosition: {x: 192, y: 174}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 6
+    spriteName: Stone 4 frame 6
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 4fe529d9fa6619a43a965b24a4f2480d
+    layerID: 63
+    mosaicPosition: {x: 192, y: 82}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 5
+    spriteName: Stone 4 frame 5
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 55458fbdaedd36247af5c34e6b820965
+    layerID: 61
+    mosaicPosition: {x: 192, y: 31}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 4
+    spriteName: Stone 4 frame 4
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 402df89a6b255ad4493075e25880a301
+    layerID: 59
+    mosaicPosition: {x: 113, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 3
+    spriteName: Stone 4 frame 3
+    isGroup: 0
+    parentIndex: 24
+    spriteID: d839162a41f04c645b8483445f120146
+    layerID: 57
+    mosaicPosition: {x: 113, y: 36}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 2
+    spriteName: Stone 4 frame 2
+    isGroup: 0
+    parentIndex: 24
+    spriteID: 5a7d2661b42dca543bf8c30956b85ebb
+    layerID: 55
+    mosaicPosition: {x: 113, y: 68}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 4 frame 1
+    spriteName: Stone 4 frame 1
+    isGroup: 0
+    parentIndex: 24
+    spriteID: cc28b7b989dca5c4189556c1755e424c
+    layerID: 53
+    mosaicPosition: {x: 113, y: 100}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: fcd123806275195489bc2552483363cc
+    layerID: 67
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 0
+  - name: Stone 5 frame 7
+    spriteName: Stone 5 frame 7
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 98f005c17969bca42b91d92ed57461aa
+    layerID: 81
+    mosaicPosition: {x: 192, y: 194}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 6
+    spriteName: Stone 5 frame 6
+    isGroup: 0
+    parentIndex: 32
+    spriteID: f3681921a06fc6a409b7b83290b79250
+    layerID: 79
+    mosaicPosition: {x: 192, y: 152}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 5
+    spriteName: Stone 5 frame 5
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 0b062c3848d797e4facd189b5b7c786e
+    layerID: 77
+    mosaicPosition: {x: 192, y: 106}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 4
+    spriteName: Stone 5 frame 4
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 26c7b557fc8d210488aa43984fa2be31
+    layerID: 75
+    mosaicPosition: {x: 113, y: 163}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 3
+    spriteName: Stone 5 frame 3
+    isGroup: 0
+    parentIndex: 32
+    spriteID: dfecd48050caa0e4580f263d546e74ec
+    layerID: 73
+    mosaicPosition: {x: 113, y: 193}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 2
+    spriteName: Stone 5 frame 2
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 7057632ecc6dfd744a46e10aee09449d
+    layerID: 71
+    mosaicPosition: {x: 113, y: 223}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Stone 5 frame 1
+    spriteName: Stone 5 frame 1
+    isGroup: 0
+    parentIndex: 32
+    spriteID: 56697dd70fd6dfa4fab4b49bdc59f4fa
+    layerID: 69
+    mosaicPosition: {x: 153, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 1
+  textureAssetName: Stones Texture
+  prefabAssetName: Stones Prefab
+  spriteLibAssetName: Stones Sprite Lib
+  skeletonAssetName: 
+  secondarySpriteTextures: []
