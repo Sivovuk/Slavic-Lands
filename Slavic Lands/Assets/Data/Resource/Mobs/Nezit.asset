@@ -30,7 +30,7 @@ MonoBehaviour:
     Chance: 0.3
     Min: 1
     Max: 2
-  - ResourceType: 16
+  - ResourceType: 19
     Chance: 0.06
     Min: 1
     Max: 1

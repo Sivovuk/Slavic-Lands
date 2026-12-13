@@ -168,6 +168,22 @@ namespace Entities
                     player.AddResource(drop.DropAmount, drop.ResourceType);
             }
 
+            // Phase 9: random loot (ores, crystals, rare trophies) - shown on screen.
+            var loot = ResourceData.RollLoot();
+            if (loot.Count > 0)
+            {
+                var text = new System.Text.StringBuilder();
+                foreach (var drop in loot)
+                {
+                    player.PlayerResources.AddResource(drop.DropAmount, drop.ResourceType);
+                    if (text.Length > 0) text.Append(", ");
+                    text.Append($"+{drop.DropAmount} {ResourceNames.GetDisplayName(drop.ResourceType)}");
+                }
+
+                UI.Runtime.ScreenMessageUI.Show(text.ToString(), 1.8f);
+                player.SavePlayer();
+            }
+
             int xp = ResourceData.RollXpReward();
             if (xp > 0)
                 player.PlayerProfile.PlayerLevelData.AddXp(xp);

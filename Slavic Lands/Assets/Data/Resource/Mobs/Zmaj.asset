@@ -22,7 +22,7 @@ MonoBehaviour:
   Regrows: 0
   RegrowIntervalSeconds: 60
   LootTable:
-  - ResourceType: 17
+  - ResourceType: 20
     Chance: 1
     Min: 2
     Max: 3
@@ -34,7 +34,7 @@ MonoBehaviour:
     Chance: 1
     Min: 8
     Max: 12
-  - ResourceType: 16
+  - ResourceType: 19
     Chance: 1
     Min: 1
     Max: 2

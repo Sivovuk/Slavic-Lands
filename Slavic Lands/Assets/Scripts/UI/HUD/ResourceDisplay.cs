@@ -7,8 +7,14 @@ using UnityEngine;
 
 namespace UI.HUD
 {
+    /// <summary>
+    /// Small HUD list in the top-left corner. Since Phase 9 the full list is in the inventory (I),
+    /// so the HUD only shows Groš and arrows, plus a hint for the inventory key.
+    /// </summary>
     public class ResourceDisplay : MonoBehaviour
     {
+        private static readonly ResourceType[] HudTypes = { ResourceType.Gros, ResourceType.Arrows };
+
         [SerializeField] private Transform _container;
         [SerializeField] private TMP_Text _resourcePrefab;
 
@@ -24,8 +30,11 @@ namespace UI.HUD
                 Destroy(child.gameObject);
             _resourceTexts.Clear();
 
-            foreach (ResourceType type in System.Enum.GetValues(typeof(ResourceType)))
+            foreach (var type in HudTypes)
                 CreateResourceUI(type, playerResource.GetResource(type));
+
+            var hint = Instantiate(_resourcePrefab, _container);
+            hint.text = "<size=80%><color=#BBBBBB>I - inventar</color></size>";
         }
 
         private void CreateResourceUI(ResourceType type, int amount)
@@ -39,16 +48,14 @@ namespace UI.HUD
         {
             if (_resourceTexts.ContainsKey(type))
                 SetText(type, amount);
-            else
-                CreateResourceUI(type, amount);
         }
 
-        /// <summary>Shows only what the player owns, so the list stays short.</summary>
+        /// <summary>Groš is always shown; arrows only when the player has some.</summary>
         private void SetText(ResourceType type, int amount)
         {
             var text = _resourceTexts[type];
             text.text = $"{ResourceNames.GetDisplayName(type)}: {amount}";
-            text.gameObject.SetActive(amount > 0);
+            text.gameObject.SetActive(type == ResourceType.Gros || amount > 0);
         }
     }
 }

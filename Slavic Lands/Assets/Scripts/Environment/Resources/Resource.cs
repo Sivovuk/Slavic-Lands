@@ -29,7 +29,9 @@ public enum ResourceType
     Herb = 15,         // Phase 6: medicinal herb (forest) -> health potions at the cook
     WolfPelt = 16,     // Phase 7: wolf trophy -> sacrifice at the Wolf shrine (Dažbog)
     BearPelt = 17,     // Phase 7: bear trophy -> sacrifice at the Bear shrine (Veles)
-    DeerHide = 18      // Phase 7: stag trophy -> sacrifice at the Deer shrine (Živa)
+    DeerHide = 18,     // Phase 7: stag trophy -> sacrifice at the Deer shrine (Živa)
+    Trophy = 19,       // Phase 9: rare dungeon trophy (mob loot) -> sold to the trader
+    DragonScale = 20   // Phase 9: Zmaj loot -> sold to the trader
 }
 
 namespace Gameplay.Resources

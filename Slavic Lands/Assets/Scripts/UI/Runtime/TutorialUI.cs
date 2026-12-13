@@ -37,8 +37,8 @@ namespace UI.Runtime
                 Done = (k, m) => m.rightButton.isPressed },
             new Step { Text = "<color=#FFD27A>E</color> za razgovor. Starešina Radomir u selu ima posao za tebe, a trgovac otkupljuje resurse za groš.",
                 Done = (k, m) => k.eKey.wasPressedThisFrame },
-            new Step { Text = "<color=#FFD27A>F</color> jedenje, <color=#FFD27A>C</color> izrada strela, <color=#FFD27A>Tab</color> profil i veštine, <color=#FFD27A>B</color> Bestijarijum, <color=#FFD27A>Esc</color> pauza.",
-                Done = (k, m) => k.tabKey.wasPressedThisFrame || k.bKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame },
+            new Step { Text = "<color=#FFD27A>F</color> jedenje, <color=#FFD27A>I</color> inventar, <color=#FFD27A>C</color> strele, <color=#FFD27A>Tab</color> profil i veštine, <color=#FFD27A>B</color> Bestijarijum, <color=#FFD27A>Esc</color> pauza.",
+                Done = (k, m) => k.iKey.wasPressedThisFrame || k.tabKey.wasPressedThisFrame || k.bKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame },
         };
 
         private GameObject _box;

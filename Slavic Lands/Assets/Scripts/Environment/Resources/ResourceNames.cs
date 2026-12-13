@@ -24,6 +24,8 @@
             ResourceType.WolfPelt => "Vučja koža",
             ResourceType.BearPelt => "Medveđa koža",
             ResourceType.DeerHide => "Jelenja koža",
+            ResourceType.Trophy => "Trofej",
+            ResourceType.DragonScale => "Zmajeva krljušt",
             _ => type.ToString()
         };
 

@@ -57,6 +57,28 @@ namespace Data
         [Tooltip("Seconds needed to regrow one unit of stock.")]
         public float RegrowIntervalSeconds = 60f;
 
+        // --- RANDOM LOOT (Phase 9) ---
+
+        [Header("Random loot (Phase 9)")]
+        [Tooltip("Rolled on death on top of the fixed drops: ores, crystals, rare trophies. Each entry is rolled on its own.")]
+        public List<LootEntry> LootTable = new List<LootEntry>();
+
+        /// <summary>Rolls the loot table. Each entry is rolled independently.</summary>
+        public List<ResourceData> RollLoot()
+        {
+            var result = new List<ResourceData>();
+            if (LootTable == null) return result;
+
+            foreach (var entry in LootTable)
+            {
+                if (entry == null || Random.value > entry.Chance) continue;
+                int amount = Random.Range(Mathf.Max(1, entry.Min), Mathf.Max(entry.Min, entry.Max) + 1);
+                if (amount > 0) result.Add(new ResourceData { ResourceType = entry.ResourceType, DropAmount = amount });
+            }
+
+            return result;
+        }
+
         /// <summary>Rolls the XP reward, honouring the optional random range.</summary>
         public int RollXpReward()
         {
@@ -64,6 +86,16 @@ namespace Data
                 return Random.Range(XPReward, XPRewardMax + 1);
             return XPReward;
         }
+    }
+
+    /// <summary>A chance-based drop (Phase 9 loot).</summary>
+    [System.Serializable]
+    public class LootEntry
+    {
+        public ResourceType ResourceType;
+        [Range(0f, 1f)] public float Chance = 0.25f;
+        [Min(1)] public int Min = 1;
+        [Min(1)] public int Max = 1;
     }
 
     /// <summary>

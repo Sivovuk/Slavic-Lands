@@ -46,6 +46,7 @@ namespace Managers
             BlessingHUD.Create(canvas.transform);      // Phase 7
             BestiaryUI.EnsureExists();                 // Phase 7 (B)
             TutorialUI.Create(canvas.transform);       // Phase 8
+            InventoryUI.EnsureExists();                // Phase 9 (I)
             MenuUI.EnsureExists();                     // Phase 8 (main menu, Esc pause, settings)
         }
 

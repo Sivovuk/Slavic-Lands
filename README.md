@@ -60,6 +60,7 @@ Za čist start uključi `SaveAdminTool` → *Reseting Save Data On Load* na obje
 | Q (drži) | Točak opreme: ratna sekira + štit, luk, sekira, kramp |
 | 1 / 2 / 3 | Veštine: Zamah, Udarac štitom, Probojna strela |
 | E | Razgovor, ulaz u tamnicu, branje biljaka, žrtva na svetilištu, izlaz nivoa |
+| I | Inventar (mreža predmeta, opis pri prelasku mišem, oprema) |
 | Tab | Profil igrača (nivo, veštine) |
 | B | Bestijarijum |
 | Esc | Pauza (podešavanja, kontrole, čuvanje, izlaz) |
@@ -77,12 +78,12 @@ Za čist start uključi `SaveAdminTool` → *Reseting Save Data On Load* na obje
 | 1 | Osnovna petlja i borba: blok, dash, izdržljivost, hrana, smrt i Corpse Run, mladice, jazbine životinja, izrada strela, HUD | urađeno |
 | 2 | Nivoi igrača i veština (max 30), tamnica nivoi 1–3, mobovi Drekavac, Milosnica, Rusalka | urađeno |
 | 3 | Ekonomija sela u grošima: questovi starešine, nadogradnja opreme kod kovača, kuvanje, dijalozi, prodavnica, seljani | urađeno |
-| 4 | Tamnica nivoi 4–12, kristali od 8. nivoa, 7 mobova (Nežit, Talason, Psoglav, Vampir, Todorac, Leši, Ala), bosovi Patuljak (6) i Zmaj (12). Mobovi daju samo XP. | urađeno |
+| 4 | Tamnica nivoi 4–12, kristali od 8. nivoa, 7 mobova (Nežit, Talason, Psoglav, Vampir, Todorac, Leši, Ala), bosovi Patuljak (6) i Zmaj (12). Do Faze 9 mobovi daju samo XP. | urađeno |
 | 5 | Combat feel: hit-stop, drmanje kamere, brojevi štete, partikli, telegrafi napada, oznaka za Corpse Run | urađeno |
 | 6 | Audio (SFX, krici bića, muzika, ambijent), dan i noć (noću su životinje agresivnije), vreme, lekovite biljke i napici | urađeno |
 | 7 | 4 slovenska svetilišta (Dažbog/vuk, Veles/medved, Perun/orao, Živa/jelen): žrtva daje privremeni blagoslov, aktivan je samo jedan. Trofeji životinja. Bestijarijum (B). | urađeno |
-| 8 | Kompletan save/load, glavni meni, pauza, podešavanja, tutorijal, finalni balans (oko 30. nivoa kod Zmaja) | urađeno, čeka proveru u Play Mode |
-| 9 | Vizuelni inventar (do tada je tekstualni) i loot tabele mobova | |
+| 8 | Kompletan save/load, glavni meni, pauza, podešavanja, tutorijal, finalni balans (oko 30. nivoa kod Zmaja) | urađeno |
+| 9 | Vizuelni inventar (I) i loot tabele mobova (rude, kristali od 8. nivoa, trofeji, zmajeva krljušt) | urađeno, čeka proveru u Play Mode |
 
 **Backlog (ne radi se u fazama 1–9):** kovčeg u selu, nadogradnja zgrada, New Game+, lokalizacija.
 
@@ -95,6 +96,8 @@ Kod koji je napisan unapred za kasnije faze stoji u `_Parked/` (van Unity projek
 - **Resursi:** drvo (bukva, breza, hrast, bor), kamen, ugalj, gvožđe, zlato, kristal, koža, meso, perje, mladice, strele, lekovite biljke, groš (valuta). Trofeji za svetilišta: vučja, medveđa i jelenja koža (po jedna od svake ulovljene životinje). Kamen i ruda se vraćaju u stenu s vremenom. Drveće se vraća samo ako posadiš mladicu.
 - **Životinje:** vuk, medved, jelen, zec, orao. Agresivne životinje najavljuju napad (0,35 s) i noću vide dalje i udaraju jače.
 - **Tamnica:** 12 nivoa. Do izlaza nivoa N otključava se nivo N+1. Sadržaj nivoa se generiše pri svakom ulasku. Izlaz nivoa sa bosom je zapečaćen dok bos ne padne.
+- **Loot u tamnici (Faza 9):** svaki mob pored XP-a baca rude po šansi (ugalj, gvožđe, zlato), od 8. nivoa i kristale, a retko i trofej. Patuljak sigurno daje zlato, gvožđe i trofej, a Zmaj zmajevu krljušt, kristale, zlato i trofeje. Tabele su u `Assets/Data/Resource/Mobs` (polje *Loot Table*). Trgovac otkupljuje trofeje (35), krljušt (180) i kože za svetilišta.
+- **Inventar (I):** mreža slotova sa nazivom i količinom; boja okvira je kategorija. Kad predmet (`ItemSO`) dobije ikonicu, ona zamenjuje inicijale, bez izmene koda. HUD gore levo pokazuje samo groš i strele.
 - **Smrt:** resursi ostaju na mestu smrti (leš sa svetlosnim stubom i strelicom na ivici ekrana). Kad ih pokupiš, vraćaju se.
 - **Selo:** starešina Radomir (lanac questova), kovač (nadogradnja 5 slotova × 3 nivoa), trgovac, kuvarica (kuvano meso, napici), seljani sa savetima.
 - **Svetilišta:** četiri, u šumi (pored jazbine svoje životinje kad ona postoji). E prinosi prvu žrtvu koju imaš i daje blagoslov na 6 minuta. Novi blagoslov zamenjuje stari. Vrednosti su u `Assets/Resources/Shrines`.

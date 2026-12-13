@@ -159,7 +159,7 @@ namespace UI.Runtime
                 "<color=#FFD27A>Q</color> (drži)  točak opreme\n" +
                 "<color=#FFD27A>1 / 2 / 3</color>  Zamah, Udarac štitom, Probojna strela\n" +
                 "<color=#FFD27A>E</color>  razgovor, tamnica, branje, svetilište\n" +
-                "<color=#FFD27A>Tab</color>  profil i veštine      <color=#FFD27A>B</color>  Bestijarijum\n" +
+                "<color=#FFD27A>I</color>  inventar      <color=#FFD27A>Tab</color>  profil i veštine      <color=#FFD27A>B</color>  Bestijarijum\n" +
                 "<color=#FFD27A>C</color>  izrada strela      <color=#FFD27A>F</color>  jedenje      <color=#FFD27A>V</color>  sadnja mladice\n" +
                 "<color=#FFD27A>Esc</color>  pauza";
 
