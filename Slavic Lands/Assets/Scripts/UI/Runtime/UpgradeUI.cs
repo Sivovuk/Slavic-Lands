@@ -64,48 +64,52 @@ namespace UI.Runtime
             _panel = dim.gameObject;
 
             var window = RuntimeUIFactory.CreateRect("Window", dim.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                Vector2.zero, new Vector2(1100f, 760f));
+                Vector2.zero, new Vector2(1180f, 800f));
             RuntimeUIFactory.StyleWindow(window, new Color(0.12f, 0.1f, 0.08f, 0.97f));
 
             var title = RuntimeUIFactory.CreateText("Title", window, 40f);
-            SetRect(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -45f), new Vector2(1000f, 60f));
+            SetRect(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -52f), new Vector2(900f, 60f));
             title.text = "Kovačnica - unapređenje opreme";
 
             _grosText = RuntimeUIFactory.CreateText("Gros", window, 28f, TextAlignmentOptions.Right);
-            SetRect(_grosText.rectTransform, new Vector2(1f, 1f), new Vector2(-170f, -100f), new Vector2(300f, 40f));
+            SetRect(_grosText.rectTransform, new Vector2(1f, 1f), new Vector2(-170f, -112f), new Vector2(220f, 40f));
 
-            var hint = RuntimeUIFactory.CreateText("Hint", window, 22f, TextAlignmentOptions.Left);
-            SetRect(hint.rectTransform, new Vector2(0f, 1f), new Vector2(330f, -100f), new Vector2(620f, 40f));
+            var hint = RuntimeUIFactory.CreateText("Hint", window, 20f, TextAlignmentOptions.Left);
+            SetRect(hint.rectTransform, new Vector2(0f, 1f), new Vector2(465f, -112f), new Vector2(810f, 40f));
             hint.text = "Nivo 1: drvo + koža | 2: koža + gvožđe + ugalj | 3: + zlato + kristal";
             hint.color = new Color(0.85f, 0.8f, 0.7f);
 
-            RuntimeUIFactory.CreateButton("Close", window, "X", Hide, new Vector2(1f, 1f), new Vector2(-35f, -35f), new Vector2(50f, 50f), 30f);
+            RuntimeUIFactory.CreateButton("Close", window, "X", Hide, new Vector2(1f, 1f), new Vector2(-60f, -52f), new Vector2(50f, 50f), 30f);
 
-            float y = -170f;
+            float y = -195f;
             foreach (UpgradeSlot slot in System.Enum.GetValues(typeof(UpgradeSlot)))
             {
                 _rows.Add(BuildRow(window, slot, y));
-                y -= 105f;
+                y -= 110f;
             }
 
             _statusText = RuntimeUIFactory.CreateText("Status", window, 26f);
-            SetRect(_statusText.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 40f), new Vector2(1000f, 50f));
+            SetRect(_statusText.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 52f), new Vector2(1000f, 40f));
         }
 
         private Row BuildRow(RectTransform window, UpgradeSlot slot, float y)
         {
             var rowBg = RuntimeUIFactory.CreateRect($"Row_{slot}", window, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f),
-                new Vector2(0f, y), new Vector2(1040f, 95f));
+                new Vector2(0f, y), new Vector2(1060f, 102f));
             var img = rowBg.gameObject.AddComponent<Image>();
             img.sprite = RuntimeUIFactory.WhiteSprite;
             img.color = new Color(1f, 1f, 1f, 0.05f);
 
             var row = new Row { Slot = slot };
             row.Title = RuntimeUIFactory.CreateText("Title", rowBg, 28f, TextAlignmentOptions.Left);
-            SetRect(row.Title.rectTransform, new Vector2(0f, 0.5f), new Vector2(170f, 18f), new Vector2(320f, 40f));
+            SetRect(row.Title.rectTransform, new Vector2(0f, 0.5f), new Vector2(440f, 29f), new Vector2(840f, 34f));
 
             row.Details = RuntimeUIFactory.CreateText("Details", rowBg, 21f, TextAlignmentOptions.Left);
-            SetRect(row.Details.rectTransform, new Vector2(0f, 0.5f), new Vector2(490f, -12f), new Vector2(960f, 50f));
+            SetRect(row.Details.rectTransform, new Vector2(0f, 0.5f), new Vector2(440f, -18f), new Vector2(840f, 54f));
+            row.Details.textWrappingMode = TextWrappingModes.NoWrap;
+            row.Details.enableAutoSizing = true; // long cost lists shrink instead of running under the button
+            row.Details.fontSizeMin = 14f;
+            row.Details.fontSizeMax = 21f;
 
             row.Button = RuntimeUIFactory.CreateButton("Upgrade", rowBg, "Unapredi", () => TryUpgrade(slot),
                 new Vector2(1f, 0.5f), new Vector2(-105f, 0f), new Vector2(180f, 60f), 24f);
@@ -172,7 +176,7 @@ namespace UI.Runtime
                 int tier = upgrades.GetTier(row.Slot);
                 var tiers = config.GetTiers(row.Slot);
                 string tierName = tier > 0 && tier <= tiers.Count ? $" - {tiers[tier - 1].Name}" : " - osnovno";
-                row.Title.text = $"{EquipmentUpgradeSO.GetSlotName(row.Slot)}\n<size=20>Nivo {tier}/{EquipmentUpgradeSO.MaxTier}{tierName}</size>";
+                row.Title.text = $"{EquipmentUpgradeSO.GetSlotName(row.Slot)}   <size=20><color=#FFD27A>Nivo {tier}/{EquipmentUpgradeSO.MaxTier}{tierName}</color></size>";
 
                 var next = config.GetNextTier(row.Slot, tier);
                 if (next == null)

@@ -26,6 +26,8 @@ namespace UI.Runtime
         private const int MaxSlots = 40;
         private const float CellSize = 112f;
         private const float Gap = 10f;
+        private const float SideWidth = 330f;      // equipment column on the right
+        private const float Margin = 50f;
 
         private class Entry
         {
@@ -87,22 +89,23 @@ namespace UI.Runtime
             int rows = MaxSlots / Columns;
             float gridWidth = Columns * CellSize + (Columns - 1) * Gap;
             float gridHeight = rows * CellSize + (rows - 1) * Gap;
-            float height = 120f + gridHeight + 260f;
+            float width = Margin + gridWidth + 40f + SideWidth + Margin;
+            float height = 110f + gridHeight + 60f;
 
             var window = RuntimeUIFactory.CreateRect("Window", dim.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                Vector2.zero, new Vector2(gridWidth + 80f, height));
+                Vector2.zero, new Vector2(width, height));
             RuntimeUIFactory.StyleWindow(window, new Color(0.12f, 0.09f, 0.07f, 0.97f));
 
             var title = RuntimeUIFactory.CreateText("Title", window, 36f, TextAlignmentOptions.Left);
-            Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -45f), new Vector2(gridWidth, 50f));
+            Place(title.rectTransform, new Vector2(0f, 1f), new Vector2(Margin + gridWidth / 2f, -60f), new Vector2(gridWidth, 50f));
             title.text = "Inventar  <size=20><color=#BBBBBB>(I ili Esc - zatvori)</color></size>";
 
-            _gros = RuntimeUIFactory.CreateText("Gros", window, 28f, TextAlignmentOptions.Right);
-            Place(_gros.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -45f), new Vector2(gridWidth, 50f));
+            _gros = RuntimeUIFactory.CreateText("Gros", window, 28f, TextAlignmentOptions.Left);
+            Place(_gros.rectTransform, new Vector2(1f, 1f), new Vector2(-Margin - SideWidth / 2f, -60f), new Vector2(SideWidth, 50f));
 
-            RuntimeUIFactory.CreateButton("Close", window, "X", Hide, new Vector2(1f, 1f), new Vector2(-30f, -30f), new Vector2(46f, 46f), 28f);
+            RuntimeUIFactory.CreateButton("Close", window, "X", Hide, new Vector2(1f, 1f), new Vector2(-55f, -60f), new Vector2(46f, 46f), 28f);
 
-            float startX = -gridWidth / 2f + CellSize / 2f;
+            float startX = Margin + CellSize / 2f;
             for (int i = 0; i < MaxSlots; i++)
             {
                 int col = i % Columns;
@@ -112,23 +115,24 @@ namespace UI.Runtime
             }
 
             _empty = RuntimeUIFactory.CreateText("Empty", window, 26f);
-            Place(_empty.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -110f - gridHeight / 2f), new Vector2(gridWidth, 60f));
+            Place(_empty.rectTransform, new Vector2(0f, 1f), new Vector2(Margin + gridWidth / 2f, -110f - gridHeight / 2f), new Vector2(gridWidth, 60f));
             _empty.text = "Torba je prazna.";
             _empty.color = new Color(0.7f, 0.65f, 0.55f);
 
             var eqTitle = RuntimeUIFactory.CreateText("EquipmentTitle", window, 26f, TextAlignmentOptions.Left);
-            Place(eqTitle.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 220f), new Vector2(gridWidth, 36f));
-            eqTitle.text = "<color=#FFD27A>Oprema (nadogradnje kod kovača)</color>";
+            Place(eqTitle.rectTransform, new Vector2(1f, 1f), new Vector2(-Margin - SideWidth / 2f, -140f), new Vector2(SideWidth, 60f));
+            eqTitle.text = "<color=#FFD27A>Oprema</color>\n<size=18><color=#DDCDB0>nadogradnje kod kovača</color></size>";
 
             _equipment = RuntimeUIFactory.CreateText("Equipment", window, 22f, TextAlignmentOptions.TopLeft);
-            Place(_equipment.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 110f), new Vector2(gridWidth, 170f));
+            Place(_equipment.rectTransform, new Vector2(1f, 1f), new Vector2(-Margin - SideWidth / 2f, -190f - 420f / 2f), new Vector2(SideWidth, 420f));
+            _equipment.paragraphSpacing = 40f;
 
             BuildTooltip(root);
         }
 
         private Cell BuildCell(RectTransform window, Vector2 position)
         {
-            var rect = RuntimeUIFactory.CreateRect("Slot", window, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f),
+            var rect = RuntimeUIFactory.CreateRect("Slot", window, new Vector2(0f, 1f), new Vector2(0.5f, 0.5f),
                 position, new Vector2(CellSize, CellSize));
             var cell = new Cell { Root = rect.gameObject };
 
@@ -144,7 +148,7 @@ namespace UI.Runtime
 
             // Placeholder tile with initials (until the item has an icon).
             var tileRect = RuntimeUIFactory.CreateRect("Tile", rect, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(0f, 12f), new Vector2(58f, 58f));
+                new Vector2(0f, 14f), new Vector2(54f, 54f));
             cell.Tile = tileRect.gameObject.AddComponent<Image>();
             cell.Tile.sprite = RuntimeUIFactory.WhiteSprite;
             cell.Tile.raycastTarget = false;
@@ -152,18 +156,18 @@ namespace UI.Runtime
             cell.Initials.fontStyle = FontStyles.Bold;
 
             var iconRect = RuntimeUIFactory.CreateRect("Icon", rect, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(0f, 12f), new Vector2(64f, 64f));
+                new Vector2(0f, 14f), new Vector2(60f, 60f));
             cell.Icon = iconRect.gameObject.AddComponent<Image>();
             cell.Icon.preserveAspect = true;
             cell.Icon.raycastTarget = false;
 
             cell.Name = RuntimeUIFactory.CreateText("Name", rect, 15f);
-            Place(cell.Name.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 17f), new Vector2(CellSize - 8f, 30f));
-            cell.Name.textWrappingMode = TextWrappingModes.NoWrap;
+            Place(cell.Name.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 21f), new Vector2(CellSize - 10f, 34f));
+            cell.Name.lineSpacing = -10f;
             cell.Name.overflowMode = TextOverflowModes.Ellipsis;
 
             cell.Count = RuntimeUIFactory.CreateText("Count", rect, 20f, TextAlignmentOptions.TopRight);
-            Place(cell.Count.rectTransform, new Vector2(1f, 1f), new Vector2(-32f, -16f), new Vector2(60f, 26f));
+            Place(cell.Count.rectTransform, new Vector2(1f, 1f), new Vector2(-38f, -19f), new Vector2(60f, 26f));
 
             // Hover -> tooltip.
             var trigger = rect.gameObject.AddComponent<EventTrigger>();
@@ -391,7 +395,7 @@ namespace UI.Runtime
                 int tier = upgrades.GetTier(slot);
                 var tiers = upgrades.Config.GetTiers(slot);
                 string tierName = tier > 0 && tiers != null && tier <= tiers.Count ? tiers[tier - 1].Name : "osnovno";
-                sb.Append($"{EquipmentUpgradeSO.GetSlotName(slot)}: <color=#FFD27A>{tier}/{EquipmentUpgradeSO.MaxTier}</color> {tierName}\n");
+                sb.Append($"{EquipmentUpgradeSO.GetSlotName(slot)}: \v<color=#FFD27A>{tier}/{EquipmentUpgradeSO.MaxTier}</color>  {tierName}\n");
             }
 
             return sb.ToString();

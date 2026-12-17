@@ -24,7 +24,7 @@ namespace Data.Economy
         [TextArea(2, 4)] public string[] Intro;
         public QuestObjective Objective;
         public ResourceType Resource;
-        [Tooltip("Kill quests: EntitySO name (Wolf, Bear, Drekavac, Rusalka, Milosnica).")]
+        [Tooltip("Kill quests: EntitySO name (Wolf, Bear, Drekavac, Nezit, Zmaj...).")]
         public string Target;
         [Min(1)] public int Amount = 1;
         [Tooltip("Short objective text for the HUD tracker, e.g. 'Donesi drvo'.")]
@@ -35,7 +35,7 @@ namespace Data.Economy
     }
 
     /// <summary>
-    /// The village elder's quest chain (Phase 3). Quests follow the natural progression: forest -> dungeon 1 -> 2 -> 3.
+    /// The village elder's quest chain (Phase 3). Quests follow the natural progression: forest -> dungeon 1 -> ... -> 12 (Zmaj).
     /// The defaults below are used when no asset is assigned.
     /// </summary>
     [CreateAssetMenu(fileName = "ElderQuests", menuName = "Economy/Quest Chain")]
@@ -47,7 +47,7 @@ namespace Data.Economy
         public string[] AllDoneLines =
         {
             "Učinio si za selo više nego iko pre tebe.",
-            "Kažu da tamnica ide još dublje... Kad budeš spreman, selo će te čekati."
+            "Zmaj je mrtav, a tamnica ćuti. Sedi kraj ognjišta, junače. Zaslužio si."
         };
 
         public List<QuestDefinition> Quests = new List<QuestDefinition>
@@ -114,6 +114,76 @@ namespace Data.Economy
                 ObjectiveText = "Ubij Milosnice",
                 Intro = new[] { "Milosnice se množe i sve češće izlaze iz tamnice.", "Ubij tri. Neka ti strele budu oštre." },
                 CompletionText = "Ti si pravi junak ovog kraja.", RewardGros = 120, RewardXp = 60
+            },
+            new QuestDefinition
+            {
+                Title = "Nečista sila", Objective = QuestObjective.Kill, Target = "Nezit", Amount = 4,
+                ObjectiveText = "Ubij Nežite",
+                Intro = new[] { "Na četvrtom nivou ustaju mrtvi koji nisu našli mir. Nežit im je ime.", "Ubij četiri Nežita. Štit drži spreman, udaraju iz blizine." },
+                CompletionText = "Mrtvi su opet mrtvi. Neka tako i ostane.", RewardGros = 130, RewardXp = 75
+            },
+            new QuestDefinition
+            {
+                Title = "Čuvari dubine", Objective = QuestObjective.Kill, Target = "Talason", Amount = 4,
+                ObjectiveText = "Ubij Talasone",
+                Intro = new[] { "Talasoni čuvaju peti nivo. To su senke uzidane u stari kamen.", "Gađaju iz daljine, po tri hica odjednom. Ubij četiri." },
+                CompletionText = "Kamen ćuti. Put nadole je slobodan.", RewardGros = 150, RewardXp = 90
+            },
+            new QuestDefinition
+            {
+                Title = "Pad Patuljka", Objective = QuestObjective.Kill, Target = "Patuljak", Amount = 1,
+                ObjectiveText = "Porazi Patuljka",
+                Intro = new[] { "Na šestom nivou gospodari Patuljak. Dok je živ, niko ne silazi dublje.", "Kad se pod njim pojavi krug, beži iz njega. Taj udarac štit ne zaustavlja." },
+                CompletionText = "Čekić mu je pao! O ovome će se pevati.", RewardGros = 220, RewardXp = 150
+            },
+            new QuestDefinition
+            {
+                Title = "Lavež iz mraka", Objective = QuestObjective.Kill, Target = "Psoglav", Amount = 4,
+                ObjectiveText = "Ubij Psoglave",
+                Intro = new[] { "Noću se iz tamnice čuje lavež, a psi u selu cvile.", "To su Psoglavi sa sedmog nivoa. Ubij četiri." },
+                CompletionText = "Psi opet mirno spavaju. I mi sa njima.", RewardGros = 170, RewardXp = 110
+            },
+            new QuestDefinition
+            {
+                Title = "Plavi sjaj", Objective = QuestObjective.Deliver, Resource = ResourceType.Crystal, Amount = 3,
+                ObjectiveText = "Donesi kristale",
+                Intro = new[] { "Stari su kristalom terali tamu od praga.", "Ima ga od osmog nivoa nadole. Donesi mi 3 kristala." },
+                CompletionText = "Vidi kako sija... Ovo će čuvati selo kad mene ne bude.", RewardGros = 200, RewardXp = 130
+            },
+            new QuestDefinition
+            {
+                Title = "Krv u tami", Objective = QuestObjective.Kill, Target = "Vampir", Amount = 4,
+                ObjectiveText = "Ubij Vampire",
+                Intro = new[] { "Na osmom nivou žive Vampiri. Svaki udarac im vraća snagu.", "Pazi na leđa, umeju da se stvore iza tebe. Ubij četiri." },
+                CompletionText = "Beli luk skidamo sa vrata. Za svaki slučaj, ne sav.", RewardGros = 190, RewardXp = 140
+            },
+            new QuestDefinition
+            {
+                Title = "Topot kopita", Objective = QuestObjective.Kill, Target = "Todorac", Amount = 3,
+                ObjectiveText = "Ubij Todorce",
+                Intro = new[] { "Čuješ li topot pod zemljom? To su Todorci, konjanici sa devetog nivoa.", "Jurišaju pravo na tebe. Izmakni se u poslednjem trenutku. Ubij tri." },
+                CompletionText = "Topot je stao. Zemlja se više ne trese.", RewardGros = 210, RewardXp = 160
+            },
+            new QuestDefinition
+            {
+                Title = "Šumski duh pod zemljom", Objective = QuestObjective.Kill, Target = "Lesi", Amount = 3,
+                ObjectiveText = "Ubij Lešije",
+                Intro = new[] { "Leši je čuvar šume, ali ovi na desetom nivou su zaboravili sunce.", "Njihovi hici usporavaju. Oslobodi tri Lešija njihove muke." },
+                CompletionText = "Šuma ti je zahvalna. Oslušni, lišće šapuće.", RewardGros = 230, RewardXp = 180
+            },
+            new QuestDefinition
+            {
+                Title = "Oluja pred vatrom", Objective = QuestObjective.Kill, Target = "Ala", Amount = 3,
+                ObjectiveText = "Ubij Ale",
+                Intro = new[] { "Ale nose oluju i grad. Sa jedanaestog nivoa prete našim njivama.", "Lebde visoko, zato ponesi dovoljno strela. Ubij tri." },
+                CompletionText = "Nebo se razvedrilo. Ostao je još samo on...", RewardGros = 250, RewardXp = 200
+            },
+            new QuestDefinition
+            {
+                Title = "Kraj Zmaja", Objective = QuestObjective.Kill, Target = "Zmaj", Amount = 1,
+                ObjectiveText = "Porazi Zmaja",
+                Intro = new[] { "Na dnu tamnice, na dvanaestom nivou, spava Zmaj. Sve zlo dolazi od njega.", "Izdaleka bljuje vatru, izbliza grize. Kad zine, sklanjaj se. Neka te bogovi čuvaju, junače." },
+                CompletionText = "Zmaj je mrtav! Dok je sela, pamtiće se tvoje ime.", RewardGros = 400, RewardXp = 350
             }
         };
     }

@@ -13,10 +13,10 @@ namespace UI.Runtime
         public static BlessingHUD Create(Transform canvas)
         {
             var rect = RuntimeUIFactory.CreateRect("BlessingHUD", canvas, new Vector2(1f, 1f), new Vector2(1f, 1f),
-                new Vector2(-30f, -310f), new Vector2(460f, 70f));
+                new Vector2(-30f, -190f), new Vector2(460f, 70f));
             var ui = rect.gameObject.AddComponent<BlessingHUD>();
-            ui._text = RuntimeUIFactory.CreateText("Text", rect, 22f, TextAlignmentOptions.TopRight);
-            ui._text.text = string.Empty;
+            ui._text = RuntimeUIFactory.CreateHudLabel("Label", rect, Vector2.one, Vector2.zero, 22f, TextAlignmentOptions.TopRight);
+            RuntimeUIFactory.SetHudText(ui._text, string.Empty);
             return ui;
         }
 
@@ -28,13 +28,13 @@ namespace UI.Runtime
             var active = ShrineBlessing.Active;
             if (active == null)
             {
-                _text.text = string.Empty;
+                RuntimeUIFactory.SetHudText(_text, string.Empty);
                 return;
             }
 
             int seconds = Mathf.CeilToInt(ShrineBlessing.Remaining);
             string color = ColorUtility.ToHtmlStringRGB(active.Color);
-            _text.text = $"<color=#{color}>Blagoslov: {active.DeityName}</color> {seconds / 60}:{seconds % 60:00}";
+            RuntimeUIFactory.SetHudText(_text, $"<color=#{color}>Blagoslov: {active.DeityName}</color> {seconds / 60}:{seconds % 60:00}");
         }
     }
 }

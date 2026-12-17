@@ -88,9 +88,10 @@ namespace World.Atmosphere
 
             _overlay = RuntimeUIFactory.CreateImage("NightOverlay", canvas.transform, new Color(0.02f, 0.03f, 0.12f, 0f));
 
-            var clockRect = RuntimeUIFactory.CreateRect("Clock", canvas.transform, new Vector2(0f, 1f), new Vector2(0f, 1f),
-                new Vector2(30f, -25f), new Vector2(320f, 40f));
-            _clock = RuntimeUIFactory.CreateText("Text", clockRect, 24f, TextAlignmentOptions.Left);
+            var clockRect = RuntimeUIFactory.CreateRect("Clock", canvas.transform, new Vector2(1f, 1f), new Vector2(1f, 1f),
+                new Vector2(-30f, -20f), new Vector2(460f, 40f));
+            // Top right: the top-left corner belongs to Groš and arrows.
+            _clock = RuntimeUIFactory.CreateHudLabel("Label", clockRect, Vector2.one, Vector2.zero, 24f, TextAlignmentOptions.Right);
             // The clock must stay above the weather overlays, so it lives on its own sub-canvas.
             var clockCanvas = clockRect.gameObject.AddComponent<Canvas>();
             clockCanvas.overrideSorting = true;
@@ -185,11 +186,16 @@ namespace World.Atmosphere
         {
             if (_clock == null) return;
             // Menus / loading scenes have no player: no clock there.
-            _clock.enabled = Gameplay.Player.PlayerController.Instance != null;
+            if (Gameplay.Player.PlayerController.Instance == null)
+            {
+                RuntimeUIFactory.SetHudText(_clock, string.Empty);
+                return;
+            }
+
             int minutes = Mathf.FloorToInt(_time * 24f * 60f);
             string phase = _isNight ? "<color=#8FA8FF>noć</color>" : "<color=#FFE08A>dan</color>";
             string weather = WeatherSystem.Instance != null ? $"  {WeatherSystem.GetDisplayName(WeatherSystem.Current)}" : "";
-            _clock.text = $"Dan {_day}  {minutes / 60:00}:{minutes % 60:00}  {phase}{weather}";
+            RuntimeUIFactory.SetHudText(_clock, $"Dan {_day}  {minutes / 60:00}:{minutes % 60:00}  {phase}{weather}");
         }
 
         private void Save()

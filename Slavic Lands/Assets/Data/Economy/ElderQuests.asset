@@ -15,8 +15,7 @@ MonoBehaviour:
   ElderName: "Stare\u0161ina Radomir"
   AllDoneLines:
   - "U\u010Dinio si za selo vi\u0161e nego iko pre tebe."
-  - "Ka\u017Eu da tamnica ide jo\u0161 dublje... Kad bude\u0161 spreman, selo \u0107e
-    te \u010Dekati."
+  - "Zmaj je mrtav, a tamnica \u0107uti. Sedi kraj ognji\u0161ta, juna\u010De. Zaslu\u017Eio si."
   Quests:
   - Title: Drva za zimu
     Intro:
@@ -129,3 +128,123 @@ MonoBehaviour:
     CompletionText: Ti si pravi junak ovog kraja.
     RewardGros: 120
     RewardXp: 60
+  - Title: "Ne\u010Dista sila"
+    Intro:
+    - "Na \u010Detvrtom nivou ustaju mrtvi koji nisu na\u0161li mir. Ne\u017Eit im je ime."
+    - "Ubij \u010Detiri Ne\u017Eita. \u0160tit dr\u017Ei spreman, udaraju iz blizine."
+    Objective: 1
+    Resource: 0
+    Target: Nezit
+    Amount: 4
+    ObjectiveText: "Ubij Ne\u017Eite"
+    CompletionText: "Mrtvi su opet mrtvi. Neka tako i ostane."
+    RewardGros: 130
+    RewardXp: 75
+  - Title: "\u010Cuvari dubine"
+    Intro:
+    - "Talasoni \u010Duvaju peti nivo. To su senke uzidane u stari kamen."
+    - "Ga\u0111aju iz daljine, po tri hica odjednom. Ubij \u010Detiri."
+    Objective: 1
+    Resource: 0
+    Target: Talason
+    Amount: 4
+    ObjectiveText: "Ubij Talasone"
+    CompletionText: "Kamen \u0107uti. Put nadole je slobodan."
+    RewardGros: 150
+    RewardXp: 90
+  - Title: "Pad Patuljka"
+    Intro:
+    - "Na \u0161estom nivou gospodari Patuljak. Dok je \u017Eiv, niko ne silazi dublje."
+    - "Kad se pod njim pojavi krug, be\u017Ei iz njega. Taj udarac \u0161tit ne zaustavlja."
+    Objective: 1
+    Resource: 0
+    Target: Patuljak
+    Amount: 1
+    ObjectiveText: "Porazi Patuljka"
+    CompletionText: "\u010Ceki\u0107 mu je pao! O ovome \u0107e se pevati."
+    RewardGros: 220
+    RewardXp: 150
+  - Title: "Lave\u017E iz mraka"
+    Intro:
+    - "No\u0107u se iz tamnice \u010Duje lave\u017E, a psi u selu cvile."
+    - "To su Psoglavi sa sedmog nivoa. Ubij \u010Detiri."
+    Objective: 1
+    Resource: 0
+    Target: Psoglav
+    Amount: 4
+    ObjectiveText: "Ubij Psoglave"
+    CompletionText: "Psi opet mirno spavaju. I mi sa njima."
+    RewardGros: 170
+    RewardXp: 110
+  - Title: "Plavi sjaj"
+    Intro:
+    - "Stari su kristalom terali tamu od praga."
+    - "Ima ga od osmog nivoa nadole. Donesi mi 3 kristala."
+    Objective: 0
+    Resource: 7
+    Target: 
+    Amount: 3
+    ObjectiveText: "Donesi kristale"
+    CompletionText: "Vidi kako sija... Ovo \u0107e \u010Duvati selo kad mene ne bude."
+    RewardGros: 200
+    RewardXp: 130
+  - Title: "Krv u tami"
+    Intro:
+    - "Na osmom nivou \u017Eive Vampiri. Svaki udarac im vra\u0107a snagu."
+    - "Pazi na le\u0111a, umeju da se stvore iza tebe. Ubij \u010Detiri."
+    Objective: 1
+    Resource: 0
+    Target: Vampir
+    Amount: 4
+    ObjectiveText: "Ubij Vampire"
+    CompletionText: "Beli luk skidamo sa vrata. Za svaki slu\u010Daj, ne sav."
+    RewardGros: 190
+    RewardXp: 140
+  - Title: "Topot kopita"
+    Intro:
+    - "\u010Cuje\u0161 li topot pod zemljom? To su Todorci, konjanici sa devetog nivoa."
+    - "Juri\u0161aju pravo na tebe. Izmakni se u poslednjem trenutku. Ubij tri."
+    Objective: 1
+    Resource: 0
+    Target: Todorac
+    Amount: 3
+    ObjectiveText: "Ubij Todorce"
+    CompletionText: "Topot je stao. Zemlja se vi\u0161e ne trese."
+    RewardGros: 210
+    RewardXp: 160
+  - Title: "\u0160umski duh pod zemljom"
+    Intro:
+    - "Le\u0161i je \u010Duvar \u0161ume, ali ovi na desetom nivou su zaboravili sunce."
+    - "Njihovi hici usporavaju. Oslobodi tri Le\u0161ija njihove muke."
+    Objective: 1
+    Resource: 0
+    Target: Lesi
+    Amount: 3
+    ObjectiveText: "Ubij Le\u0161ije"
+    CompletionText: "\u0160uma ti je zahvalna. Oslu\u0161ni, li\u0161\u0107e \u0161apu\u0107e."
+    RewardGros: 230
+    RewardXp: 180
+  - Title: "Oluja pred vatrom"
+    Intro:
+    - "Ale nose oluju i grad. Sa jedanaestog nivoa prete na\u0161im njivama."
+    - "Lebde visoko, zato ponesi dovoljno strela. Ubij tri."
+    Objective: 1
+    Resource: 0
+    Target: Ala
+    Amount: 3
+    ObjectiveText: "Ubij Ale"
+    CompletionText: "Nebo se razvedrilo. Ostao je jo\u0161 samo on..."
+    RewardGros: 250
+    RewardXp: 200
+  - Title: "Kraj Zmaja"
+    Intro:
+    - "Na dnu tamnice, na dvanaestom nivou, spava Zmaj. Sve zlo dolazi od njega."
+    - "Izdaleka bljuje vatru, izbliza grize. Kad zine, sklanjaj se. Neka te bogovi \u010Duvaju, juna\u010De."
+    Objective: 1
+    Resource: 0
+    Target: Zmaj
+    Amount: 1
+    ObjectiveText: "Porazi Zmaja"
+    CompletionText: "Zmaj je mrtav! Dok je sela, pamti\u0107e se tvoje ime."
+    RewardGros: 400
+    RewardXp: 350

@@ -790,9 +790,17 @@ MonoBehaviour:
   _projectileColor: {r: 1, g: 0.55, b: 0.1, a: 1}
   _slowMultiplier: 1
   _slowDuration: 0
-  _projectileCount: 5
-  _spreadAngle: 40
-  _projectileSize: 0.5
+  _projectileCount: 3
+  _spreadAngle: 15
+  _projectileSize: 0.6
+  _projectileFrames:
+  - {fileID: -8775661557998650105, guid: 5ae6faf6a4aa75049a7dec49802d43eb, type: 3}
+  - {fileID: -3315500388393209754, guid: 5ae6faf6a4aa75049a7dec49802d43eb, type: 3}
+  - {fileID: -3254546110994645536, guid: 5ae6faf6a4aa75049a7dec49802d43eb, type: 3}
+  - {fileID: -5029091249638130770, guid: 5ae6faf6a4aa75049a7dec49802d43eb, type: 3}
+  _projectileArtScale: 6.86
+  _muzzle: {x: 4.3, y: 2.1}
+  _rangedWindUp: 0.75
   _hover: 0
   _hoverHeight: 4
   _bobAmplitude: 0.35

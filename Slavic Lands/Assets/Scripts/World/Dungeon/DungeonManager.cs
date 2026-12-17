@@ -160,22 +160,7 @@ namespace Gameplay.Dungeon
         {
         }
 
-        public static string GetLevelLabel(int levelNumber) => levelNumber switch
-        {
-            SurfaceIndex => "Površina",
-            1 => "Nivo 1 - Kamen i Ugalj",
-            2 => "Nivo 2 - Gvožđe",
-            3 => "Nivo 3 - Zlato",
-            4 => "Nivo 4 - Nežit",
-            5 => "Nivo 5 - Talason",
-            6 => "Nivo 6 - Patuljak (bos)",
-            7 => "Nivo 7 - Psoglav",
-            8 => "Nivo 8 - Kristali",
-            9 => "Nivo 9 - Todorac",
-            10 => "Nivo 10 - Leši",
-            11 => "Nivo 11 - Ala",
-            12 => "Nivo 12 - Zmaj (bos)",
-            _ => $"Nivo {levelNumber}"
-        };
+        public static string GetLevelLabel(int levelNumber) =>
+            levelNumber == SurfaceIndex ? "Površina" : $"Nivo {levelNumber}";
     }
 }

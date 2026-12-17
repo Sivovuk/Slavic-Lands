@@ -5,6 +5,7 @@ using Gameplay.Resources;
 using TMPro;
 using UI.Runtime;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace UI.HUD
 {
@@ -32,11 +33,31 @@ namespace UI.HUD
                 Destroy(child.gameObject);
             _resourceTexts.Clear();
 
+            AddBackdrop();
+
             foreach (var type in HudTypes)
                 CreateResourceUI(type, playerResource.GetResource(type));
 
             var hint = Instantiate(_resourcePrefab, _container);
             hint.text = "<size=80%><color=#BBBBBB>I - inventar</color></size>";
+        }
+
+        /// <summary>Dark box that fits the rows, so the text stays readable over bright trees.</summary>
+        private void AddBackdrop()
+        {
+            if (_container.TryGetComponent(out Image _) || !_container.TryGetComponent(out VerticalLayoutGroup layout)) return;
+
+            ((RectTransform)_container).anchoredPosition = new Vector2(20f, -20f);
+            layout.padding = new RectOffset(14, 14, 8, 8);
+            layout.spacing = 4f;
+            layout.childControlWidth = layout.childControlHeight = true;
+
+            var fitter = _container.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var backdrop = _container.gameObject.AddComponent<Image>();
+            backdrop.color = RuntimeUIFactory.HudBackdrop;
+            backdrop.raycastTarget = false;
         }
 
         private void CreateResourceUI(ResourceType type, int amount)

@@ -30,11 +30,12 @@ namespace UI.Runtime
         public static ScreenMessageUI Create(Transform canvas)
         {
             var rect = RuntimeUIFactory.CreateRect("ScreenMessage", canvas, new Vector2(0.5f, 0.5f),
-                new Vector2(0.5f, 0.5f), new Vector2(0f, 120f), new Vector2(900f, 90f));
+                new Vector2(0.5f, 0.5f), new Vector2(0f, 210f), new Vector2(900f, 90f));
             var ui = rect.gameObject.AddComponent<ScreenMessageUI>();
             ui._group = rect.gameObject.AddComponent<CanvasGroup>();
             ui._group.alpha = 0f;
-            ui._text = RuntimeUIFactory.CreateText("Text", rect, 38f);
+            ui._text = RuntimeUIFactory.CreateHudLabel("Label", rect, new Vector2(0.5f, 0.5f), Vector2.zero, 36f,
+                TextAlignmentOptions.Center);
             ui._text.fontStyle = FontStyles.Bold;
             return ui;
         }
@@ -51,7 +52,7 @@ namespace UI.Runtime
 
         private void ShowInternal(string message, float duration)
         {
-            _text.text = message;
+            RuntimeUIFactory.SetHudText(_text, message);
             _hideAt = Time.unscaledTime + duration;
             _group.alpha = 1f;
         }

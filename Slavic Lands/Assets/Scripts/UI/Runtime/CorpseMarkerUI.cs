@@ -14,6 +14,7 @@ namespace UI.Runtime
     public class CorpseMarkerUI : MonoBehaviour
     {
         private const float EdgeMargin = 70f;
+        private const float BottomMargin = 270f;    // stays above the bars and the quick slots
 
         private RectTransform _root;
         private RectTransform _arrow;
@@ -108,7 +109,8 @@ namespace UI.Runtime
                 Vector2 half = center - new Vector2(EdgeMargin, EdgeMargin);
                 float scale = Mathf.Min(Mathf.Abs(half.x / Mathf.Max(0.0001f, Mathf.Abs(dir.x))),
                                         Mathf.Abs(half.y / Mathf.Max(0.0001f, Mathf.Abs(dir.y))));
-                _root.anchoredPosition = center + dir * scale + dir * bob;
+                Vector2 position = center + dir * scale + dir * bob;
+                _root.anchoredPosition = new Vector2(position.x, Mathf.Max(position.y, BottomMargin));
 
                 float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
                 _arrow.localRotation = Quaternion.Euler(0f, 0f, angle - 45f);

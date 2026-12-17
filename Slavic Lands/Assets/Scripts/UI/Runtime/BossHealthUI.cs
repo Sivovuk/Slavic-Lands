@@ -23,7 +23,7 @@ namespace UI.Runtime
             _instance = canvas.gameObject.AddComponent<BossHealthUI>();
 
             var root = RuntimeUIFactory.CreateRect("BossBar", canvas.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -40f), new Vector2(900f, 70f));
+                new Vector2(0f, -25f), new Vector2(860f, 70f));
             _instance._root = root.gameObject;
 
             _instance._name = RuntimeUIFactory.CreateText("Name", root, 30f);
@@ -31,7 +31,7 @@ namespace UI.Runtime
             nameRect.anchorMin = new Vector2(0f, 0.5f);
             nameRect.anchorMax = Vector2.one;
 
-            var barBg = RuntimeUIFactory.CreateRect("Bar", root, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(900f, 26f));
+            var barBg = RuntimeUIFactory.CreateRect("Bar", root, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(860f, 26f));
             RuntimeUIFactory.CreateImage("Background", barBg, new Color(0f, 0f, 0f, 0.7f));
             _instance._fill = RuntimeUIFactory.CreateFill("Fill", barBg, new Color(0.75f, 0.1f, 0.1f), Image.FillMethod.Horizontal);
             _instance._root.SetActive(false);

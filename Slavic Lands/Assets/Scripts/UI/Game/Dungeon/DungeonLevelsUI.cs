@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Core;
 using Gameplay.Dungeon;
 using TMPro;
+using UI.Runtime;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -10,7 +11,7 @@ namespace UI.Game.Dungeon
 {
     /// <summary>
     /// Dungeon travel menu (E at an entrance or exit). Button 0 = surface, button i = dungeon level i.
-    /// Locked levels are greyed out. Esc closes the menu.
+    /// The current level is gold, locked levels are dark. Esc closes the menu.
     /// </summary>
     public class DungeonLevelsUI : MonoBehaviour
     {
@@ -18,6 +19,7 @@ namespace UI.Game.Dungeon
         [SerializeField] private List<Button> _levels = new List<Button>();
 
         private GameObject _player;
+        private bool _styled;
 
         public static DungeonLevelsUI Instance;
 
@@ -66,8 +68,8 @@ namespace UI.Game.Dungeon
         public void Open(GameObject player)
         {
             _player = player;
-            UpdateLevelsUI();
             _panel.SetActive(true);
+            UpdateLevelsUI();
             UIInputBlocker.SetBlocked(this, true);
         }
 
@@ -77,10 +79,7 @@ namespace UI.Game.Dungeon
             UIInputBlocker.SetBlocked(this, false);
         }
 
-        /// <summary>
-        /// Phase 4: the scene has buttons for the surface + 3 levels. Missing ones (levels 4-12) are cloned from the
-        /// last button and laid out in columns of 7 (or by the parent's layout group, if it has one).
-        /// </summary>
+        /// <summary>The scene has buttons for the surface + 3 levels; the missing ones are cloned from the last button.</summary>
         private void EnsureButtons(int needed)
         {
             if (_levels.Count == 0 || _levels.Count >= needed) return;
@@ -88,40 +87,81 @@ namespace UI.Game.Dungeon
             var template = _levels[_levels.Count - 1];
             if (template == null) return;
 
-            var parent = template.transform.parent;
-            bool hasLayout = parent != null && parent.GetComponent<LayoutGroup>() != null;
-            var first = _levels[0] != null ? (RectTransform)_levels[0].transform : (RectTransform)template.transform;
-            var second = _levels.Count > 1 && _levels[1] != null ? (RectTransform)_levels[1].transform : first;
-            Vector2 step = second.anchoredPosition - first.anchoredPosition;
-            if (step == Vector2.zero) step = new Vector2(0f, -(first.rect.height + 10f));
-            float columnWidth = first.rect.width + 20f;
-            const int perColumn = 7;
-
             for (int i = _levels.Count; i < needed; i++)
             {
-                var clone = Instantiate(template, parent);
-                clone.name = $"{template.name}_{i}";
+                var clone = Instantiate(template, template.transform.parent);
+                clone.name = $"LevelUI {i}";
                 // Fresh event: the template's persistent call would select its own level.
                 clone.onClick = new Button.ButtonClickedEvent();
                 int level = i;
                 clone.onClick.AddListener(() => SelectLevel(level));
-
-                if (!hasLayout)
-                {
-                    var rect = (RectTransform)clone.transform;
-                    rect.anchoredPosition = first.anchoredPosition + step * (i % perColumn) + new Vector2(columnWidth * (i / perColumn), 0f);
-                }
-
                 _levels.Add(clone);
             }
+        }
 
-            if (!hasLayout)
+        /// <summary>Parchment window: the surface in its own row, below it the levels in rows of four.</summary>
+        private void ApplyLook()
+        {
+            if (_styled || _levels.Count == 0 || _levels[0] == null) return;
+            _styled = true;
+
+            const float buttonHeight = 74f;
+            const float gap = 16f;
+
+            var grid = _levels[0].transform.parent.GetComponent<GridLayoutGroup>();
+            var gridRect = (RectTransform)grid.transform;
+            if (grid.TryGetComponent(out Image oldBackground)) oldBackground.enabled = false;
+
+            var center = new Vector2(0.5f, 0.5f);
+            var window = RuntimeUIFactory.CreateRect("Window", gridRect.parent, center, center, Vector2.zero, new Vector2(1000f, 620f));
+            window.SetSiblingIndex(gridRect.GetSiblingIndex());
+            RuntimeUIFactory.StyleWindow(window, new Color(0.12f, 0.1f, 0.08f, 0.97f));
+
+            var title = RuntimeUIFactory.CreateText("Title", window, 40f);
+            Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -62f), new Vector2(700f, 60f));
+            title.text = "Tamnica";
+
+            var hint = RuntimeUIFactory.CreateText("Hint", window, 20f);
+            Place(hint.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 62f), new Vector2(860f, 32f));
+            hint.text = "Zlatno: ovde si. Zatamnjeno: zaključan nivo.";
+            hint.color = new Color(0.87f, 0.8f, 0.69f);
+
+            RuntimeUIFactory.CreateButton("Close", window, "X", Close, Vector2.one, new Vector2(-65f, -62f), new Vector2(50f, 50f), 30f);
+
+            Place(gridRect, center, new Vector2(0f, -10f), new Vector2(868f, 4f * buttonHeight + 3f * gap));
+            grid.padding = new RectOffset(0, 0, Mathf.RoundToInt(buttonHeight + gap), 0);
+            grid.cellSize = new Vector2(205f, buttonHeight);
+            grid.spacing = new Vector2(gap, gap);
+            grid.startAxis = GridLayoutGroup.Axis.Horizontal;
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = 4;
+            grid.childAlignment = TextAnchor.UpperCenter;
+
+            foreach (var button in _levels)
             {
-                // Re-place the original buttons too, so columns line up.
-                for (int i = 0; i < _levels.Count && i < perColumn; i++)
-                    if (_levels[i] != null)
-                        ((RectTransform)_levels[i].transform).anchoredPosition = first.anchoredPosition + step * i;
+                if (button == null) continue;
+                RuntimeUIFactory.StyleButton(button);
+
+                var label = button.GetComponentInChildren<TMP_Text>(true);
+                if (label == null) continue;
+                label.enableAutoSizing = false;
+                label.fontSize = 28f;
+                label.color = Color.white;
+                label.outlineWidth = 0.2f;
+                label.outlineColor = new Color32(0, 0, 0, 200);
             }
+
+            var surface = _levels[0].gameObject.AddComponent<LayoutElement>();
+            surface.ignoreLayout = true;
+            Place((RectTransform)surface.transform, new Vector2(0.5f, 1f), new Vector2(0f, -buttonHeight / 2f), new Vector2(868f, buttonHeight));
+        }
+
+        private static void Place(RectTransform rect, Vector2 anchor, Vector2 position, Vector2 size)
+        {
+            rect.anchorMin = rect.anchorMax = anchor;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = position;
+            rect.sizeDelta = size;
         }
 
         public void UpdateLevelsUI()
@@ -130,6 +170,7 @@ namespace UI.Game.Dungeon
             if (manager == null) return;
 
             EnsureButtons(manager.Levels.Count);
+            if (IsOpen) ApplyLook(); // TMP outlines need an active object
 
             for (int i = 0; i < _levels.Count; i++)
             {
@@ -140,13 +181,14 @@ namespace UI.Game.Dungeon
                 _levels[i].gameObject.SetActive(exists);
                 _levels[i].interactable = unlocked;
 
+                _levels[i].GetComponent<Image>().color =
+                    i == manager.CurrentLevel ? RuntimeUIFactory.ButtonActiveColor : RuntimeUIFactory.ButtonColor;
+
                 var label = _levels[i].GetComponentInChildren<TMP_Text>(true);
                 if (label != null)
                 {
-                    string text = DungeonManager.GetLevelLabel(i);
-                    if (i == manager.CurrentLevel) text += " (ovde si)";
-                    else if (!unlocked) text += " - zaključan";
-                    label.text = text;
+                    label.text = DungeonManager.GetLevelLabel(i);
+                    label.color = unlocked ? Color.white : new Color(0.62f, 0.55f, 0.47f);
                 }
             }
         }

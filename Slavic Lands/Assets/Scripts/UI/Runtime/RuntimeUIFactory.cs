@@ -95,21 +95,79 @@ namespace UI.Runtime
             Vector2 anchor, Vector2 anchoredPosition, Vector2 size, float fontSize = 26f)
         {
             var rect = CreateRect(name, parent, anchor, new Vector2(0.5f, 0.5f), anchoredPosition, size);
-            var image = rect.gameObject.AddComponent<Image>();
-            image.sprite = WhiteSprite;
-            image.color = new Color(0.32f, 0.24f, 0.16f, 1f);
-
+            rect.gameObject.AddComponent<Image>();
             var button = rect.gameObject.AddComponent<Button>();
-            var colors = button.colors;
-            colors.highlightedColor = new Color(1.25f, 1.2f, 1.1f);
-            colors.pressedColor = new Color(0.8f, 0.8f, 0.8f);
-            colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.6f);
-            button.colors = colors;
+            StyleButton(button);
             if (onClick != null) button.onClick.AddListener(onClick);
 
             var text = CreateText("Label", rect, fontSize);
             text.text = label;
             return button;
+        }
+
+        /// <summary>Brown of every button on the parchment windows.</summary>
+        public static readonly Color ButtonColor = new Color(0.32f, 0.24f, 0.16f, 1f);
+
+        /// <summary>The chosen tab / the level the player is on.</summary>
+        public static readonly Color ButtonActiveColor = new Color(0.68f, 0.45f, 0.14f, 1f);
+
+        /// <summary>Gives a button (also one from the scene) the colours of the parchment windows.</summary>
+        public static void StyleButton(Button button)
+        {
+            var image = button.GetComponent<Image>();
+            image.sprite = WhiteSprite;
+            image.type = Image.Type.Simple;
+            image.color = ButtonColor;
+
+            var colors = button.colors;
+            colors.normalColor = colors.selectedColor = Color.white;
+            colors.highlightedColor = new Color(1.25f, 1.2f, 1.1f);
+            colors.pressedColor = new Color(0.8f, 0.8f, 0.8f);
+            colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.6f);
+            button.colors = colors;
+        }
+
+        /// <summary>Dark backdrop behind HUD texts.</summary>
+        public static readonly Color HudBackdrop = new Color(0.06f, 0.05f, 0.04f, 0.6f);
+
+        /// <summary>
+        /// HUD text on a dark backdrop that always fits the text (stays readable over bright trees).
+        /// Hide / show the whole label with <see cref="SetHudText"/>.
+        /// </summary>
+        public static TextMeshProUGUI CreateHudLabel(string name, Transform parent, Vector2 anchor, Vector2 anchoredPosition,
+            float fontSize, TextAlignmentOptions alignment)
+        {
+            // The pivot follows the anchor, so the label grows away from its screen edge.
+            var box = CreateRect(name, parent, anchor, anchor, anchoredPosition, Vector2.zero);
+            var image = box.gameObject.AddComponent<Image>();
+            // No sprite: its size would count as the preferred size of the box.
+            image.color = HudBackdrop;
+            image.raycastTarget = false;
+
+            var layout = box.gameObject.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(14, 14, 8, 8);
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandWidth = layout.childForceExpandHeight = true;
+
+            var fitter = box.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var label = CreateText("Text", box, fontSize, alignment);
+            label.gameObject.AddComponent<LayoutElement>();
+            return label;
+        }
+
+        /// <summary>Sets the text of a <see cref="CreateHudLabel"/> label; an empty text hides its backdrop too.
+        /// Text wider than the parent rect wraps.</summary>
+        public static void SetHudText(TMP_Text label, string text)
+        {
+            label.text = text;
+            var box = label.transform.parent.gameObject;
+            float maxWidth = ((RectTransform)box.transform.parent).rect.width - 28f;
+            label.GetComponent<LayoutElement>().preferredWidth =
+                Mathf.Min(label.GetPreferredValues(text, float.PositiveInfinity, float.PositiveInfinity).x + 1f, maxWidth);
+            bool visible = !string.IsNullOrEmpty(text);
+            if (box.activeSelf != visible) box.SetActive(visible);
         }
 
         /// <summary>

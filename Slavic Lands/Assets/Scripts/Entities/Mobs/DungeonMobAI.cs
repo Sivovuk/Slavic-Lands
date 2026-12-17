@@ -63,6 +63,15 @@ namespace Entities
         [SerializeField, Range(0f, 90f)] private float _spreadAngle = 15f;
         [SerializeField, Min(0.1f)] private float _projectileSize = 0.3f;
 
+        [Header("Ranged art (optional, e.g. Zmaj's fireball)")]
+        [Tooltip("Animation frames of the projectile, drawn facing right. Empty = coloured square.")]
+        [SerializeField] private Sprite[] _projectileFrames;
+        [SerializeField, Min(0.1f)] private float _projectileArtScale = 1f;
+        [Tooltip("Where the projectile leaves the body (world units, x = towards the target). Used only with art.")]
+        [SerializeField] private Vector2 _muzzle = new Vector2(0f, 0.5f);
+        [Tooltip("Wind-up of the ranged attack. 0 = same as the melee wind-up.")]
+        [SerializeField, Min(0f)] private float _rangedWindUp;
+
         [Header("Hover (never lands)")]
         [SerializeField] private bool _hover;
         [SerializeField] private float _hoverHeight = 4f;
@@ -114,6 +123,7 @@ namespace Entities
         private int _attackCounter;
         private bool _enraged;
         private AttackTelegraph _telegraph;
+        private SpriteRenderer _muzzleCharge;
         private Color _currentTelegraphColor = new Color(1f, 0.25f, 0.25f);
 
         private float _homeX;
@@ -419,20 +429,23 @@ namespace Entities
             _lungeVelocity = 0f;
             CurrentAttack = AttackAnim.Ranged;
 
-            yield return Telegraph(_windUp, AttackTelegraph.Kind.Ranged);
+            yield return Telegraph(_rangedWindUp > 0f ? _rangedWindUp : _windUp, AttackTelegraph.Kind.Ranged);
 
             if (_target != null)
             {
-                Vector2 from = (Vector2)transform.position + Vector2.up * 0.5f;
+                Vector2 from = HasProjectileArt ? MuzzlePosition() : (Vector2)transform.position + Vector2.up * 0.5f;
                 Vector2 aim = ((Vector2)_target.position + Vector2.up * 0.6f) - from;
+                // A long neck can reach past a close target: never shoot backwards or straight down.
+                if (HasProjectileArt) aim.x = FacingSign() * Mathf.Max(1.5f, aim.x * FacingSign());
                 int count = Mathf.Max(1, _projectileCount);
                 GameAudio.AudioManager.Play(GameAudio.SoundId.MobShot, transform.position);
                 for (int i = 0; i < count; i++)
                 {
                     float angle = count == 1 ? 0f : Mathf.Lerp(-_spreadAngle, _spreadAngle, i / (float)(count - 1));
                     Vector2 dir = Quaternion.Euler(0f, 0f, angle) * aim;
-                    MobProjectile.Spawn(from, dir, _projectileSpeed, _damage, gameObject, _projectileColor,
+                    var projectile = MobProjectile.Spawn(from, dir, _projectileSpeed, _damage, gameObject, _projectileColor,
                         _projectileSize, _slowMultiplier, _slowDuration);
+                    if (HasProjectileArt) projectile.SetArt(_projectileFrames, _projectileArtScale, MuzzleSortingOrder);
                 }
             }
 
@@ -452,6 +465,9 @@ namespace Entities
                 ? _telegraphColor
                 : AttackTelegraph.ColorOf(kind);
 
+            bool charging = kind == AttackTelegraph.Kind.Ranged && HasProjectileArt;
+            if (charging) _currentTelegraphColor = _projectileColor; // the body glows like the fire it is about to spit
+
             // Body blinks faster towards the hit.
             float end = Time.time + duration;
             while (Time.time < end)
@@ -459,11 +475,59 @@ namespace Entities
                 float left = end - Time.time;
                 float rate = Mathf.Lerp(22f, 8f, Mathf.Clamp01(left / Mathf.Max(0.01f, duration)));
                 SetTint(Mathf.Sin(Time.time * rate) > -0.3f);
+                if (charging) ShowMuzzleCharge(1f - Mathf.Clamp01(left / Mathf.Max(0.01f, duration)));
                 yield return null;
             }
 
             SetTint(false);
+            HideMuzzleCharge();
             _telegraph.Hide();
+        }
+
+        // --- PROJECTILE ART (fireball growing in the mouth during the wind-up) ---
+
+        private bool HasProjectileArt => _projectileFrames != null && _projectileFrames.Length > 0;
+
+        private int MuzzleSortingOrder => (_renderers.Length > 0 && _renderers[0] != null ? HighestSortingOrder() : 8) + 1;
+
+        private int HighestSortingOrder()
+        {
+            int highest = int.MinValue;
+            foreach (var r in _renderers)
+                if (r != null) highest = Mathf.Max(highest, r.sortingOrder);
+            return highest;
+        }
+
+        private Vector2 MuzzlePosition() =>
+            (Vector2)transform.position + new Vector2(_muzzle.x * FacingSign(), _muzzle.y);
+
+        private void ShowMuzzleCharge(float progress)
+        {
+            if (_muzzleCharge == null)
+            {
+                _muzzleCharge = new GameObject("MuzzleCharge").AddComponent<SpriteRenderer>();
+                _muzzleCharge.sortingOrder = MuzzleSortingOrder;
+            }
+
+            float facing = FacingSign();
+            float size = _projectileArtScale * Mathf.Lerp(0.25f, 1.3f, progress) * (1f + Mathf.Sin(Time.time * 30f) * 0.08f);
+            _muzzleCharge.gameObject.SetActive(true);
+            _muzzleCharge.sprite = _projectileFrames[(int)(Time.time * 12f) % _projectileFrames.Length];
+            _muzzleCharge.flipX = facing < 0f;
+            _muzzleCharge.transform.position = MuzzlePosition();
+            _muzzleCharge.transform.localScale = new Vector3(size, size, 1f);
+        }
+
+        private void HideMuzzleCharge()
+        {
+            if (_muzzleCharge != null) _muzzleCharge.gameObject.SetActive(false);
+        }
+
+        private void OnDisable() => HideMuzzleCharge();
+
+        private void OnDestroy()
+        {
+            if (_muzzleCharge != null) Destroy(_muzzleCharge.gameObject);
         }
 
         private void FinishAttack()
@@ -478,6 +542,7 @@ namespace Entities
         {
             StopCoroutine(_attackRoutine);
             SetTint(false);
+            HideMuzzleCharge();
             if (_telegraph != null) _telegraph.Hide();
             FinishAttack();
         }

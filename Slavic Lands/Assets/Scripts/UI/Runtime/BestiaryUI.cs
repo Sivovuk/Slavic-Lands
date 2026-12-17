@@ -58,14 +58,14 @@ namespace UI.Runtime
             RuntimeUIFactory.StyleWindow(window, new Color(0.16f, 0.12f, 0.08f, 0.97f));
 
             var header = RuntimeUIFactory.CreateText("Header", window, 40f);
-            SetRect(header.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -45f), new Vector2(1000f, 60f));
+            SetRect(header.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -52f), new Vector2(600f, 60f));
             header.text = "Bestijarijum";
 
             _counter = RuntimeUIFactory.CreateText("Counter", window, 22f, TextAlignmentOptions.Left);
-            SetRect(_counter.rectTransform, new Vector2(0f, 1f), new Vector2(200f, -45f), new Vector2(320f, 40f));
+            SetRect(_counter.rectTransform, new Vector2(0f, 1f), new Vector2(208f, -52f), new Vector2(320f, 40f));
             _counter.color = new Color(0.85f, 0.8f, 0.7f);
 
-            RuntimeUIFactory.CreateButton("Close", window, "X", Hide, new Vector2(1f, 1f), new Vector2(-35f, -35f), new Vector2(50f, 50f), 30f);
+            RuntimeUIFactory.CreateButton("Close", window, "X", Hide, new Vector2(1f, 1f), new Vector2(-60f, -52f), new Vector2(50f, 50f), 30f);
 
             // Creature list: two columns of buttons on the left.
             var entries = BestiarySO.Load().Entries;
@@ -75,22 +75,22 @@ namespace UI.Runtime
                 int column = i / 9;
                 int row = i % 9;
                 var button = RuntimeUIFactory.CreateButton($"Entry_{entry.Kind}", window, "???", () => Select(entry),
-                    new Vector2(0f, 1f), new Vector2(125f + column * 230f, -130f - row * 70f), new Vector2(215f, 58f), 22f);
+                    new Vector2(0f, 1f), new Vector2(150f + column * 222f, -130f - row * 69f), new Vector2(208f, 56f), 22f);
                 _rows.Add((entry, button, button.GetComponentInChildren<TextMeshProUGUI>()));
             }
 
             // Detail page on the right.
             var page = RuntimeUIFactory.CreateRect("Page", window, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f),
-                new Vector2(-40f, -30f), new Vector2(660f, 660f));
+                new Vector2(-48f, -23f), new Vector2(650f, 610f));
             var pageBg = page.gameObject.AddComponent<Image>();
             pageBg.sprite = RuntimeUIFactory.WhiteSprite;
             pageBg.color = new Color(1f, 0.95f, 0.85f, 0.06f);
 
             _title = RuntimeUIFactory.CreateText("Title", page, 34f, TextAlignmentOptions.TopLeft);
-            SetRect(_title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -50f), new Vector2(600f, 70f));
+            SetRect(_title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -45f), new Vector2(590f, 50f));
 
             _body = RuntimeUIFactory.CreateText("Body", page, 24f, TextAlignmentOptions.TopLeft);
-            SetRect(_body.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -40f), new Vector2(600f, 520f));
+            SetRect(_body.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -35f), new Vector2(590f, 500f));
         }
 
         private static void SetRect(RectTransform rect, Vector2 anchor, Vector2 position, Vector2 size)

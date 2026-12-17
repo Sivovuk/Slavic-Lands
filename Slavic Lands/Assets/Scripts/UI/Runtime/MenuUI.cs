@@ -96,37 +96,55 @@ namespace UI.Runtime
             return window;
         }
 
-        private static Button AddButton(RectTransform window, string label, UnityEngine.Events.UnityAction onClick, float y,
-            float width = 380f)
+        /// <summary>Evenly spaced buttons in the middle of the window; a hidden one leaves no gap.</summary>
+        private static Button[] AddButtonColumn(RectTransform window, float top, float bottom,
+            params (string label, UnityEngine.Events.UnityAction onClick)[] items)
         {
-            return RuntimeUIFactory.CreateButton(label, window, label, onClick, new Vector2(0.5f, 1f), new Vector2(0f, y),
-                new Vector2(width, 62f), 28f);
+            var column = RuntimeUIFactory.CreateRect("Buttons", window, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+                Vector2.zero, Vector2.zero);
+            RuntimeUIFactory.Stretch(column);
+            column.offsetMax = new Vector2(0f, -top);
+            column.offsetMin = new Vector2(0f, bottom);
+
+            var layout = column.gameObject.AddComponent<VerticalLayoutGroup>();
+            layout.spacing = 18f;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = layout.childControlHeight = false;
+            layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+
+            var buttons = new Button[items.Length];
+            for (int i = 0; i < items.Length; i++)
+                buttons[i] = RuntimeUIFactory.CreateButton(items[i].label, column, items[i].label, items[i].onClick,
+                    new Vector2(0.5f, 1f), Vector2.zero, new Vector2(380f, 62f), 28f);
+            return buttons;
         }
 
         private void BuildMain(Transform parent)
         {
-            var window = CreateWindow(parent, Page.Main, new Vector2(560f, 620f), "Slovenske zemlje", 52f);
+            var window = CreateWindow(parent, Page.Main, new Vector2(600f, 640f), "Slovenske zemlje", 52f);
 
             var subtitle = RuntimeUIFactory.CreateText("Subtitle", window, 22f);
             SetRect(subtitle.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -110f), new Vector2(500f, 36f));
             subtitle.text = "selo, šuma i tamnica od dvanaest nivoa";
             subtitle.color = new Color(0.85f, 0.78f, 0.62f);
 
-            _continueButton = AddButton(window, "Nastavi", Resume, -190f);
-            AddButton(window, "Nova igra", AskNewGame, -270f);
-            AddButton(window, "Podešavanja", () => OpenSub(Page.Settings), -350f);
-            AddButton(window, "Kontrole", () => OpenSub(Page.Controls), -430f);
-            AddButton(window, "Izlaz", QuitGame, -510f);
+            _continueButton = AddButtonColumn(window, 145f, 50f,
+                ("Nastavi", Resume),
+                ("Nova igra", AskNewGame),
+                ("Podešavanja", () => OpenSub(Page.Settings)),
+                ("Kontrole", () => OpenSub(Page.Controls)),
+                ("Izlaz", QuitGame))[0];
         }
 
         private void BuildPause(Transform parent)
         {
             var window = CreateWindow(parent, Page.Pause, new Vector2(520f, 560f), "Pauza");
-            AddButton(window, "Nastavi", Resume, -140f);
-            AddButton(window, "Podešavanja", () => OpenSub(Page.Settings), -220f);
-            AddButton(window, "Kontrole", () => OpenSub(Page.Controls), -300f);
-            AddButton(window, "Sačuvaj i glavni meni", SaveAndMainMenu, -380f);
-            AddButton(window, "Sačuvaj i izađi", QuitGame, -460f);
+            AddButtonColumn(window, 100f, 40f,
+                ("Nastavi", Resume),
+                ("Podešavanja", () => OpenSub(Page.Settings)),
+                ("Kontrole", () => OpenSub(Page.Controls)),
+                ("Sačuvaj i glavni meni", SaveAndMainMenu),
+                ("Sačuvaj i izađi", QuitGame));
         }
 
         private void BuildConfirm(Transform parent)
@@ -134,7 +152,7 @@ namespace UI.Runtime
             var window = CreateWindow(parent, Page.ConfirmNewGame, new Vector2(680f, 360f), "Nova igra?");
             var text = RuntimeUIFactory.CreateText("Text", window, 24f);
             SetRect(text.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -150f), new Vector2(600f, 100f));
-            text.text = "Sav dosadašnji napredak biće obrisan:\nnivo, veštine, resursi, questovi i promene u svetu.";
+            text.text = "Sav dosadašnji napredak biće obrisan:\nnivo, veštine, resursi, questovi\ni promene u svetu.";
 
             RuntimeUIFactory.CreateButton("Yes", window, "Da, nova igra", StartNewGame, new Vector2(0.5f, 0f),
                 new Vector2(-150f, 60f), new Vector2(260f, 62f), 26f);
@@ -144,32 +162,53 @@ namespace UI.Runtime
 
         private void BuildControls(Transform parent)
         {
-            var window = CreateWindow(parent, Page.Controls, new Vector2(900f, 820f), "Kontrole");
-            var text = RuntimeUIFactory.CreateText("List", window, 24f, TextAlignmentOptions.TopLeft);
-            SetRect(text.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -400f), new Vector2(780f, 600f));
-            text.text =
-                "<color=#FFD27A>A / D</color>  kretanje\n" +
-                "<color=#FFD27A>Shift</color>  trčanje (troši izdržljivost)\n" +
-                "<color=#FFD27A>Space</color>  skok\n" +
-                "<color=#FFD27A>Shift + smer</color>, <color=#FFD27A>Space + smer</color>  izmicanje (dash)\n" +
-                "<color=#FFD27A>Levi klik</color>  napad, seča, kopanje, pucanje\n" +
-                "<color=#FFD27A>Desni klik</color>  blok štitom\n" +
-                "<color=#FFD27A>Q</color> (drži)  točak opreme\n" +
-                "<color=#FFD27A>1 / 2 / 3</color>  Zamah, Udarac štitom, Probojna strela\n" +
-                "<color=#FFD27A>E</color>  razgovor, tamnica, branje, svetilište\n" +
-                "<color=#FFD27A>I</color>  inventar      <color=#FFD27A>Tab</color>  profil i veštine      <color=#FFD27A>B</color>  Bestijarijum\n" +
-                "<color=#FFD27A>C</color>  izrada strela      <color=#FFD27A>F</color>  jedenje      <color=#FFD27A>V</color>  sadnja mladice\n" +
-                "<color=#FFD27A>Esc</color>  pauza";
+            var window = CreateWindow(parent, Page.Controls, new Vector2(900f, 800f), "Kontrole");
 
-            RuntimeUIFactory.CreateButton("Back", window, "Nazad", Back, new Vector2(0.5f, 0f), new Vector2(0f, 55f),
-                new Vector2(260f, 62f), 26f);
+            // Two columns: keys on the left, what they do on the right.
+            const float listTop = -110f;
+            const float listHeight = 570f;
+            var keys = RuntimeUIFactory.CreateText("Keys", window, 24f, TextAlignmentOptions.TopLeft);
+            SetRect(keys.rectTransform, new Vector2(0.5f, 1f), new Vector2(-250f, listTop - listHeight / 2f), new Vector2(280f, listHeight));
+            var text = RuntimeUIFactory.CreateText("List", window, 24f, TextAlignmentOptions.TopLeft);
+            SetRect(text.rectTransform, new Vector2(0.5f, 1f), new Vector2(150f, listTop - listHeight / 2f), new Vector2(500f, listHeight));
+            keys.lineSpacing = text.lineSpacing = 45f;
+            keys.textWrappingMode = text.textWrappingMode = TextWrappingModes.NoWrap;
+            keys.color = new Color(1f, 0.82f, 0.48f);
+
+            (string key, string action)[] controls =
+            {
+                ("A / D", "kretanje"),
+                ("Shift", "trčanje (troši izdržljivost)"),
+                ("Space", "skok"),
+                ("Shift / Space + smer", "izmicanje (dash)"),
+                ("Levi klik", "napad, seča, kopanje, pucanje"),
+                ("Desni klik", "blok štitom"),
+                ("Q (drži)", "točak opreme"),
+                ("1 / 2 / 3", "Zamah, Udarac štitom, Probojna strela"),
+                ("E", "razgovor, tamnica, branje, svetilište"),
+                ("I", "inventar"),
+                ("Tab", "profil i veštine"),
+                ("B", "Bestijarijum"),
+                ("C", "izrada strela"),
+                ("F", "jedenje"),
+                ("V", "sadnja mladice"),
+                ("Esc", "pauza")
+            };
+            foreach (var (key, action) in controls)
+            {
+                keys.text += key + "\n";
+                text.text += action + "\n";
+            }
+
+            RuntimeUIFactory.CreateButton("Back", window, "Nazad", Back, new Vector2(0.5f, 0f), new Vector2(0f, 65f),
+                new Vector2(260f, 60f), 26f);
         }
 
         private void BuildSettings(Transform parent)
         {
-            var window = CreateWindow(parent, Page.Settings, new Vector2(860f, 900f), "Podešavanja");
+            var window = CreateWindow(parent, Page.Settings, new Vector2(880f, 850f), "Podešavanja");
             var s = GameSettings.Current;
-            float y = -130f;
+            float y = -110f;
 
             AddSection(window, "Zvuk", ref y);
             AddVolume(window, "Glavna jačina", () => s.MasterVolume, v => s.MasterVolume = v, ref y);
@@ -191,8 +230,8 @@ namespace UI.Runtime
             AddToggle(window, "Zastoj pri udarcu", () => s.HitStop, v => s.HitStop = v, ref y);
             AddToggle(window, "Brojevi štete", () => s.DamageNumbers, v => s.DamageNumbers = v, ref y);
 
-            RuntimeUIFactory.CreateButton("Back", window, "Nazad", Back, new Vector2(0.5f, 0f), new Vector2(0f, 50f),
-                new Vector2(260f, 62f), 26f);
+            RuntimeUIFactory.CreateButton("Back", window, "Nazad", Back, new Vector2(0.5f, 0f), new Vector2(0f, 62f),
+                new Vector2(260f, 56f), 26f);
         }
 
         private static void AddSection(RectTransform window, string title, ref float y)
@@ -200,7 +239,7 @@ namespace UI.Runtime
             var text = RuntimeUIFactory.CreateText(title, window, 26f, TextAlignmentOptions.Left);
             SetRect(text.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, y), new Vector2(740f, 40f));
             text.text = $"<color=#FFD27A>{title}</color>";
-            y -= 46f;
+            y -= 42f;
         }
 
         /// <summary>One settings row: label on the left, "&lt; value &gt;" on the right.</summary>
@@ -223,13 +262,13 @@ namespace UI.Runtime
             }
 
             RuntimeUIFactory.CreateButton(label + "_Less", window, "<", () => Change(-1), new Vector2(0.5f, 1f),
-                new Vector2(100f, y), new Vector2(50f, 42f), 26f);
+                new Vector2(100f, y), new Vector2(50f, 38f), 26f);
             RuntimeUIFactory.CreateButton(label + "_More", window, ">", () => Change(1), new Vector2(0.5f, 1f),
-                new Vector2(360f, y), new Vector2(50f, 42f), 26f);
+                new Vector2(360f, y), new Vector2(50f, 38f), 26f);
 
             _settingRefreshers.Add(Refresh);
             Refresh();
-            y -= 50f;
+            y -= 45f;
         }
 
         private void AddVolume(RectTransform window, string label, Func<float> get, Action<float> set, ref float y) =>

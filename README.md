@@ -95,11 +95,13 @@ Kod koji je napisan unapred za kasnije faze stoji u `_Parked/` (van Unity projek
 
 - **Resursi:** drvo (bukva, breza, hrast, bor), kamen, ugalj, gvožđe, zlato, kristal, koža, meso, perje, mladice, strele, lekovite biljke, groš (valuta). Trofeji za svetilišta: vučja, medveđa i jelenja koža (po jedna od svake ulovljene životinje). Kamen i ruda se vraćaju u stenu s vremenom. Drveće se vraća samo ako posadiš mladicu.
 - **Životinje:** vuk, medved, jelen, zec, orao. Agresivne životinje najavljuju napad (0,35 s) i noću vide dalje i udaraju jače.
-- **Tamnica:** 12 nivoa. Do izlaza nivoa N otključava se nivo N+1. Sadržaj nivoa se generiše pri svakom ulasku. Izlaz nivoa sa bosom je zapečaćen dok bos ne padne.
+- **Tamnica:** 12 nivoa. Do izlaza nivoa N otključava se nivo N+1. Sadržaj nivoa se generiše pri svakom ulasku. Izlaz nivoa sa bosom je zapečaćen dok bos ne padne. U sceni su nivoi `Dungeon/Levels/Dungeon_Level_01` do `_12`, svi instance prefaba `DungeonLevel` sa istim grupama: `Ground`, `Passages` (`Entrance_Up`, `Entrance_Down`, `Exit`), `SpawnPoints` (`Spawn_01`–`Spawn_10`), `Resources`, `Mobs`. Ulaz sa površine je `Dungeon/Surface/Entrance_Surface`. Meni za biranje nivoa: Površina, Nivo 1–12; zlatno je trenutni nivo, zatamnjeni su zaključani.
+- **Zmaj (12):** izbliza grize, izdaleka bljuje 3 vatrene lopte u lepezi od 15°. Pre paljbe 0,75 s raste plamen u čeljustima i telo pocrveni.
+- **Strele:** obična i Probojna strela okrenute su u pravcu leta; Probojna je veća, sa svetlim vrhom i tirkiznim tragom.
 - **Loot u tamnici (Faza 9):** svaki mob pored XP-a baca rude po šansi (ugalj, gvožđe, zlato), od 8. nivoa i kristale, a retko i trofej. Patuljak sigurno daje zlato, gvožđe i trofej, a Zmaj zmajevu krljušt, kristale, zlato i trofeje. Tabele su u `Assets/Data/Resource/Mobs` (polje *Loot Table*). Trgovac otkupljuje trofeje (35), krljušt (180) i kože za svetilišta.
-- **Inventar (I):** mreža slotova sa nazivom i količinom; boja okvira je kategorija. Kad predmet (`ItemSO`) dobije ikonicu, ona zamenjuje inicijale, bez izmene koda. HUD gore levo pokazuje samo groš i strele.
+- **Inventar (I):** mreža slotova sa nazivom i količinom; boja okvira je kategorija. Kad predmet (`ItemSO`) dobije ikonicu, ona zamenjuje inicijale, bez izmene koda. HUD gore levo pokazuje samo groš i strele, a gore desno sat, aktivan quest i blagoslov.
 - **Smrt:** resursi ostaju na mestu smrti (leš sa svetlosnim stubom i strelicom na ivici ekrana). Kad ih pokupiš, vraćaju se.
-- **Selo:** starešina Radomir (lanac questova), kovač (nadogradnja 5 slotova × 3 nivoa), trgovac, kuvarica (kuvano meso, napici), seljani sa savetima.
+- **Selo:** starešina Radomir (lanac od 19 questova; 10–19 vode kroz nivoe tamnice 4–12, do Zmaja), kovač (nadogradnja 5 slotova × 3 nivoa), trgovac, kuvarica (kuvano meso, napici), seljani sa savetima. Prodavnica ima kartice Kupi i Prodaj (količina ili „Sve“); kovač samo otkupljuje rude. Prozor prodavnice se pravi u kodu (`ShopUIController`), u istom pergament stilu kao kovačnica.
 - **Svetilišta:** četiri, u šumi (pored jazbine svoje životinje kad ona postoji). E prinosi prvu žrtvu koju imaš i daje blagoslov na 6 minuta. Novi blagoslov zamenjuje stari. Vrednosti su u `Assets/Resources/Shrines`.
 
   | Svetilište | Žrtva | Blagoslov |
@@ -122,13 +124,16 @@ Slavic-Lands/
 ├─ _Parked/                kod za kasnije faze (van Unity-ja)
 └─ Slavic Lands/           Unity projekat
    └─ Assets/
-      ├─ _Production/      art, animacije, muzika, zvuci i fontovi preneti iz starog projekta (izvor; povezani su životinje, mobovi, seljani, drveće, stene i rude, kuće, palisada, ulaz u tamnicu, ognjište, kovačnica, pozadina, podovi i prolazi tamnice, ikone predmeta, Pixel font, pergament prozori i novčić za Groš u HUD-u; UI art je u Resources/UI/UIArt)
-      ├─ Animations/       Player/ i Entities/<Vrsta>/ (čisti sprite klipovi + kontroler bez tranzicija za svaku životinju i moba; klipovi seljana)
+      ├─ Animations/       Player/ i Entities/<Vrsta>/ (čisti sprite klipovi + kontroler bez tranzicija za svaku životinju i moba; klipovi seljana), World/, Unused/ (stari klipovi i kontroleri iz prvog projekta, igra ih ne koristi)
+      ├─ Audio/            Music/ i Sounds/
       ├─ Data/             ScriptableObject asseti (entiteti, resursi, itemi, prodavnice, ekonomija, dijalozi)
+      ├─ Fonts/            Pixel (font igre) i stari pixelmix
       ├─ Prefabs/          igrač, životinje, mobovi, selo, tamnica, UI
-      ├─ Resources/        Audio/SoundLibrary (prazan slot = sintetizovani zvuk; muzika i deo zvukova su pravi klipovi iz `_Production`), Shrines/, Bestiary/, Villagers/ (muški i ženski kontroler seljana)
+      ├─ Resources/        Audio/SoundLibrary (prazan slot = sintetizovani zvuk; muzika i deo zvukova su pravi klipovi iz `Assets/Audio`), Shrines/, Bestiary/, Villagers/ (muški i ženski kontroler seljana)
       ├─ Scenes/           Village.unity (jedina scena: selo, šuma, tamnica)
       ├─ Settings/         Input System, URP
+      ├─ Sprites/          Animals/, Mobs/, Characters/, Player/, Buildings/, Dungeon/, Environment/ (drveće, stene, žbunje, tlo, pozadina), Items/, Ammo/, UI/, Common/ (jednobojni oblici); PSD izvori su u podfolderu PSD/ ili uz sprajt
+      ├─ _ThirdParty/      TextMesh Pro
       └─ Scripts/
          ├─ Audio/         AudioManager, SoundLibrarySO, proceduralni zvuk
          ├─ Combat/        projektili, feedback (hit-stop, brojevi, telegrafi)
@@ -180,7 +185,7 @@ Slavic-Lands/
 9. **Sav tekst koji igrač vidi je na srpskom, latinicom, ekavicom** (poruke, imena predmeta, dijalozi, UI). Valuta je *groš*, ruda je *gvožđe* (ne „željezo“), prodavnica je *prodavnica* (ne „trgovina“).
 
 ### Art
-10. **Sav art je pixel art:** sprajtovi se uvoze sa *Filter Mode: Point (no filter)* i *Compression: None*. Stari klipovi u `_Production` su samo izvor sprajtova; klipovi i kontroleri koje igra koristi su u `Assets/Animations`.
+10. **Sav art je pixel art:** sprajtovi se uvoze sa *Filter Mode: Point (no filter)* i *Compression: None*. Stari klipovi u `Assets/Animations/Unused` se ne koriste; klipovi i kontroleri koje igra koristi su u `Assets/Animations`.
 
 ### Rad na projektu
 11. **Faza po faza.** Sledeća faza počinje tek kad se prethodna proveri u Play Mode. Ništa iz kasnijih faza i backloga ne ulazi ranije.

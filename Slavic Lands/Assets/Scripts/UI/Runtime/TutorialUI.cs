@@ -57,7 +57,7 @@ namespace UI.Runtime
         public static TutorialUI Create(Transform canvas)
         {
             var holder = RuntimeUIFactory.CreateRect("Tutorial", canvas, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-                new Vector2(0f, 190f), new Vector2(980f, 110f));
+                new Vector2(0f, 225f), new Vector2(980f, 120f));
             var ui = holder.gameObject.AddComponent<TutorialUI>();
 
             var box = RuntimeUIFactory.CreateImage("Box", holder, new Color(0.1f, 0.08f, 0.06f, 0.85f));
