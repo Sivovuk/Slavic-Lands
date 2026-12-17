@@ -158,6 +158,37 @@ namespace Gameplay.Quests
             return true;
         }
 
+        /// <summary>Cheat panel: accepts the current quest if needed and fulfils its objective; the elder still gives the reward.</summary>
+        public void CompleteCurrentObjective()
+        {
+            if (AllDone) return;
+            if (!_active) Accept();
+
+            var quest = Current;
+            switch (quest.Objective)
+            {
+                case QuestObjective.Deliver:
+                    int missing = quest.Amount - _player.PlayerResources.GetResource(quest.Resource);
+                    if (missing > 0) _player.PlayerResources.AddResource(missing, quest.Resource);
+                    break;
+                case QuestObjective.Kill:
+                    _progress = quest.Amount;
+                    break;
+                case QuestObjective.UnlockDungeonLevel:
+                    if (DungeonManager.Instance != null && DungeonManager.Instance.UnlockedLevel < quest.Amount)
+                        DungeonManager.Instance.LoadProgress(quest.Amount);
+                    break;
+                case QuestObjective.ReachPlayerLevel:
+                    var level = _player.PlayerProfile.PlayerLevelData;
+                    while (level.CurrentLevel < quest.Amount && level.CurrentLevel < level.MaxLevel)
+                        level.AddXp(level.XpToNextLevel - level.CurrentXp);
+                    break;
+            }
+
+            OnQuestChanged?.Invoke();
+            _player.SavePlayer();
+        }
+
         // --- SAVE ---
 
         public QuestSaveData ToSaveData() => new QuestSaveData { CurrentIndex = _index, Active = _active, Progress = _progress };

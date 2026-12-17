@@ -43,6 +43,8 @@ namespace Gameplay.Dungeon
         private void Generate(MobSpawningLocation level)
         {
             DungeonSpawnUtility.Clear(level.Parent);
+            if (Core.DevCheats.BlockDungeonMobs) return;
+
             var points = DungeonSpawnUtility.Shuffled(level.SpawnLocations);
             int next = 0;
 

@@ -100,7 +100,7 @@ namespace Gameplay.Player
         /// <summary>Spends the amount only if enough stamina is available.</summary>
         public bool TryConsume(float amount)
         {
-            if (amount <= 0f) return true;
+            if (amount <= 0f || Core.DevCheats.InfiniteStamina) return true;
             if (_currentEnergy < amount) return false;
             Spend(amount);
             return true;
@@ -109,6 +109,7 @@ namespace Gameplay.Player
         /// <summary>Spends up to the amount and returns how much was actually spent.</summary>
         public float ConsumeUpTo(float amount)
         {
+            if (Core.DevCheats.InfiniteStamina) return amount;
             float spent = Mathf.Min(amount, _currentEnergy);
             Spend(spent);
             return spent;
@@ -119,11 +120,15 @@ namespace Gameplay.Player
         /// </summary>
         public void UseEnergy(float amount) => Spend(amount);
 
-        public void RefillToMax() => ModifyEnergy(_maxEnergy);
+        public void RefillToMax()
+        {
+            _isExhausted = false;
+            ModifyEnergy(_maxEnergy);
+        }
 
         private void Spend(float amount)
         {
-            if (amount <= 0f) return;
+            if (amount <= 0f || Core.DevCheats.InfiniteStamina) return;
             _lastSpendTime = Time.time;
             ModifyEnergy(-amount);
             if (_currentEnergy <= 0.001f)

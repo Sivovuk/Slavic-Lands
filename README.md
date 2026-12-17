@@ -68,6 +68,7 @@ Za čist start uključi `SaveAdminTool` → *Reseting Save Data On Load* na obje
 | F | Jedenje (meso, kuvano meso, napitak) |
 | V | Sadnja mladice |
 | F6 / F7 | Samo u editoru: +3 sata / promena vremena |
+| F1 | Samo u editoru i development build-u: cheat panel (HP, stamina, god mode, strele, groš, oprema, mobovi, životinje, vreme, zadaci); prekidači su u `Core/DevCheats.cs` i ne čuvaju se |
 
 ---
 

@@ -25,6 +25,7 @@ namespace World.Spawning
 
         private readonly List<EntityBase> _alive = new List<EntityBase>();
         private readonly List<float> _pendingRespawns = new List<float>();
+        private bool _emptiedByCheat;
 
         public EntityBase AnimalPrefab
         {
@@ -53,6 +54,23 @@ namespace World.Spawning
 
         private void Update()
         {
+            if (Core.DevCheats.BlockAnimals)
+            {
+                foreach (var animal in _alive)
+                    if (animal != null) Destroy(animal.gameObject);
+                _alive.Clear();
+                _pendingRespawns.Clear();
+                _emptiedByCheat = true;
+                return;
+            }
+
+            if (_emptiedByCheat)
+            {
+                _emptiedByCheat = false;
+                for (int i = 0; i < _maxAlive; i++)
+                    Spawn();
+            }
+
             // Clean up animals that died / were destroyed and schedule replacements.
             for (int i = _alive.Count - 1; i >= 0; i--)
             {

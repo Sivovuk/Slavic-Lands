@@ -114,7 +114,7 @@ namespace World.Atmosphere
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.f7Key.wasPressedThisFrame)
-                Apply((Weather)(((int)_current + 1) % 4), true);
+                Next();
 #endif
 
             bool visible = !DayNightCycle.IsUnderground && Gameplay.Player.PlayerController.Instance != null;
@@ -124,6 +124,9 @@ namespace World.Atmosphere
             AnimateDrops();
             AnimateLightning();
         }
+
+        /// <summary>Testing (F7, cheat panel): clear, rain, fog, storm in turn.</summary>
+        public void Next() => Apply((Weather)(((int)_current + 1) % 4), true);
 
         private Weather PickNext()
         {

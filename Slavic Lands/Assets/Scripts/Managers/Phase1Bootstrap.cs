@@ -48,6 +48,9 @@ namespace Managers
             TutorialUI.Create(canvas.transform);       // Phase 8
             InventoryUI.EnsureExists();                // Phase 9 (I)
             MenuUI.EnsureExists();                     // Phase 8 (main menu, Esc pause, settings)
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            CheatPanelUI.EnsureExists();               // F1
+#endif
         }
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)

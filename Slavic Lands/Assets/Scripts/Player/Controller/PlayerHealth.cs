@@ -161,7 +161,7 @@ namespace Gameplay.Player
         public void ReceiveHit(HitInfo hit)
         {
             LastHitLanded = false;
-            if (_isDead || hit.Damage <= 0f) return;
+            if (_isDead || hit.Damage <= 0f || Core.DevCheats.GodMode) return;
 
             // Invulnerability (post-hit window, dash i-frames)
             if (Time.time < _invulnerableUntil) return;

@@ -141,6 +141,7 @@ namespace Gameplay.Player
             _activeSpeed = IsRunning ? _runSpeed : _walkSpeed;
             if (isBlocking) _activeSpeed *= _blockSpeedMultiplier;
             if (Time.time < _slowUntil) _activeSpeed *= _slowMultiplier;
+            if (Core.DevCheats.FastMovement) _activeSpeed *= Core.DevCheats.FastMovementMultiplier;
 
             // Move using Rigidbody physics instead of manual Transform translation
             _rigidbody2D.linearVelocity = new Vector2(direction * _activeSpeed, _rigidbody2D.linearVelocity.y);

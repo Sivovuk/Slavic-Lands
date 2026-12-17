@@ -157,6 +157,8 @@ namespace Gameplay.Player
 
         private float GetScaledDamage(ToolType tool)
         {
+            if (DevCheats.OneHitKill) return DevCheats.OneHitDamage;
+
             int level = 1;
             if (_playerController != null)
             {
@@ -300,6 +302,7 @@ namespace Gameplay.Player
 
         public float GetAbilityCooldownRemaining(ToolType ability)
         {
+            if (DevCheats.NoCooldowns) return 0f;
             return _abilityReadyTime.TryGetValue(ability, out var ready) ? Mathf.Max(0f, ready - Time.time) : 0f;
         }
 
@@ -461,9 +464,11 @@ namespace Gameplay.Player
         public void ReportArrowHit(ToolType shotType) => HandleActionXp(shotType);
 
         private bool HasArrows() =>
+            DevCheats.InfiniteArrows ||
             _playerController != null && _playerController.PlayerResources.HasResource(ResourceType.Arrows, 1);
 
         private bool TrySpendArrow() =>
+            DevCheats.InfiniteArrows ||
             _playerController != null && _playerController.PlayerResources.TrySpendResource(ResourceType.Arrows, 1);
 
         // =====================================================================

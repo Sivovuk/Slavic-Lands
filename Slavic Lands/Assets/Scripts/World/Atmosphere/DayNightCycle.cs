@@ -204,6 +204,9 @@ namespace World.Atmosphere
             PlayerPrefs.SetInt(PrefsDay, _day);
         }
 
+        /// <summary>Cheat panel: jumps to a time of day (0 = midnight, 0.5 = noon); the rest follows in Update.</summary>
+        public void SetTime(float timeOfDay) => _time = Mathf.Repeat(timeOfDay, 1f);
+
         /// <summary>New game (Phase 8): back to the first morning.</summary>
         public void ResetToStart()
         {
